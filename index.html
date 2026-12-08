@@ -1335,6 +1335,11 @@
     const DB_KEY = 'bsn_premises_72_v3';
     const AUTH_KEY = 'bsn_premises_auth_v3';
     const CLOUD_URL_KEY = 'bsn_premises_cloud_url_v3';
+    const DEFAULT_CLOUD_URL = 'https://script.google.com/macros/s/AKfycbxgsk59GzOcPFMwk7uSi3hWmh2WSrFG5OtIfoQMM4P1xHU013ptXfnFf_Sbhgu3I6Cg/exec';
+
+    function getCloudUrl() {
+      return (localStorage.getItem(CLOUD_URL_KEY) || DEFAULT_CLOUD_URL).trim();
+    }
 
     let inspectionsDB = [];
     let currentFormState = {};
@@ -1590,7 +1595,7 @@
       loadExistingToForm();
       renderBranchReport();
       renderWeeklyConsolidation();
-      if (localStorage.getItem(CLOUD_URL_KEY)) {
+      if (getCloudUrl()) {
         pullFromCloud(true);
       }
     }
@@ -2873,7 +2878,7 @@
       showToast(`Penilaian ${branchObj.name} (${week}) disimpan. Skor: ${metrics.score}%`, 'success');
 
       // Sync to Google Sheets & Google Drive if Cloud URL configured
-      const cloudUrl = (localStorage.getItem(CLOUD_URL_KEY) || '').trim();
+      const cloudUrl = getCloudUrl();
       if (cloudUrl) {
         const saveBtn = document.getElementById('save-form-btn');
         const originalBtnHtml = saveBtn ? saveBtn.innerHTML : '';
@@ -3049,7 +3054,7 @@
       );
       saveDatabase();
 
-      const cloudUrl = (localStorage.getItem(CLOUD_URL_KEY) || '').trim();
+      const cloudUrl = getCloudUrl();
       if (cloudUrl && !cloudUrl.includes('/dev')) {
         try {
           await fetch(cloudUrl, {
@@ -3619,7 +3624,7 @@
     }
 
     function openCloudModal() {
-      document.getElementById('cloud-url-input').value = localStorage.getItem(CLOUD_URL_KEY) || '';
+      document.getElementById('cloud-url-input').value = getCloudUrl();
       setCloudModalStatus('', 'info');
       const modal = document.getElementById('cloud-modal');
       modal.classList.remove('hidden');
@@ -3656,7 +3661,7 @@
     }
 
     function updateCloudIndicator() {
-      const url = localStorage.getItem(CLOUD_URL_KEY);
+      const url = getCloudUrl();
       const dot = document.getElementById('cloud-dot');
       if (url) {
         dot.classList.remove('bg-slate-400');
@@ -3668,7 +3673,7 @@
     }
 
     async function testCloudConnection() {
-      const url = document.getElementById('cloud-url-input').value.trim() || localStorage.getItem(CLOUD_URL_KEY);
+      const url = document.getElementById('cloud-url-input').value.trim() || getCloudUrl();
       if (!url) {
         setCloudModalStatus('Masukkan URL Web App terlebih dahulu.', 'error');
         return;
@@ -3700,7 +3705,7 @@
 
     async function pullFromCloud(silent = false) {
       const inputEl = document.getElementById('cloud-url-input');
-      const url = (inputEl ? inputEl.value.trim() : '') || localStorage.getItem(CLOUD_URL_KEY);
+      const url = (inputEl ? inputEl.value.trim() : '') || getCloudUrl();
       if (!url) {
         if (!silent) showToast('Masukkan URL Web App terlebih dahulu.', 'error');
         return;
