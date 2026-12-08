@@ -1367,7 +1367,7 @@
     const DB_KEY = 'bsn_premises_72_v3';
     const AUTH_KEY = 'bsn_premises_auth_v3';
     const CLOUD_URL_KEY = 'bsn_premises_cloud_url_v3';
-    const DEFAULT_CLOUD_URL = 'https://script.google.com/macros/s/AKfycbytdPSFVsVEWj32XwEZN3kx94aP3efh6s0IRiHOiksOE2S_WVRjn1LIUVl7PxtpVS-f/exec';
+    const DEFAULT_CLOUD_URL = 'https://script.google.com/macros/s/AKfycbykRi0SpUaOyK9Qyewh4EooEiEBNaqNEBLVDPoYj0igaIacUZmP-9XaDvonrqBPTYDK/exec';
 
     function getCloudUrl() {
       return (localStorage.getItem(CLOUD_URL_KEY) || DEFAULT_CLOUD_URL).trim();
@@ -3910,14 +3910,32 @@
         img.style.breakInside = 'avoid';
       });
 
+      // Pastikan logo & seluruh foto Drive diubah ke base64 data URL agar 100% muncul di PDF
+      clone.querySelectorAll('img[alt*="Danantara"]').forEach(img => { img.src = DANANTARA_LOGO_SRC; });
+      clone.querySelectorAll('img[alt*="Bank Syariah Nasional"], img[alt*="BSN"]').forEach(img => { img.src = BSN_LOGO_SRC; });
+
       wrapper.appendChild(clone);
       document.body.appendChild(wrapper);
 
-      // Tunggu seluruh gambar selesai dimuat sebelum render PDF
+      const cloudUrl = getCloudUrl();
       const imgs = Array.from(clone.querySelectorAll('img'));
-      await Promise.all(imgs.map(img => {
-        if (img.complete && img.naturalWidth > 0) return Promise.resolve();
-        return new Promise(resolve => {
+      await Promise.all(imgs.map(async (img) => {
+        const src = img.getAttribute('src') || '';
+        if (src.startsWith('http') && cloudUrl) {
+          const m = src.match(/[?&]id=([a-zA-Z0-9_-]{15,})/) || src.match(/\/d\/([a-zA-Z0-9_-]{15,})/);
+          if (m && m[1]) {
+            try {
+              const sep = cloudUrl.includes('?') ? '&' : '?';
+              const res = await fetch(`${cloudUrl}${sep}action=img&id=${encodeURIComponent(m[1])}`, { redirect: 'follow' });
+              const data = await res.json();
+              if (data && data.status === 'ok' && data.dataUrl) {
+                img.src = data.dataUrl;
+              }
+            } catch (e) {}
+          }
+        }
+        if (img.complete && img.naturalWidth > 0) return;
+        await new Promise(resolve => {
           img.onload = resolve;
           img.onerror = resolve;
           setTimeout(resolve, 4000);
@@ -3930,7 +3948,7 @@
             margin: [5, 7, 7, 7],
             filename: filename,
             image: { type: 'jpeg', quality: 0.95 },
-            html2canvas: { scale: 2, useCORS: true, allowTaint: true, logging: false },
+            html2canvas: { scale: 2, useCORS: true, logging: false },
             jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
             pagebreak: { mode: ['css', 'legacy'] }
           })
