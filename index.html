@@ -1791,11 +1791,12 @@
       let totalMissing = 0;
 
       filteredRecords.forEach(rec => {
-        sumScores += rec.score;
-        totalFindings += rec.issueCount || 0;
-        totalDirty += rec.dirtyCount || 0;
-        totalDamaged += rec.damagedCount || 0;
-        totalMissing += rec.missingCount || 0;
+        const m = calculateScoreFromItems(normalizeItemsMap(rec.items));
+        sumScores += m.score;
+        totalFindings += m.issueCount;
+        totalDirty += m.dirtyCount;
+        totalDamaged += m.damagedCount;
+        totalMissing += m.missingCount;
       });
 
       const avgScore = filteredRecords.length > 0
@@ -1821,7 +1822,7 @@
 
         const hasRecord = evalRecs.length > 0;
         const avgBranchScore = hasRecord
-          ? Number((evalRecs.reduce((acc, item) => acc + item.score, 0) / evalRecs.length).toFixed(1))
+          ? Number((evalRecs.reduce((acc, item) => acc + calculateScoreFromItems(normalizeItemsMap(item.items)).score, 0) / evalRecs.length).toFixed(1))
           : null;
 
         const status = getComplianceCategory(avgBranchScore, hasRecord);
@@ -1830,13 +1831,15 @@
         else if (status.key === 'KRITIS') countKritis++;
         else countBelum++;
 
+        const getWeekScore = (wRec) => wRec ? calculateScoreFromItems(normalizeItemsMap(wRec.items)).score : null;
+
         return {
           no: index + 1,
           branch,
-          w1: w1 ? w1.score : null,
-          w2: w2 ? w2.score : null,
-          w3: w3 ? w3.score : null,
-          w4: w4 ? w4.score : null,
+          w1: getWeekScore(w1),
+          w2: getWeekScore(w2),
+          w3: getWeekScore(w3),
+          w4: getWeekScore(w4),
           status
         };
       });
@@ -3695,9 +3698,13 @@
           const itemsMap = createDefaultItemsMap();
           const cloudFindings = Array.isArray(cRec.findings) ? cRec.findings : [];
           cloudFindings.forEach(cf => {
+            const cfName = String(cf.name || '').trim().toLowerCase();
+            const cfCat = String(cf.category || '').trim().toLowerCase();
             const matchItem = (cf.id && itemsMap[cf.id])
               ? itemsMap[cf.id]
-              : Object.values(itemsMap).find(it => it.name.toLowerCase() === String(cf.name || '').trim().toLowerCase());
+              : (cfCat
+                  ? Object.values(itemsMap).find(it => it.category.toLowerCase() === cfCat && it.name.toLowerCase() === cfName)
+                  : null) || Object.values(itemsMap).find(it => it.name.toLowerCase() === cfName);
             if (matchItem) {
               const availability = cf.availability === 'Tidak Ada' ? 'Tidak Ada' : 'Ada';
               matchItem.availability = availability;
