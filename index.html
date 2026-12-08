@@ -3063,6 +3063,7 @@
           ${weekNames.map(w => {
           const wRec = inspectionsDB.find(r => r.branchId === branchId && r.month === month && r.week === w);
           const isActive = w === week;
+          const wScore = wRec ? calculateScoreFromItems(normalizeItemsMap(wRec.items)).score : null;
           return `
               <button type="button" onclick="selectReportWeek('${w}')"
                 class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition inline-flex items-center gap-1.5 cursor-pointer ${isActive
@@ -3072,7 +3073,7 @@
                 : 'bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100'
             }">
                 <span class="w-2 h-2 rounded-full ${wRec ? (isActive ? 'bg-emerald-300' : 'bg-emerald-500') : 'bg-slate-300'}"></span>
-                <span>${w}${wRec ? ` (${wRec.score.toFixed(1)}%)` : ' (Kosong)'}</span>
+                <span>${w}${wRec ? ` (${wScore.toFixed(1)}%)` : ' (Kosong)'}</span>
               </button>
             `;
         }).join('')}
@@ -3212,14 +3213,19 @@
             <p><span class="text-slate-500 inline-block w-36">Sumber Observasi</span>: <strong class="text-emeraldBSN-700">${escapeHtml(sourceLabel)}</strong></p>
           </div>
           <div class="space-y-1.5 sm:text-right flex flex-col justify-center">
-            <p class="text-slate-500">Skor Premises</p>
-            <p class="font-display text-3xl font-extrabold ${record.score >= 95 ? 'text-emeraldBSN-700' : record.score >= 90 ? 'text-amber-600' : 'text-rose-600'}">
-              ${record.score.toFixed(1)}%
-            </p>
-            <p class="text-slate-600">
-              Total Temuan: <strong>${record.issueCount || 0} Item</strong>
-              (${record.dirtyCount || 0} Kotor, ${record.damagedCount || 0} Rusak, ${record.missingCount || 0} Tidak Ada)
-            </p>
+            ${(() => {
+              const liveRecMetrics = calculateScoreFromItems(normalizedItems);
+              return `
+                <p class="text-slate-500">Skor Premises</p>
+                <p class="font-display text-3xl font-extrabold ${liveRecMetrics.score >= 95 ? 'text-emeraldBSN-700' : liveRecMetrics.score >= 90 ? 'text-amber-600' : 'text-rose-600'}">
+                  ${liveRecMetrics.score.toFixed(1)}%
+                </p>
+                <p class="text-slate-600">
+                  Total Temuan: <strong>${liveRecMetrics.issueCount} Item</strong>
+                  (${liveRecMetrics.dirtyCount} Kotor, ${liveRecMetrics.damagedCount} Rusak, ${liveRecMetrics.missingCount} Tidak Ada)
+                </p>
+              `;
+            })()}
           </div>
         </div>
 
@@ -3456,21 +3462,24 @@
       const wb = XLSX.utils.book_new();
 
       // Sheet 1: Rekap_119_Cabang
-      const rekapData = inspectionsDB.map((r, i) => ({
-        No: i + 1,
-        Tanggal_Input: r.date,
-        Nama_Cabang: r.branchName,
-        Bulan: r.month,
-        Week: r.week,
-        Observer: (() => { const v = (r.observer || r.auditor || '').trim(); return (!v || v === 'Admin BSN') ? '-' : v; })(),
-        Sumber_Observasi: r.source || 'Kunjungan Langsung',
-        Skor_Persen: r.score,
-        Total_Temuan: r.issueCount,
-        Temuan_Kotor: r.dirtyCount,
-        Temuan_Rusak: r.damagedCount,
-        Temuan_Tidak_Ada: r.missingCount || 0,
-        Catatan: r.generalNote || '-'
-      }));
+      const rekapData = inspectionsDB.map((r, i) => {
+        const m = calculateScoreFromItems(normalizeItemsMap(r.items));
+        return {
+          No: i + 1,
+          Tanggal_Input: r.date,
+          Nama_Cabang: r.branchName,
+          Bulan: r.month,
+          Week: r.week,
+          Observer: (() => { const v = (r.observer || r.auditor || '').trim(); return (!v || v === 'Admin BSN') ? '-' : v; })(),
+          Sumber_Observasi: r.source || 'Kunjungan Langsung',
+          Skor_Persen: m.score,
+          Total_Temuan: m.issueCount,
+          Temuan_Kotor: m.dirtyCount,
+          Temuan_Rusak: m.damagedCount,
+          Temuan_Tidak_Ada: m.missingCount,
+          Catatan: r.generalNote || '-'
+        };
+      });
       const wsRekap = XLSX.utils.json_to_sheet(rekapData.length ? rekapData : [{ Info: 'Belum ada data' }]);
       XLSX.utils.book_append_sheet(wb, wsRekap, 'Rekap_Premises_BSN');
 
