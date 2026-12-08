@@ -148,13 +148,42 @@
         background: #FFFFFF !important;
       }
 
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
       .print-sheet {
         box-shadow: none !important;
         border: none !important;
         padding: 0 !important;
-        margin: 0 !important;
-        width: 100% !important;
-        max-width: 100% !important;
+        margin: 0 auto !important;
+        width: 190mm !important;
+        max-width: 190mm !important;
+      }
+
+      /* Seragamkan layout A4 di HP maupun Desktop */
+      .print-sheet .sm\:flex-row {
+        flex-direction: row !important;
+        align-items: center !important;
+      }
+
+      .print-sheet .grid-cols-1.sm\:grid-cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+
+      .print-sheet .sm\:text-right {
+        text-align: right !important;
+      }
+
+      .print-sheet thead {
+        display: table-header-group !important;
+      }
+
+      .print-sheet thead tr,
+      .print-sheet thead th {
+        background-color: #006747 !important;
+        color: #FFFFFF !important;
       }
 
       .print-sheet .overflow-x-auto {
