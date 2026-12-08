@@ -3349,7 +3349,7 @@
           <div class="grid grid-cols-2 gap-8 text-xs text-slate-800">
             <div class="space-y-16">
               <div>
-                <p class="font-bold text-slate-900">Pengecekan Oleh</p>
+                <p class="font-bold text-slate-900">Dicek Oleh</p>
               </div>
               <div class="space-y-1.5">
                 <p>Nama   : ………………………………..</p>
@@ -3864,14 +3864,15 @@
 
       showToast('Menyiapkan file PDF ukuran A4...', 'info');
 
-      // Clone ke container 794px (A4 portrait) agar hasil download di HP & PC 100% seragam
+      // Clone ke container 794px (A4 portrait) agar hasil download di HP & PC 100% seragam & rapat
       const wrapper = document.createElement('div');
       wrapper.style.position = 'fixed';
       wrapper.style.left = '-99999px';
       wrapper.style.top = '0';
-      wrapper.style.width = '794px';
+      wrapper.style.width = '760px';
       wrapper.style.background = '#FFFFFF';
-      wrapper.style.padding = '16px';
+      wrapper.style.padding = '0';
+      wrapper.style.margin = '0';
       wrapper.style.zIndex = '-1';
 
       const clone = sourceEl.cloneNode(true);
@@ -3900,17 +3901,36 @@
         el.style.backgroundColor = '#006747';
         el.style.color = '#FFFFFF';
       });
+      clone.querySelectorAll('table img').forEach(img => {
+        img.style.maxWidth = '240px';
+        img.style.height = 'auto';
+        img.style.display = 'block';
+        img.style.margin = '0 auto';
+        img.style.pageBreakInside = 'avoid';
+        img.style.breakInside = 'avoid';
+      });
 
       wrapper.appendChild(clone);
       document.body.appendChild(wrapper);
 
+      // Tunggu seluruh gambar selesai dimuat sebelum render PDF
+      const imgs = Array.from(clone.querySelectorAll('img'));
+      await Promise.all(imgs.map(img => {
+        if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+        return new Promise(resolve => {
+          img.onload = resolve;
+          img.onerror = resolve;
+          setTimeout(resolve, 4000);
+        });
+      }));
+
       try {
         await html2pdf()
           .set({
-            margin: [10, 10, 10, 10],
+            margin: [5, 7, 7, 7],
             filename: filename,
             image: { type: 'jpeg', quality: 0.95 },
-            html2canvas: { scale: 2, useCORS: true, logging: false },
+            html2canvas: { scale: 2, useCORS: true, allowTaint: true, logging: false },
             jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
             pagebreak: { mode: ['css', 'legacy'] }
           })
@@ -3927,16 +3947,14 @@
 
     function downloadBranchPdf() {
       const branchId = document.getElementById('report-branch-select').value || BRANCHES[0].id;
-      const month = document.getElementById('report-month-select').value || '2026-12';
-      const week = document.getElementById('report-week-select').value || 'Week 1';
       const branchName = (BRANCHES.find(b => b.id === branchId)?.name || 'Cabang').replace(/\s+/g, '_');
-      downloadReportAsPdf('branch-pdf-sheet', `Laporan_Premises_${branchName}_${month}_${week.replace(/\s+/g, '')}.pdf`);
+      downloadReportAsPdf('branch-pdf-sheet', `ppsk_${branchName}.pdf`);
     }
 
     function downloadWeeklyPdf() {
       const month = document.getElementById('weekly-report-month').value || '2026-12';
       const week = document.getElementById('weekly-report-week').value || 'Week 1';
-      downloadReportAsPdf('weekly-pdf-sheet', `Konsolidasi_Mingguan_BSN_${month}_${week.replace(/\s+/g, '')}.pdf`);
+      downloadReportAsPdf('weekly-pdf-sheet', `ppsk_konsolidasi_${month}_${week.replace(/\s+/g, '')}.pdf`);
     }
 
     function escapeHtml(str) {
