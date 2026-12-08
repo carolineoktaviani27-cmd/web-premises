@@ -219,7 +219,9 @@
       }
 
       .print-sheet table img {
-        max-width: 100% !important;
+        width: 180px !important;
+        height: 135px !important;
+        object-fit: cover !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
@@ -3190,7 +3192,7 @@
             <td class="py-3 px-3">
               <span class="font-semibold text-slate-900">${escapeHtml(f.name)}</span>
             </td>
-            <td class="py-3 px-2.5 text-center">
+            <td class="py-3 px-2.5 text-center whitespace-nowrap">
               ${getFindingStatusBadgeHtml(f)}
             </td>
             <td class="py-3 px-3 text-slate-700 whitespace-pre-line">${escapeHtml(f.note || '-')}</td>
@@ -3205,8 +3207,8 @@
                     data-subtitle="${escapeHtml(record.branchName)} • ${escapeHtml(getFindingStatusLabel(f))}"
                     onclick="openPhotoModalFromEl(this)"
                     title="Klik untuk memperbesar foto"
-                    class="group block w-full max-w-[304px] mx-auto cursor-pointer">
-                    <img src="${pSrc}" referrerpolicy="no-referrer" alt="Bukti ${pIdx + 1}" class="w-full aspect-[4/3] object-cover rounded-xl border border-slate-300 group-hover:border-emeraldBSN-700 shadow-xs block transition" />
+                    class="group block w-[180px] mx-auto cursor-pointer">
+                    <img src="${pSrc}" referrerpolicy="no-referrer" alt="Bukti ${pIdx + 1}" class="w-[180px] h-[135px] object-cover rounded-xl border border-slate-300 group-hover:border-emeraldBSN-700 shadow-xs block transition" />
                   </button>
                 `).join('')}</div>`;
           })()}
@@ -3326,8 +3328,8 @@
                                 data-subtitle="${escapeHtml(record.branchName)}"
                                 onclick="openPhotoModalFromEl(this)"
                                 title="Klik untuk memperbesar foto"
-                                class="group block w-full max-w-[247px] mx-auto cursor-pointer">
-                                <img src="${pSrc}" referrerpolicy="no-referrer" alt="Foto Catatan ${pIdx + 1}" class="w-full aspect-[4/3] object-cover rounded-xl border border-slate-300 group-hover:border-emeraldBSN-700 block transition" />
+                                class="group block w-[180px] mx-auto cursor-pointer">
+                                <img src="${pSrc}" referrerpolicy="no-referrer" alt="Foto Catatan ${pIdx + 1}" class="w-[180px] h-[135px] object-cover rounded-xl border border-slate-300 group-hover:border-emeraldBSN-700 block transition" />
                               </button>
                             `).join('')}</div>`}
                           </td>
