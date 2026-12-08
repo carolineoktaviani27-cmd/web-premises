@@ -3853,127 +3853,16 @@
       return [];
     }
 
-    async function downloadReportAsPdf(elementId, filename) {
+    function downloadReportAsPdf(elementId, filename) {
       const sourceEl = document.getElementById(elementId);
       if (!sourceEl) return;
 
-      if (typeof html2pdf === 'undefined') {
-        window.print();
-        return;
-      }
-
-      showToast('Menyiapkan file PDF ukuran A4...', 'info');
-
-      // Clone ke container 794px (A4 portrait) agar hasil download di HP & PC 100% seragam & rapat
-      const wrapper = document.createElement('div');
-      wrapper.style.position = 'fixed';
-      wrapper.style.left = '-99999px';
-      wrapper.style.top = '0';
-      wrapper.style.width = '760px';
-      wrapper.style.background = '#FFFFFF';
-      wrapper.style.padding = '0';
-      wrapper.style.margin = '0';
-      wrapper.style.zIndex = '-1';
-
-      const clone = sourceEl.cloneNode(true);
-      clone.style.width = '100%';
-      clone.style.maxWidth = '100%';
-      clone.style.border = 'none';
-      clone.style.boxShadow = 'none';
-      clone.style.padding = '0';
-      clone.style.margin = '0';
-
-      clone.querySelectorAll('.no-print').forEach(el => el.remove());
-      clone.querySelectorAll('.overflow-x-auto').forEach(el => {
-        el.style.overflow = 'visible';
-      });
-      clone.querySelectorAll('.sm\\:flex-row').forEach(el => {
-        el.style.flexDirection = 'row';
-        el.style.alignItems = 'center';
-      });
-      clone.querySelectorAll('.grid.grid-cols-1.sm\\:grid-cols-2').forEach(el => {
-        el.style.gridTemplateColumns = 'repeat(2, minmax(0, 1fr))';
-      });
-      clone.querySelectorAll('.sm\\:text-right').forEach(el => {
-        el.style.textAlign = 'right';
-      });
-      clone.querySelectorAll('thead, thead tr, thead th').forEach(el => {
-        el.style.backgroundColor = '#006747';
-        el.style.color = '#FFFFFF';
-      });
-      clone.querySelectorAll('table img').forEach(img => {
-        img.style.maxWidth = '240px';
-        img.style.height = 'auto';
-        img.style.display = 'block';
-        img.style.margin = '0 auto';
-        img.style.pageBreakInside = 'avoid';
-        img.style.breakInside = 'avoid';
-      });
-
-      // Pastikan logo & seluruh foto Drive diubah ke base64 data URL agar 100% muncul di PDF
-      clone.querySelectorAll('img[alt*="Danantara"]').forEach(img => { img.src = DANANTARA_LOGO_SRC; });
-      clone.querySelectorAll('img[alt*="Bank Syariah Nasional"], img[alt*="BSN"]').forEach(img => { img.src = BSN_LOGO_SRC; });
-
-      wrapper.appendChild(clone);
-      document.body.appendChild(wrapper);
-
-      const cloudUrl = getCloudUrl();
-      const imgs = Array.from(clone.querySelectorAll('img'));
-      const driveImgs = [];
-      imgs.forEach(img => {
-        const src = img.getAttribute('src') || '';
-        if (src.startsWith('http')) {
-          const m = src.match(/[?&]id=([a-zA-Z0-9_-]{15,})/) || src.match(/\/d\/([a-zA-Z0-9_-]{15,})/);
-          if (m && m[1]) driveImgs.push({ img, id: m[1] });
-        }
-      });
-
-      if (driveImgs.length > 0 && cloudUrl) {
-        try {
-          const uniqueIds = [...new Set(driveImgs.map(d => d.id))];
-          const sep = cloudUrl.includes('?') ? '&' : '?';
-          const res = await fetch(`${cloudUrl}${sep}action=imgs&ids=${encodeURIComponent(uniqueIds.join(','))}`, { redirect: 'follow' });
-          const data = await res.json();
-          if (data && data.status === 'ok' && data.images) {
-            driveImgs.forEach(({ img, id }) => {
-              if (data.images[id]) {
-                img.removeAttribute('referrerpolicy');
-                img.removeAttribute('crossorigin');
-                img.src = data.images[id];
-              }
-            });
-          }
-        } catch (e) {}
-      }
-
-      await Promise.all(imgs.map(img => {
-        if (img.complete && img.naturalWidth > 0) return Promise.resolve();
-        return new Promise(resolve => {
-          img.onload = resolve;
-          img.onerror = resolve;
-          setTimeout(resolve, 3000);
-        });
-      }));
-
-      try {
-        await html2pdf()
-          .set({
-            margin: [5, 7, 7, 7],
-            filename: filename,
-            image: { type: 'jpeg', quality: 0.88 },
-            html2canvas: { scale: 1.35, useCORS: true, logging: false },
-            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-            pagebreak: { mode: ['css', 'legacy'], avoid: ['img', 'thead'] }
-          })
-          .from(clone)
-          .save();
-        showToast('File PDF berhasil diunduh.', 'success');
-      } catch (err) {
-        console.error('PDF download error:', err);
-        window.print();
-      } finally {
-        wrapper.remove();
-      }
+      const prevTitle = document.title;
+      document.title = filename.replace(/\.pdf$/i, '');
+      window.print();
+      setTimeout(() => {
+        document.title = prevTitle;
+      }, 1000);
     }
 
     function downloadBranchPdf() {
