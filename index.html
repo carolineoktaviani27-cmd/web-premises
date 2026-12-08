@@ -1451,73 +1451,21 @@
     }
 
     function seedInitialDemoData() {
-      const demoSpecs = [
-        { branchName: 'KC Balikpapan', week: 'Week 1', date: '2026-12-01', issues: ['ITEM_3', 'ITEM_17'] },
-        { branchName: 'KC Balikpapan', week: 'Week 2', date: '2026-12-08', issues: ['ITEM_17'] },
-        { branchName: 'KC Samarinda', week: 'Week 1', date: '2026-12-02', issues: ['ITEM_1', 'ITEM_9', 'ITEM_33', 'ITEM_49', 'ITEM_54', 'ITEM_62', 'ITEM_66', 'ITEM_70'] },
-        { branchName: 'KC Jakarta Harmoni', week: 'Week 1', date: '2026-12-01', issues: [] },
-        { branchName: 'KC Jakarta Harmoni', week: 'Week 2', date: '2026-12-07', issues: ['ITEM_13'] },
-        { branchName: 'KC Bandung', week: 'Week 1', date: '2026-12-02', issues: ['ITEM_8', 'ITEM_38', 'ITEM_51', 'ITEM_55'] },
-        { branchName: 'KC Surabaya', week: 'Week 1', date: '2026-12-03', issues: ['ITEM_2', 'ITEM_19', 'ITEM_25', 'ITEM_41', 'ITEM_48', 'ITEM_50', 'ITEM_57', 'ITEM_61', 'ITEM_64'] },
-        { branchName: 'KC Yogyakarta', week: 'Week 1', date: '2026-12-02', issues: ['ITEM_14'] },
-        { branchName: 'KC Medan', week: 'Week 1', date: '2026-12-03', issues: ['ITEM_4', 'ITEM_28', 'ITEM_36', 'ITEM_52', 'ITEM_65'] },
-        { branchName: 'KC Makassar', week: 'Week 1', date: '2026-12-02', issues: ['ITEM_10', 'ITEM_44'] },
-        { branchName: 'KCP Jakarta Kelapa Gading', week: 'Week 1', date: '2026-12-03', issues: [] },
-        { branchName: 'KC Semarang', week: 'Week 1', date: '2026-12-03', issues: ['ITEM_31', 'ITEM_45', 'ITEM_56'] }
-      ];
-
-      const sampleNotes = {
-        ITEM_1: 'Terdapat noda lembab pada sudut plafon dekat pintu masuk',
-        ITEM_3: 'Lantai keramik area antrian teller perlu pembersihan berkala',
-        ITEM_9: 'Refill pengharum diffuser jasmine habis',
-        ITEM_17: 'AC ruang tunggu kurang dingin dan menetes ringan',
-        ITEM_33: 'Rak sandal wudhu perlu dirapikan dan dibersihkan',
-        ITEM_49: 'Closet toilet nasabah kurang bersih',
-        ITEM_54: 'Stok tisu wastafel kosong',
-        ITEM_62: 'Paving block area parkir depan berlumut'
-      };
-
-      const seeded = demoSpecs.map((spec, idx) => {
-        const branchObj = BRANCHES.find(b => b.name === spec.branchName) || BRANCHES[0];
-        const itemsMap = createDefaultItemsMap();
-        spec.issues.forEach((itemId, iIdx) => {
-          if (itemsMap[itemId]) {
-            if (iIdx % 2 === 0) itemsMap[itemId].clean = 'Kotor';
-            else itemsMap[itemId].condition = 'Rusak';
-            itemsMap[itemId].note = sampleNotes[itemId] || 'Ditemukan ketidaksesuaian standar kebersihan/fisik saat inspeksi.';
-            itemsMap[itemId].followUp = iIdx === 0 ? 'Sudah Diperbaiki' : 'Belum Diperbaiki';
-          }
-        });
-        const metrics = calculateScoreFromItems(itemsMap);
-        return {
-          id: `SEED-${idx + 1}`,
-          branchId: branchObj.id,
-          branchName: branchObj.name,
-          date: spec.date,
-          month: '2026-12',
-          week: spec.week,
-          observer: 'Tim Service Quality BSN',
-          auditor: 'Tim Service Quality BSN',
-          source: 'Kunjungan Langsung',
-          score: metrics.score,
-          issueCount: metrics.issueCount,
-          dirtyCount: metrics.dirtyCount,
-          damagedCount: metrics.damagedCount,
-          missingCount: metrics.missingCount,
-          items: itemsMap
-        };
-      });
-
-      localStorage.setItem(DB_KEY, JSON.stringify(seeded));
-      return seeded;
+      const empty = [];
+      localStorage.setItem(DB_KEY, JSON.stringify(empty));
+      return empty;
     }
 
     function loadDatabase() {
       try {
         const raw = localStorage.getItem(DB_KEY);
         if (raw) {
-          inspectionsDB = JSON.parse(raw);
-          let changed = false;
+          const parsed = JSON.parse(raw);
+          const beforeLen = Array.isArray(parsed) ? parsed.length : 0;
+          inspectionsDB = (Array.isArray(parsed) ? parsed : []).filter(
+            r => r && !String(r.id || '').startsWith('SEED-')
+          );
+          let changed = inspectionsDB.length !== beforeLen;
           inspectionsDB.forEach(r => {
             if (r && r.branchName && r.branchName.trim().toLowerCase() === 'kcp samarinda') {
               r.branchName = 'KC Samarinda';
@@ -3732,8 +3680,13 @@
           throw new Error((payload && payload.message) || 'Format respon Cloud tidak dikenali.');
         }
 
+        const beforeSeedLen = inspectionsDB.length;
+        inspectionsDB = inspectionsDB.filter(r => r && !String(r.id || '').startsWith('SEED-'));
+        const removedSeed = inspectionsDB.length !== beforeSeedLen;
+
         let syncedCount = 0;
         cloudRecords.forEach(cRec => {
+          if (String(cRec?.id || '').startsWith('SEED-')) return;
           const rawBName = String(cRec.branchName || cRec.branch || '').trim();
           const bName = rawBName.toLowerCase() === 'kcp samarinda' ? 'KC Samarinda' : rawBName;
           const branchObj = BRANCHES.find(b => b.name.toLowerCase() === bName.toLowerCase());
@@ -3814,7 +3767,7 @@
           syncedCount++;
         });
 
-        if (syncedCount > 0) {
+        if (syncedCount > 0 || removedSeed) {
           saveDatabase();
           renderDashboard();
           loadExistingToForm();
