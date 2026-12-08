@@ -1335,7 +1335,7 @@
     const DB_KEY = 'bsn_premises_72_v3';
     const AUTH_KEY = 'bsn_premises_auth_v3';
     const CLOUD_URL_KEY = 'bsn_premises_cloud_url_v3';
-    const DEFAULT_CLOUD_URL = 'https://script.google.com/macros/s/AKfycbxgsk59GzOcPFMwk7uSi3hWmh2WSrFG5OtIfoQMM4P1xHU013ptXfnFf_Sbhgu3I6Cg/exec';
+    const DEFAULT_CLOUD_URL = 'https://script.google.com/macros/s/AKfycbytdPSFVsVEWj32XwEZN3kx94aP3efh6s0IRiHOiksOE2S_WVRjn1LIUVl7PxtpVS-f/exec';
 
     function getCloudUrl() {
       return (localStorage.getItem(CLOUD_URL_KEY) || DEFAULT_CLOUD_URL).trim();
@@ -3703,8 +3703,8 @@
             const matchItem = (cf.id && itemsMap[cf.id])
               ? itemsMap[cf.id]
               : (cfCat
-                  ? Object.values(itemsMap).find(it => it.category.toLowerCase() === cfCat && it.name.toLowerCase() === cfName)
-                  : null) || Object.values(itemsMap).find(it => it.name.toLowerCase() === cfName);
+                ? Object.values(itemsMap).find(it => it.category.toLowerCase() === cfCat && it.name.toLowerCase() === cfName)
+                : null) || Object.values(itemsMap).find(it => it.name.toLowerCase() === cfName);
             if (matchItem) {
               const availability = cf.availability === 'Tidak Ada' ? 'Tidak Ada' : 'Ada';
               matchItem.availability = availability;
