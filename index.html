@@ -220,7 +220,6 @@
 
       .print-sheet table img {
         max-width: 100% !important;
-        height: auto !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
@@ -1450,15 +1449,15 @@
       const label = getFindingStatusLabel(it);
       if (!label) return '';
       if (label === 'Tidak Ada') {
-        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-50 text-purple-700 border border-purple-200">Tidak Ada</span>`;
+        return `<span class="inline-flex items-center whitespace-nowrap px-2 py-0.5 rounded-full text-[10px] leading-tight font-bold bg-purple-50 text-purple-700 border border-purple-200">Tidak Ada</span>`;
       }
       if (label === 'Kotor') {
-        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">Kotor</span>`;
+        return `<span class="inline-flex items-center whitespace-nowrap px-2 py-0.5 rounded-full text-[10px] leading-tight font-bold bg-rose-50 text-rose-700 border border-rose-200">Kotor</span>`;
       }
       if (label === 'Rusak') {
-        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">Rusak</span>`;
+        return `<span class="inline-flex items-center whitespace-nowrap px-2 py-0.5 rounded-full text-[10px] leading-tight font-bold bg-amber-50 text-amber-700 border border-amber-200">Rusak</span>`;
       }
-      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">${escapeHtml(label)}</span>`;
+      return `<span class="inline-flex items-center whitespace-nowrap px-2 py-0.5 rounded-full text-[10px] leading-tight font-bold bg-rose-50 text-rose-700 border border-rose-200">${escapeHtml(label)}</span>`;
     }
 
     function calculateScoreFromItems(itemsMap) {
@@ -3207,7 +3206,7 @@
                     onclick="openPhotoModalFromEl(this)"
                     title="Klik untuk memperbesar foto"
                     class="group block w-full max-w-[304px] mx-auto cursor-pointer">
-                    <img src="${pSrc}" referrerpolicy="no-referrer" alt="Bukti ${pIdx + 1}" class="w-full h-auto rounded-xl border border-slate-300 group-hover:border-emeraldBSN-700 shadow-xs block transition" />
+                    <img src="${pSrc}" referrerpolicy="no-referrer" alt="Bukti ${pIdx + 1}" class="w-full aspect-[4/3] object-cover rounded-xl border border-slate-300 group-hover:border-emeraldBSN-700 shadow-xs block transition" />
                   </button>
                 `).join('')}</div>`;
           })()}
@@ -3328,7 +3327,7 @@
                                 onclick="openPhotoModalFromEl(this)"
                                 title="Klik untuk memperbesar foto"
                                 class="group block w-full max-w-[247px] mx-auto cursor-pointer">
-                                <img src="${pSrc}" referrerpolicy="no-referrer" alt="Foto Catatan ${pIdx + 1}" class="w-full h-auto rounded-xl border border-slate-300 group-hover:border-emeraldBSN-700 block transition" />
+                                <img src="${pSrc}" referrerpolicy="no-referrer" alt="Foto Catatan ${pIdx + 1}" class="w-full aspect-[4/3] object-cover rounded-xl border border-slate-300 group-hover:border-emeraldBSN-700 block transition" />
                               </button>
                             `).join('')}</div>`}
                           </td>
@@ -3343,8 +3342,8 @@
         })()}
         </div>
 
-        <!-- Blok Tanda Tangan Resmi (Dicek terlebih dahulu, baru Mengetahui) -->
-        <div class="mt-10 pt-6 border-t border-slate-200">
+        <!-- Blok Tanda Tangan Resmi (Jangan terpotong antar halaman) -->
+        <div class="mt-10 pt-6 border-t border-slate-200" style="break-inside: avoid; page-break-inside: avoid;">
           <p class="font-display font-bold text-xs uppercase tracking-wider text-slate-700 mb-6">TANDA TANGAN</p>
           <div class="grid grid-cols-2 gap-8 text-xs text-slate-800">
             <div class="space-y-16">
