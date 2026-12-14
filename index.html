@@ -1368,7 +1368,7 @@
           condition: 'Tidak Rusak',
           note: '',
           photo: '',
-          followUp: 'Belum Ditindak Lanjut',
+          followUp: 'Belum Ditindaklanjuti',
           followUpNote: '',
           followUpPhoto: ''
         };
@@ -1391,7 +1391,7 @@
             condition: availability === 'Tidak Ada' ? 'Tidak Rusak' : (src.condition === 'Rusak' ? 'Rusak' : 'Tidak Rusak'),
             note: src.note || '',
             photo: src.photo || '',
-            followUp: src.followUp || 'Belum Ditindak Lanjut',
+            followUp: src.followUp || 'Belum Ditindaklanjuti',
             followUpNote: src.followUpNote || '',
             followUpPhoto: src.followUpPhoto || ''
           };
@@ -2358,7 +2358,7 @@
             condition: 'Tidak Rusak',
             note: '',
             photo: '',
-            followUp: 'Belum Ditindak Lanjut'
+            followUp: 'Belum Ditindaklanjuti'
           };
           if (!st.availability) st.availability = 'Ada';
           const isMissing = st.availability === 'Tidak Ada';
@@ -2469,8 +2469,8 @@
                       <label class="block text-[11px] font-semibold text-slate-700 mb-1">Status Tindak Lanjut</label>
                       <select onchange="updateItemField('${itemId}', 'followUp', this.value)"
                         class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-semibold text-slate-800 focus:bg-white focus:outline-none focus:border-emeraldBSN-700">
-                        <option value="Belum Ditindak Lanjut" ${st.followUp === 'Belum Ditindak Lanjut' ? 'selected' : ''}>Belum Ditindak Lanjut</option>
-                        <option value="Sudah Ditindak Lanjut" ${st.followUp === 'Sudah Ditindak Lanjut' ? 'selected' : ''}>Sudah Ditindak Lanjut</option>
+                        <option value="Belum Ditindaklanjuti" ${st.followUp === 'Belum Ditindaklanjuti' ? 'selected' : ''}>Belum Ditindaklanjuti</option>
+                        <option value="Sudah Ditindaklanjuti" ${st.followUp === 'Sudah Ditindaklanjuti' ? 'selected' : ''}>Sudah Ditindaklanjuti</option>
                       </select>
                     </div>
                     <div class="sm:col-span-7">
@@ -3159,7 +3159,7 @@
           })()}
             </td>
             <td class="py-3 px-1.5 text-center w-24">
-              <span class="block text-[10px] leading-tight font-semibold ${f.followUp === 'Sudah Diperbaiki' ? 'text-emeraldBSN-700' : 'text-rose-600'}">
+              <span class="block text-[10px] leading-tight font-semibold ${f.followUp === 'Sudah Ditindaklanjuti' ? 'text-emeraldBSN-700' : 'text-rose-600'}">
                 ${escapeHtml(f.followUp)}
               </span>
               ${f.followUpNote && f.followUpNote.trim() ? `<p class="mt-1 text-[10px] leading-tight text-slate-600 whitespace-pre-line text-left">${escapeHtml(f.followUpNote.trim())}</p>` : ''}
