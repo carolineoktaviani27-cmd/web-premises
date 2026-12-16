@@ -141,6 +141,15 @@
         display: none !important;
       }
 
+      body.printing-ranking #app-shell,
+      body.printing-ranking #login-screen {
+        display: none !important;
+      }
+
+      body.printing-ranking #ranking-pdf-print-container {
+        display: block !important;
+      }
+
       .app-main-wrapper {
         margin-left: 0 !important;
         width: 100% !important;
@@ -166,6 +175,7 @@
         zoom: 0.9 !important;
       }
 
+      /* Seragamkan layout A4 di HP maupun Desktop */
       .print-sheet .sm\:flex-row {
         flex-direction: row !important;
         align-items: center !important;
@@ -233,7 +243,137 @@
         margin: 10mm;
       }
     }
+
+    /* =====================================================================
+       CLEAN WHITE SOFT GLASSMORPHISM THEME
+    ===================================================================== */
+    body {
+      background:
+        radial-gradient(circle at 12% 15%, rgba(236, 253, 245, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(241, 245, 249, 0.75) 0%, transparent 50%),
+        #FFFFFF !important;
+      background-attachment: fixed !important;
+      color: #0F172A !important;
+    }
+
+    #login-screen,
+    #app-shell,
+    .app-main-wrapper {
+      background: transparent !important;
+    }
+
+    /* Sidebar & Topbar: Clean Frosted White Glass */
+    .app-sidebar {
+      background: rgba(255, 255, 255, 0.72) !important;
+      backdrop-filter: blur(24px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+      border-right: 1px solid rgba(226, 232, 240, 0.85) !important;
+      box-shadow: 4px 0 24px rgba(15, 23, 42, 0.03) !important;
+    }
+
+    .app-topbar,
+    #login-screen > header,
+    #login-screen > footer {
+      background: rgba(255, 255, 255, 0.75) !important;
+      backdrop-filter: blur(22px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(160%) !important;
+      border-color: rgba(226, 232, 240, 0.85) !important;
+      box-shadow: 0 2px 16px rgba(15, 23, 42, 0.025) !important;
+    }
+
+    /* Glass Cards on White Background */
+    #tab-dashboard > div.grid > div,
+    #tab-dashboard > div.bg-white,
+    #tab-form > div.bg-white,
+    #checklist-container > div.bg-white,
+    #tab-report-branch > div.no-print,
+    #tab-report-weekly > div.no-print,
+    #login-screen main > div.bg-white,
+    #cloud-modal > div,
+    #confirm-delete-modal > div,
+    #camera-modal > div {
+      background: rgba(255, 255, 255, 0.74) !important;
+      backdrop-filter: blur(22px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(160%) !important;
+      border: 1px solid rgba(226, 232, 240, 0.88) !important;
+      box-shadow:
+        0 10px 30px -10px rgba(15, 23, 42, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+    }
+
+    /* Nested / Inner Glass Panels */
+    #app-sidebar .bg-slate-50,
+    #tab-form .bg-slate-50,
+    #checklist-container .bg-white,
+    #monitoring-tbody,
+    #tab-dashboard .overflow-x-auto {
+      background: rgba(248, 250, 252, 0.65) !important;
+      border-color: rgba(226, 232, 240, 0.85) !important;
+    }
+
+    #monitoring-tbody tr {
+      border-color: rgba(226, 232, 240, 0.7) !important;
+    }
+
+    #monitoring-tbody tr:hover {
+      background: rgba(241, 245, 249, 0.75) !important;
+    }
+
+    #tab-dashboard thead,
+    #tab-report-branch thead.bg-slate-100 {
+      background: rgba(248, 250, 252, 0.88) !important;
+      backdrop-filter: blur(14px) !important;
+      border-color: rgba(226, 232, 240, 0.9) !important;
+    }
+
+    /* Soft Glass Inputs & Selects */
+    #tab-dashboard input,
+    #tab-dashboard select,
+    #app-sidebar input,
+    #app-sidebar select,
+    #tab-form input,
+    #tab-form select,
+    #tab-form textarea,
+    #tab-report-branch input,
+    #tab-report-branch select,
+    #tab-report-branch button[id$="-trigger"],
+    #tab-form button[id$="-trigger"],
+    #tab-report-weekly input,
+    #tab-report-weekly select,
+    #login-screen input,
+    #cloud-status-btn,
+    #active-slicer-badge {
+      background: rgba(255, 255, 255, 0.82) !important;
+      backdrop-filter: blur(12px) !important;
+      border: 1px solid rgba(203, 213, 225, 0.78) !important;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.02) !important;
+    }
+
+    #tab-dashboard input:focus,
+    #tab-dashboard select:focus,
+    #tab-form input:focus,
+    #tab-form select:focus,
+    #tab-form textarea:focus {
+      background: #FFFFFF !important;
+      border-color: #059669 !important;
+    }
+
+    /* Dropdown Popovers */
+    #form-branch-dropdown,
+    #report-branch-dropdown {
+      background: rgba(255, 255, 255, 0.92) !important;
+      backdrop-filter: blur(22px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(160%) !important;
+      border: 1px solid rgba(226, 232, 240, 0.95) !important;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+    }
   </style>
+
 </head>
 
 <body class="bg-white text-slate-900 antialiased selection:bg-emeraldBSN-100 selection:text-emeraldBSN-900">
@@ -243,11 +383,13 @@
     class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <!-- =====================================================================
-       1. LOGIN SCREEN
+       1. LOGIN SCREEN (CLEAN LIGHT MODE, DANANTARA KIRI, BSN KANAN)
   ===================================================================== -->
   <div id="login-screen" class="min-h-screen bg-slate-50 flex flex-col justify-between">
+    <!-- Top Bar: Danantara di Kiri, BSN di Kanan -->
     <header class="w-full bg-white border-b border-slate-200 px-4 sm:px-8 py-3.5">
       <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+        <!-- Left: Logo Danantara + Logo BSN Utama -->
         <div class="flex items-center gap-3">
           <img src="logo-danantara.png" data-brand-logo="danantara"
             onerror="this.onerror=null;this.src=DANANTARA_LOGO_SRC;" alt="Logo Danantara"
@@ -265,6 +407,7 @@
           </div>
         </div>
 
+        <!-- Right: Portal Badge -->
         <span
           class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-emeraldBSN-700 bg-emeraldBSN-50 border border-emeraldBSN-200 px-3 py-1.5 rounded-full">
           <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
@@ -273,6 +416,7 @@
       </div>
     </header>
 
+    <!-- Login Card Center -->
     <main class="flex-1 flex items-center justify-center px-4 py-10">
       <div class="w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-8">
         <div class="mb-6">
@@ -320,7 +464,7 @@
   </div>
 
   <!-- =====================================================================
-       2. MAIN APPLICATION SHELL
+       2. MAIN APPLICATION SHELL (PUSH-SIDEBAR + CLEAN WHITE LAYOUT)
   ===================================================================== -->
   <div id="app-shell" class="hidden min-h-screen bg-white">
 
@@ -333,6 +477,7 @@
       class="app-sidebar fixed top-0 left-0 bottom-0 z-50 bg-white border-r border-slate-200 flex flex-col justify-between overflow-y-auto overflow-x-hidden -translate-x-full lg:translate-x-0 transition-transform duration-300">
 
       <div>
+        <!-- Sidebar Top Brand + Pin Button -->
         <div class="h-16 px-4 border-b border-slate-200 flex items-center justify-between shrink-0">
           <div class="flex items-center gap-3 min-w-0">
             <img src="logo-bsn.png" data-brand-logo="bsn" onerror="this.onerror=null;this.src=BSN_LOGO_SRC;"
@@ -344,6 +489,7 @@
             </div>
           </div>
 
+          <!-- Pin Toggle (Desktop) & Close (Mobile) -->
           <button id="sidebar-pin-btn" onclick="togglePinSidebar()" title="Sematkan / Buka Kunci Sidebar"
             class="sidebar-expanded-only hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-lg text-slate-400 hover:text-emeraldBSN-700 hover:bg-emeraldBSN-50 transition cursor-pointer">
             <i data-lucide="pin" class="w-4 h-4"></i>
@@ -386,7 +532,7 @@
           </button>
         </div>
 
-        <!-- Global Slicer Section -->
+        <!-- Global Slicer Section (Expanded View) -->
         <div
           class="sidebar-expanded-only px-4 py-3 mx-3 my-2 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
           <div class="flex items-center justify-between">
@@ -469,12 +615,13 @@
       </div>
     </aside>
 
-    <!-- RIGHT MAIN WRAPPER -->
+    <!-- RIGHT MAIN WRAPPER (SHIFTS WITH PUSH-SIDEBAR) -->
     <div class="app-main-wrapper min-h-screen flex flex-col bg-slate-50/70">
 
-      <!-- TOP HEADER BAR -->
+      <!-- TOP HEADER BAR (LOGO DANANTARA DI KIRI, LOGO BSN DI KANAN) -->
       <header
         class="app-topbar sticky top-0 z-30 h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4">
+        <!-- Left: Hamburger (Mobile) + Official Logo Danantara -->
         <div class="flex items-center gap-3 min-w-0">
           <button onclick="openMobileSidebar()"
             class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer shrink-0">
@@ -499,6 +646,7 @@
           </div>
         </div>
 
+        <!-- Right: Active Slicer Pill & Quick Actions -->
         <div class="flex items-center gap-2.5 shrink-0">
           <div id="active-slicer-badge"
             class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-600">
@@ -524,9 +672,10 @@
       <main class="main-content-area flex-1 p-4 sm:p-6 lg:p-8 max-w-[1600px] w-full mx-auto">
 
         <!-- ===============================================================
-             TAB 1: DASHBOARD SUMMARY
+             TAB 1: DASHBOARD SUMMARY (KPI + 3 CHARTS + MONITORING 119 CABANG)
         =============================================================== -->
         <section id="tab-dashboard" class="space-y-6">
+          <!-- Page Heading & Mobile Quick Slicer -->
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h1 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">Penilaian Pantang Pulang
@@ -535,11 +684,6 @@
                 kelayakan fisik di 119 kantor cabang.</p>
             </div>
             <div class="flex items-center gap-2">
-              <button onclick="pullFromCloud(false)"
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emeraldBSN-50 border border-emeraldBSN-200 hover:bg-emeraldBSN-700 hover:text-white text-xs font-semibold text-emeraldBSN-700 shadow-sm transition cursor-pointer">
-                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                <span>Sinkronkan Sheet</span>
-              </button>
               <button onclick="exportToExcel()"
                 class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-emeraldBSN-700 text-xs font-semibold text-slate-700 hover:text-emeraldBSN-700 shadow-sm transition cursor-pointer">
                 <i data-lucide="download" class="w-3.5 h-3.5 text-emeraldBSN-700"></i>
@@ -550,6 +694,7 @@
 
           <!-- 4 KPI CARDS -->
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <!-- KPI 1: Cabang Terinput -->
             <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-start justify-between">
               <div>
                 <p class="text-xs font-semibold text-slate-500">Cabang Terinput</p>
@@ -566,6 +711,7 @@
               </div>
             </div>
 
+            <!-- KPI 2: Rata-rata Skor Premises -->
             <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-start justify-between">
               <div>
                 <p class="text-xs font-semibold text-slate-500">Rata-Rata Skor Premises</p>
@@ -582,6 +728,7 @@
               </div>
             </div>
 
+            <!-- KPI 3: Total Temuan -->
             <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-start justify-between">
               <div>
                 <p class="text-xs font-semibold text-slate-500">Total Temuan</p>
@@ -599,6 +746,7 @@
               </div>
             </div>
 
+            <!-- KPI 4: Cabang Tidak Sesuai Standar (<90%) -->
             <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-start justify-between">
               <div>
                 <p class="text-xs font-semibold text-slate-500">Tidak Sesuai Standar (&lt;90%)</p>
@@ -616,13 +764,14 @@
             </div>
           </div>
 
-          <!-- 3 CHARTS ROW -->
+          <!-- 3 CHARTS ROW (FIXED HEIGHT 280px SO NEVER DISTORTED) -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Chart 1: Line Chart Tren Temuan per Week -->
             <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm lg:col-span-4 flex flex-col">
               <div class="flex items-center justify-between mb-3">
                 <div>
                   <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Tren Temuan per Week</h2>
-                  <p class="text-xs text-slate-500">Akumulasi item bermasalah (W1–W4)</p>
+                  <p class="text-xs text-slate-500">Akumulasi item Kotor &amp; Rusak (W1–W4)</p>
                 </div>
                 <span
                   class="px-2.5 py-1 rounded-lg bg-emeraldBSN-50 text-emeraldBSN-700 text-[11px] font-semibold">Line</span>
@@ -632,6 +781,7 @@
               </div>
             </div>
 
+            <!-- Chart 2: Pie Chart Distribusi Kategori Kepatuhan Cabang -->
             <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm lg:col-span-4 flex flex-col">
               <div class="flex items-center justify-between mb-3">
                 <div>
@@ -647,6 +797,7 @@
               </div>
             </div>
 
+            <!-- Chart 3: Bar Chart Distribusi Temuan per Area Premises -->
             <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm lg:col-span-4 flex flex-col">
               <div class="flex items-center justify-between mb-3">
                 <div>
@@ -662,32 +813,75 @@
             </div>
           </div>
 
-          <!-- MONITORING 119 CABANG TABLE -->
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+          <!-- ROW CHART GABUNGAN CABANG KRITIS & PERHATIAN -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
               <div>
-                <h2 class="font-display font-bold text-base sm:text-lg text-slate-900">Monitoring Skor Premises 119
-                  Cabang</h2>
-                <p class="text-xs text-slate-500">Pantau skor mingguan (Week 1–4), status kepatuhan, serta akses cepat
-                  Edit penilaian dan cetak Laporan PDF.</p>
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-5 rounded-full bg-gradient-to-b from-rose-500 to-amber-400"></span>
+                  <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Monitoring Cabang Perhatian &amp; Kritis</h2>
+                </div>
+                <p id="chart-attention-critical-subtitle" class="text-xs text-slate-500 mt-0.5 ml-4">Rekapitulasi cabang dengan skor di bawah standar optimal (&lt; 95%)</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="badge-count-critical" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50/90 text-rose-700 border border-rose-200/80 text-[11px] font-semibold">
+                  <span class="w-2 h-2 rounded-full bg-rose-500"></span>Kritis (&lt;90%): 0
+                </span>
+                <span id="badge-count-attention" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50/90 text-amber-700 border border-amber-200/80 text-[11px] font-semibold">
+                  <span class="w-2 h-2 rounded-full bg-amber-400"></span>Perhatian (90–94.9%): 0
+                </span>
+              </div>
+            </div>
+            <div id="chart-attention-critical-wrapper" class="relative w-full h-[280px]">
+              <canvas id="chart-attention-critical-branches"></canvas>
+            </div>
+          </div>
+
+          <!-- MONITORING 119 CABANG TABLE (TANPA PANEL TINDAK LANJUT) -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 mb-4">
+              <div class="shrink-0">
+                <h2 class="font-display font-bold text-base sm:text-lg text-slate-900">Monitoring Skor Premises 119 Cabang</h2>
+                <p class="text-xs text-slate-500">Pantau skor mingguan (Week 1–4), status kepatuhan, ranking, serta ekspor rekap mingguan.</p>
               </div>
 
-              <div class="flex flex-wrap items-center gap-2">
-                <div class="relative">
-                  <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <div class="flex items-center gap-2 overflow-x-auto pb-1 xl:pb-0 shrink-0">
+                <div class="relative shrink-0">
+                  <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
                   <input id="monitoring-search" type="text" oninput="renderDashboard()"
-                    placeholder="Cari nama cabang..."
-                    class="pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-800 focus:bg-white focus:outline-none focus:border-emeraldBSN-700 w-48 sm:w-56" />
+                    placeholder="Cari cabang..."
+                    class="pl-8 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-800 focus:bg-white focus:outline-none focus:border-emeraldBSN-700 w-40 sm:w-44" />
                 </div>
 
                 <select id="monitoring-status-filter" onchange="renderDashboard()"
-                  class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 focus:bg-white focus:outline-none focus:border-emeraldBSN-700">
+                  class="px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 focus:bg-white focus:outline-none focus:border-emeraldBSN-700 shrink-0">
                   <option value="ALL">Semua Status (119)</option>
                   <option value="OPTIMAL">Optimal (≥ 95%)</option>
                   <option value="PERHATIAN">Perhatian (90% – 94.9%)</option>
                   <option value="KRITIS">Kritis (&lt; 90%)</option>
                   <option value="BELUM">Belum Input</option>
                 </select>
+
+                <select id="monitoring-rank-filter" onchange="renderDashboard()"
+                  class="px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-emeraldBSN-700 focus:bg-white focus:outline-none focus:border-emeraldBSN-700 shrink-0">
+                  <option value="DEFAULT">Urutan Default</option>
+                  <option value="HIGHEST_W1">Tertinggi - Week 1</option>
+                  <option value="LOWEST_W1">Terendah - Week 1</option>
+                  <option value="HIGHEST_W2">Tertinggi - Week 2</option>
+                  <option value="LOWEST_W2">Terendah - Week 2</option>
+                  <option value="HIGHEST_W3">Tertinggi - Week 3</option>
+                  <option value="LOWEST_W3">Terendah - Week 3</option>
+                  <option value="HIGHEST_W4">Tertinggi - Week 4</option>
+                  <option value="LOWEST_W4">Terendah - Week 4</option>
+                  <option value="HIGHEST_AVG">Tertinggi - Rata-rata</option>
+                  <option value="LOWEST_AVG">Terendah - Rata-rata</option>
+                </select>
+
+                <button type="button" onclick="downloadRankingPdf()"
+                  class="px-3.5 py-2 rounded-xl bg-emeraldBSN-700 hover:bg-emeraldBSN-800 text-white text-xs font-semibold shadow-sm transition inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer">
+                  <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+                  <span>Download PDF Ranking</span>
+                </button>
               </div>
             </div>
 
@@ -695,7 +889,7 @@
               <table class="w-full text-left border-collapse min-w-[780px]">
                 <thead class="sticky top-0 z-10 bg-slate-50 border-b border-slate-200">
                   <tr class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                    <th class="py-3 px-3.5 text-center w-12">No</th>
+                    <th id="monitoring-col-no" class="py-3 px-3.5 text-center w-14">No</th>
                     <th class="py-3 px-4">Nama Cabang</th>
                     <th class="py-3 px-3 text-center">Week 1</th>
                     <th class="py-3 px-3 text-center">Week 2</th>
@@ -706,6 +900,7 @@
                   </tr>
                 </thead>
                 <tbody id="monitoring-tbody" class="divide-y divide-slate-100 text-xs bg-white">
+                  <!-- Rendered via JS -->
                 </tbody>
               </table>
             </div>
@@ -716,6 +911,7 @@
              TAB 2: FORM PENILAIAN 72 CHECKLIST PREMISES
         =============================================================== -->
         <section id="tab-form" class="hidden space-y-5">
+          <!-- Sticky Score & Metadata Header -->
           <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm sticky top-16 z-20">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div>
@@ -727,6 +923,7 @@
                   Premises</h1>
               </div>
 
+              <!-- Live Score Box -->
               <div
                 class="flex flex-wrap items-center gap-3 sm:gap-4 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5">
                 <div>
@@ -748,6 +945,7 @@
               </div>
             </div>
 
+            <!-- Metadata Inputs: Cabang (Searchable), Tanggal Input, Bulan, Week 1-4, Observer, Sumber Observasi -->
             <div
               class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3 mt-4 pt-4 border-t border-slate-100">
               <div class="sm:col-span-2 lg:col-span-1 xl:col-span-2 relative" id="form-branch-combobox">
@@ -813,6 +1011,7 @@
             </div>
           </div>
 
+          <!-- Quick Action Bar -->
           <div
             class="flex flex-wrap items-center justify-between gap-2 bg-emeraldBSN-50/70 border border-emeraldBSN-200 rounded-xl px-4 py-2.5 text-xs">
             <p class="text-emeraldBSN-900 font-medium">
@@ -836,9 +1035,12 @@
             </div>
           </div>
 
+          <!-- 6 Categories Container (72 Items) -->
           <div id="checklist-container" class="space-y-5">
+            <!-- Rendered by JS -->
           </div>
 
+          <!-- Catatan Tambahan di Bawah Form Checklist (Tidak Mengurangi Skor) -->
           <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
               <div>
@@ -855,14 +1057,16 @@
               </button>
             </div>
             <div id="form-notes-list" class="space-y-3">
+              <!-- Rendered by JS -->
             </div>
           </div>
         </section>
 
         <!-- ===============================================================
-             TAB 3: LAPORAN PER CABANG
+             TAB 3: LAPORAN PER CABANG (SIAP CETAK PDF + TANDA TANGAN)
         =============================================================== -->
         <section id="tab-report-branch" class="hidden space-y-5">
+          <!-- Filter Controls (Hidden on Print) -->
           <div class="no-print bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1">
@@ -919,19 +1123,23 @@
               </div>
             </div>
 
+            <!-- Status Week 1-4 Quick Bar -->
             <div id="report-weeks-bar" class="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2 text-xs">
             </div>
           </div>
 
+          <!-- Printable A4 Sheet -->
           <div id="branch-pdf-sheet"
             class="print-sheet bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm max-w-4xl mx-auto">
+            <!-- Rendered by JS -->
           </div>
         </section>
 
         <!-- ===============================================================
-             TAB 4: LAPORAN KONSOLIDASI MINGGUAN
+             TAB 4: LAPORAN KONSOLIDASI MINGGUAN (HIGHLIGHT TEMUAN)
         =============================================================== -->
         <section id="tab-report-weekly" class="hidden space-y-5">
+          <!-- Controls -->
           <div
             class="no-print bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full sm:w-auto sm:min-w-[340px]">
@@ -959,8 +1167,10 @@
             </button>
           </div>
 
+          <!-- Printable Weekly Consolidation Sheet -->
           <div id="weekly-pdf-sheet"
             class="print-sheet bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm max-w-5xl mx-auto">
+            <!-- Rendered by JS -->
           </div>
         </section>
 
@@ -969,7 +1179,14 @@
   </div>
 
   <!-- =====================================================================
-       3. MODAL PENGATURAN SYNC CLOUD
+       2B. PRINTABLE RANKING PDF CONTAINER (KHUSUS CETAK PDF RANKING)
+  ===================================================================== -->
+  <div id="ranking-pdf-print-container" class="hidden">
+    <div id="ranking-pdf-sheet" class="print-sheet bg-white p-6 mx-auto max-w-5xl"></div>
+  </div>
+
+  <!-- =====================================================================
+       3. MODAL PENGATURAN SYNC CLOUD (GOOGLE APPS SCRIPT / SHEETS)
   ===================================================================== -->
   <div id="cloud-modal"
     class="fixed inset-0 z-[80] hidden items-center justify-center bg-slate-900/50 backdrop-blur-[1px] p-4">
@@ -1046,7 +1263,9 @@
     </div>
   </div>
 
-  <!-- MODAL LIGHTBOX PREVIEW FOTO TEMUAN -->
+  <!-- =====================================================================
+       3B. MODAL LIGHTBOX PREVIEW FOTO TEMUAN
+  ===================================================================== -->
   <div id="photo-modal" onclick="closePhotoModal(event)"
     class="fixed inset-0 z-[95] hidden items-center justify-center bg-slate-950/80 backdrop-blur-xs p-4">
     <div onclick="event.stopPropagation()"
@@ -1068,7 +1287,9 @@
     </div>
   </div>
 
-  <!-- MODAL KONFIRMASI HAPUS PENILAIAN -->
+  <!-- =====================================================================
+       3C. MODAL KONFIRMASI HAPUS PENILAIAN
+  ===================================================================== -->
   <div id="confirm-delete-modal" onclick="closeDeleteModal(event)"
     class="fixed inset-0 z-[90] hidden items-center justify-center bg-slate-900/55 backdrop-blur-[1px] p-4">
     <div onclick="event.stopPropagation()"
@@ -1100,7 +1321,9 @@
     </div>
   </div>
 
-  <!-- MODAL KAMERA LANGSUNG -->
+  <!-- =====================================================================
+       3D. MODAL KAMERA LANGSUNG (HP / WEBCAM DEVICE)
+  ===================================================================== -->
   <div id="camera-modal" onclick="closeCameraModal()"
     class="fixed inset-0 z-[96] hidden items-center justify-center bg-slate-950/80 backdrop-blur-xs p-4">
     <div onclick="event.stopPropagation()"
@@ -1118,6 +1341,25 @@
 
       <div class="bg-slate-950 relative flex items-center justify-center aspect-video overflow-hidden">
         <video id="camera-preview" autoplay playsinline muted class="w-full h-full object-cover"></video>
+        <div id="camera-watermark-preview"
+          class="pointer-events-none absolute inset-x-0 bottom-0 px-3.5 pt-6 pb-3 bg-gradient-to-t from-black/80 via-black/45 to-transparent text-white flex items-end justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2.5">
+              <span id="cam-live-time" class="font-display font-bold text-2xl sm:text-3xl tracking-tight leading-none drop-shadow">00:00</span>
+              <span class="w-[3px] h-7 rounded-full bg-emerald-400 shrink-0"></span>
+              <div class="leading-tight text-[11px] font-semibold drop-shadow">
+                <span id="cam-live-date" class="block">00/00/0000</span>
+                <span id="cam-live-day" class="block text-slate-200">Senin</span>
+              </div>
+            </div>
+            <p id="cam-live-branch" class="text-[11px] font-semibold text-white truncate mt-1.5 drop-shadow">Bank Syariah Nasional</p>
+            <p id="cam-live-location" class="text-[10px] text-slate-200 leading-snug line-clamp-2 drop-shadow">Mendeteksi lokasi cabang...</p>
+          </div>
+          <div class="text-right shrink-0 leading-tight drop-shadow">
+            <span class="block font-display font-extrabold text-xs tracking-wide text-amber-300">BSN</span>
+            <span class="block text-[9px] text-slate-200">Verified Premises</span>
+          </div>
+        </div>
         <p id="camera-status-msg"
           class="hidden absolute inset-x-4 text-center text-xs text-slate-200 bg-slate-900/80 px-3 py-2 rounded-xl"></p>
       </div>
@@ -1149,7 +1391,10 @@
        4. APPLICATION JAVASCRIPT LOGIC
   ===================================================================== -->
   <script>
-    const BSN_LOGO_SRC = 'data:image/png;base64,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';
+    // =========================================================================
+    // 0. OFFICIAL BRAND LOGOS (DANANTARA LEFT, BSN RIGHT)
+    // =========================================================================
+    const BSN_LOGO_SRC = 'data:image/png;base64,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';
     const DANANTARA_LOGO_SRC = 'data:image/png;base64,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';
 
     if (typeof window.lucide === 'undefined') {
@@ -1282,7 +1527,7 @@
     // Flatten 72 Checklist Items with Index
     const FLAT_CHECKLIST = [];
     PREMISES_CHECKLIST.forEach((catObj, cIdx) => {
-      catObj.items.forEach((itemName) => {
+      catObj.items.forEach((itemName, iIdx) => {
         FLAT_CHECKLIST.push({
           id: `ITEM_${FLAT_CHECKLIST.length + 1}`,
           number: FLAT_CHECKLIST.length + 1,
@@ -1329,16 +1574,19 @@
     }));
 
     // =========================================================================
-    // C. STATE & STORAGE
+    // C. STATE & INITIAL SEED DATA
     // =========================================================================
     const DB_KEY = 'bsn_premises_72_v3';
     const AUTH_KEY = 'bsn_premises_auth_v3';
     const CLOUD_URL_KEY = 'bsn_premises_cloud_url_v3';
-    const DEFAULT_CLOUD_URL = 'https://script.google.com/macros/s/AKfycbwluRMH47jaVrWfcBYbTB-3MgRixY92dgDJV6oLQl-Hb_Y4WAeSwzz7qdnNj2hRqe97/exec';
+    const DEFAULT_CLOUD_URL = 'https://script.google.com/macros/s/AKfycbyIrS7gLusphHvVPP6-ZdYcAyrRI6W6IqMPV5RvGSTQ31nxRsN4VWcugiwOc5hmyDI/exec';
 
     function getCloudUrl() {
       const saved = (localStorage.getItem(CLOUD_URL_KEY) || '').trim();
-      return saved || DEFAULT_CLOUD_URL;
+      if (!saved || saved !== DEFAULT_CLOUD_URL) {
+        return DEFAULT_CLOUD_URL;
+      }
+      return saved;
     }
 
     let inspectionsDB = [];
@@ -1355,6 +1603,8 @@
     let chartWeeklyInstance = null;
     let chartPieInstance = null;
     let chartAreaInstance = null;
+    let chartAttentionCriticalInstance = null;
+    let lastDisplayedMonitoringRows = [];
 
     function createDefaultItemsMap() {
       const map = {};
@@ -1368,7 +1618,7 @@
           condition: 'Tidak Rusak',
           note: '',
           photo: '',
-          followUp: 'Belum Ditindaklanjuti',
+          followUp: 'Belum Diperbaiki',
           followUpNote: '',
           followUpPhoto: ''
         };
@@ -1391,7 +1641,7 @@
             condition: availability === 'Tidak Ada' ? 'Tidak Rusak' : (src.condition === 'Rusak' ? 'Rusak' : 'Tidak Rusak'),
             note: src.note || '',
             photo: src.photo || '',
-            followUp: src.followUp || 'Belum Ditindaklanjuti',
+            followUp: src.followUp || 'Belum Diperbaiki',
             followUpNote: src.followUpNote || '',
             followUpPhoto: src.followUpPhoto || ''
           };
@@ -1491,7 +1741,7 @@
     }
 
     // =========================================================================
-    // D. AUTHENTICATION
+    // D. AUTHENTICATION (LOGIN / LOGOUT - SINGLE ROLE: ADMIN BSN)
     // =========================================================================
     function handleLogin(e) {
       e.preventDefault();
@@ -1714,6 +1964,7 @@
       filterBranchDropdown('form');
       filterBranchDropdown('report');
 
+      // Set default date today
       const todayStr = new Date().toISOString().split('T')[0];
       document.getElementById('form-date').value = todayStr;
     }
@@ -1741,7 +1992,7 @@
     }
 
     // =========================================================================
-    // G. DASHBOARD RENDERING
+    // G. DASHBOARD RENDERING (KPI + 3 CHARTS + MONITORING 119 CABANG)
     // =========================================================================
     function getComplianceCategory(score, hasRecord) {
       if (!hasRecord || score === null || score === undefined) {
@@ -1783,6 +2034,7 @@
       const inputtedBranchIds = new Set(filteredRecords.map(r => r.branchId));
       const totalInputtedBranches = inputtedBranchIds.size;
 
+      let sumScores = 0;
       let totalFindings = 0;
       let totalDirty = 0;
       let totalDamaged = 0;
@@ -1790,12 +2042,14 @@
 
       filteredRecords.forEach(rec => {
         const m = calculateScoreFromItems(normalizeItemsMap(rec.items));
+        sumScores += m.score;
         totalFindings += m.issueCount;
         totalDirty += m.dirtyCount;
         totalDamaged += m.damagedCount;
         totalMissing += m.missingCount;
       });
 
+      // Evaluate all 119 branches for the selected month & week slicer
       let countOptimal = 0;
       let countPerhatian = 0;
       let countKritis = 0;
@@ -1839,6 +2093,7 @@
           w2: getWeekScore(w2),
           w3: getWeekScore(w3),
           w4: getWeekScore(w4),
+          avgScore: avgBranchScore,
           status
         };
       });
@@ -1847,6 +2102,7 @@
         ? (sumBranchAvgScores / inputtedBranchCount).toFixed(1)
         : '0.0';
 
+      // Update 4 KPI Cards
       document.getElementById('kpi-branches').textContent = totalInputtedBranches;
       document.getElementById('kpi-branches-pct').textContent = `${((totalInputtedBranches / 119) * 100).toFixed(1)}% Cakupan Outlet`;
       document.getElementById('kpi-avg-score').textContent = `${avgScore}%`;
@@ -1855,17 +2111,48 @@
       document.getElementById('kpi-critical-count').textContent = countKritis;
       document.getElementById('kpi-critical-sub').textContent = `${countPerhatian} Perhatian • ${countOptimal} Optimal`;
 
-      renderDashboardCharts({ countOptimal, countPerhatian, countKritis, countBelum }, filteredRecords);
+      // Render 4 Charts (termasuk Grafik Cabang Terbaik & Terendah)
+      renderDashboardCharts({ countOptimal, countPerhatian, countKritis, countBelum }, filteredRecords, branchRows);
 
+      // Render Monitoring Table
       const searchQuery = (document.getElementById('monitoring-search')?.value || '').trim().toLowerCase();
       const statusFilter = document.getElementById('monitoring-status-filter')?.value || 'ALL';
+      const rankFilter = document.getElementById('monitoring-rank-filter')?.value || 'DEFAULT';
 
-      const displayedRows = branchRows.filter(row => {
+      let displayedRows = branchRows.filter(row => {
         const matchSlicer = slicer.branchId === 'ALL' || row.branch.id === slicer.branchId;
         const matchSearch = !searchQuery || row.branch.name.toLowerCase().includes(searchQuery);
         const matchStatus = statusFilter === 'ALL' || row.status.key === statusFilter;
         return matchSlicer && matchSearch && matchStatus;
       });
+
+      const colNoHeader = document.getElementById('monitoring-col-no');
+      if (rankFilter !== 'DEFAULT') {
+        if (colNoHeader) colNoHeader.textContent = 'Rank';
+        const metricKeyMap = {
+          HIGHEST_W1: 'w1', LOWEST_W1: 'w1',
+          HIGHEST_W2: 'w2', LOWEST_W2: 'w2',
+          HIGHEST_W3: 'w3', LOWEST_W3: 'w3',
+          HIGHEST_W4: 'w4', LOWEST_W4: 'w4',
+          HIGHEST_AVG: 'avgScore', LOWEST_AVG: 'avgScore'
+        };
+        const mKey = metricKeyMap[rankFilter] || 'avgScore';
+        const isAsc = rankFilter.startsWith('LOWEST');
+
+        displayedRows = [...displayedRows].sort((a, b) => {
+          const valA = a[mKey];
+          const valB = b[mKey];
+          const hasA = valA !== null && valA !== undefined;
+          const hasB = valB !== null && valB !== undefined;
+          if (!hasA && !hasB) return a.no - b.no;
+          if (!hasA) return 1;
+          if (!hasB) return -1;
+          if (valA === valB) return a.no - b.no;
+          return isAsc ? valA - valB : valB - valA;
+        });
+      } else {
+        if (colNoHeader) colNoHeader.textContent = 'No';
+      }
 
       const formatScoreCell = (val) => {
         if (val === null || val === undefined) return `<span class="text-slate-300">-</span>`;
@@ -1876,6 +2163,18 @@
             : 'text-rose-600 font-bold';
         return `<span class="${cls}">${val.toFixed(1)}%</span>`;
       };
+
+      lastDisplayedMonitoringRows = displayedRows.map((row, dispIdx) => ({
+        rank: rankFilter !== 'DEFAULT' ? dispIdx + 1 : row.no,
+        noCabang: row.no,
+        branchName: row.branch.name,
+        w1: row.w1,
+        w2: row.w2,
+        w3: row.w3,
+        w4: row.w4,
+        avgScore: row.avgScore,
+        statusLabel: row.status.label
+      }));
 
       const tbody = document.getElementById('monitoring-tbody');
       if (displayedRows.length === 0) {
@@ -1888,9 +2187,24 @@
         return;
       }
 
-      tbody.innerHTML = displayedRows.map(row => `
+      tbody.innerHTML = displayedRows.map((row, dispIdx) => {
+        const metricKeyMap = {
+          HIGHEST_W1: 'w1', LOWEST_W1: 'w1',
+          HIGHEST_W2: 'w2', LOWEST_W2: 'w2',
+          HIGHEST_W3: 'w3', LOWEST_W3: 'w3',
+          HIGHEST_W4: 'w4', LOWEST_W4: 'w4',
+          HIGHEST_AVG: 'avgScore', LOWEST_AVG: 'avgScore'
+        };
+        const activeMKey = metricKeyMap[rankFilter];
+        const hasRankedVal = rankFilter !== 'DEFAULT' && activeMKey && row[activeMKey] !== null && row[activeMKey] !== undefined;
+        const rankDisplay = rankFilter !== 'DEFAULT'
+          ? (hasRankedVal
+            ? `<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md text-[11px] font-bold ${rankFilter.startsWith('LOWEST') ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-emeraldBSN-50 text-emeraldBSN-700 border border-emeraldBSN-200'}">#${dispIdx + 1}</span>`
+            : `<span class="text-slate-300">-</span>`)
+          : row.no;
+        return `
         <tr class="hover:bg-slate-50 transition">
-          <td class="py-2.5 px-3.5 text-center text-slate-400 font-medium">${row.no}</td>
+          <td class="py-2.5 px-3.5 text-center text-slate-400 font-medium">${rankDisplay}</td>
           <td class="py-2.5 px-4 font-semibold text-slate-800">${escapeHtml(row.branch.name)}</td>
           <td class="py-2.5 px-3 text-center">${formatScoreCell(row.w1)}</td>
           <td class="py-2.5 px-3 text-center">${formatScoreCell(row.w2)}</td>
@@ -1916,12 +2230,28 @@
             </div>
           </td>
         </tr>
-      `).join('');
+      `;
+      }).join('');
 
       lucide.createIcons();
     }
 
-    function renderDashboardCharts(compliance, filteredRecords) {
+    function renderDashboardCharts(compliance, filteredRecords, branchRows = []) {
+      const softTooltip = {
+        backgroundColor: 'rgba(255, 255, 255, 0.94)',
+        titleColor: '#0F172A',
+        bodyColor: '#334155',
+        borderColor: 'rgba(203, 213, 225, 0.9)',
+        borderWidth: 1,
+        padding: 10,
+        cornerRadius: 12,
+        displayColors: true
+      };
+
+      const softGridColor = 'rgba(148, 163, 184, 0.16)';
+      const softTickColor = '#64748B';
+
+      // 1. Line Chart: Tren Temuan Premises per Week (Week 1 - Week 4)
       const weeks = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
       const weeklyIssues = weeks.map(w => {
         const recs = inspectionsDB.filter(r =>
@@ -1929,11 +2259,15 @@
           r.month === slicer.month &&
           r.week === w
         );
-        return recs.reduce((sum, item) => sum + calculateScoreFromItems(normalizeItemsMap(item.items)).issueCount, 0);
+        return recs.reduce((sum, item) => sum + (item.issueCount || 0), 0);
       });
 
       const ctxWeekly = document.getElementById('chart-weekly-trend').getContext('2d');
       if (chartWeeklyInstance) chartWeeklyInstance.destroy();
+      const weeklyGrad = ctxWeekly.createLinearGradient(0, 0, 0, 260);
+      weeklyGrad.addColorStop(0, 'rgba(52, 211, 153, 0.24)');
+      weeklyGrad.addColorStop(1, 'rgba(52, 211, 153, 0.01)');
+
       chartWeeklyInstance = new Chart(ctxWeekly, {
         type: 'line',
         data: {
@@ -1941,16 +2275,16 @@
           datasets: [{
             label: 'Total Temuan',
             data: weeklyIssues,
-            borderColor: '#006747',
-            backgroundColor: 'rgba(0, 103, 71, 0.10)',
-            borderWidth: 3,
+            borderColor: 'rgba(16, 185, 129, 0.78)',
+            backgroundColor: weeklyGrad,
+            borderWidth: 2.5,
             pointBackgroundColor: '#FFFFFF',
-            pointBorderColor: '#006747',
-            pointBorderWidth: 2.5,
-            pointRadius: 5,
-            pointHoverRadius: 7,
+            pointBorderColor: 'rgba(16, 185, 129, 0.85)',
+            pointBorderWidth: 2,
+            pointRadius: 4.5,
+            pointHoverRadius: 6.5,
             fill: true,
-            tension: 0.35
+            tension: 0.42
           }]
         },
         options: {
@@ -1959,29 +2293,33 @@
           plugins: {
             legend: { display: false },
             tooltip: {
+              ...softTooltip,
               callbacks: {
-                label: ctx => ` ${ctx.parsed.y} Temuan (Kotor/Rusak/Tidak Ada)`
+                label: ctx => ` ${ctx.parsed.y} Temuan (Kotor/Rusak)`
               }
             }
           },
           scales: {
             y: {
               beginAtZero: true,
-              ticks: { stepSize: 1, font: { size: 11 } },
-              grid: { color: '#F1F5F9' }
+              border: { display: false },
+              ticks: { stepSize: 1, font: { size: 11 }, color: softTickColor },
+              grid: { color: softGridColor }
             },
             x: {
-              ticks: { font: { size: 11 } },
+              border: { display: false },
+              ticks: { font: { size: 11 }, color: softTickColor },
               grid: { display: false }
             }
           }
         }
       });
 
+      // 2. Doughnut Chart: Distribusi Kategori Kepatuhan Cabang
       const ctxPie = document.getElementById('chart-compliance-pie').getContext('2d');
       if (chartPieInstance) chartPieInstance.destroy();
       chartPieInstance = new Chart(ctxPie, {
-        type: 'pie',
+        type: 'doughnut',
         data: {
           labels: [
             'Optimal (≥95%)',
@@ -1997,29 +2335,34 @@
               compliance.countBelum
             ],
             backgroundColor: [
-              '#006747',
-              '#F59E0B',
-              '#EF4444',
-              '#CBD5E1'
+              'rgba(52, 211, 153, 0.68)',  // Soft Mint Emerald
+              'rgba(251, 191, 36, 0.65)',  // Soft Pastel Amber
+              'rgba(251, 113, 133, 0.65)', // Soft Pastel Rose
+              'rgba(203, 213, 225, 0.55)'  // Soft Slate
             ],
             borderColor: '#FFFFFF',
             borderWidth: 2,
-            hoverOffset: 6
+            hoverOffset: 5
           }]
         },
         options: {
+          cutout: '58%',
           responsive: true,
           maintainAspectRatio: false,
           plugins: {
             legend: {
               position: 'bottom',
               labels: {
-                boxWidth: 11,
-                padding: 10,
+                usePointStyle: true,
+                pointStyle: 'circle',
+                boxWidth: 8,
+                padding: 12,
+                color: '#475569',
                 font: { size: 11, family: 'Inter' }
               }
             },
             tooltip: {
+              ...softTooltip,
               callbacks: {
                 label: ctx => {
                   const val = ctx.parsed || 0;
@@ -2032,10 +2375,11 @@
         }
       });
 
+      // 3. Bar Chart: Distribusi Temuan per Area Premises (6 Kategori)
       const areaCounts = PREMISES_CHECKLIST.map(cat => {
         let total = 0;
         filteredRecords.forEach(rec => {
-          Object.values(normalizeItemsMap(rec.items)).forEach(it => {
+          Object.values(rec.items || {}).forEach(it => {
             if (it.category === cat.category && hasItemIssue(it)) {
               total++;
             }
@@ -2046,6 +2390,10 @@
 
       const ctxArea = document.getElementById('chart-area-bar').getContext('2d');
       if (chartAreaInstance) chartAreaInstance.destroy();
+      const areaGrad = ctxArea.createLinearGradient(0, 0, 0, 260);
+      areaGrad.addColorStop(0, 'rgba(16, 185, 129, 0.65)');
+      areaGrad.addColorStop(1, 'rgba(110, 231, 183, 0.30)');
+
       chartAreaInstance = new Chart(ctxArea, {
         type: 'bar',
         data: {
@@ -2053,10 +2401,13 @@
           datasets: [{
             label: 'Jumlah Temuan',
             data: areaCounts,
-            backgroundColor: '#006747',
-            hoverBackgroundColor: '#005238',
-            borderRadius: 8,
-            maxBarThickness: 34
+            backgroundColor: areaGrad,
+            hoverBackgroundColor: 'rgba(5, 150, 105, 0.78)',
+            borderColor: 'rgba(16, 185, 129, 0.45)',
+            borderWidth: 1,
+            borderRadius: 10,
+            borderSkipped: false,
+            maxBarThickness: 32
           }]
         },
         options: {
@@ -2065,6 +2416,7 @@
           plugins: {
             legend: { display: false },
             tooltip: {
+              ...softTooltip,
               callbacks: {
                 label: ctx => ` ${ctx.parsed.y} Item Bermasalah`
               }
@@ -2073,16 +2425,245 @@
           scales: {
             y: {
               beginAtZero: true,
-              ticks: { stepSize: 1, font: { size: 11 } },
-              grid: { color: '#F1F5F9' }
+              border: { display: false },
+              ticks: { stepSize: 1, font: { size: 11 }, color: softTickColor },
+              grid: { color: softGridColor }
             },
             x: {
-              ticks: { font: { size: 10 } },
+              border: { display: false },
+              ticks: { font: { size: 10 }, color: softTickColor },
               grid: { display: false }
             }
           }
         }
       });
+
+      // 4. Grafik Gabungan Cabang Kritis (< 90%) & Perhatian (90% - 94.9%) dengan Tampilan Halus & Nilai Persen (%)
+      const weekText = slicer.week === 'ALL' ? `Rata-Rata ${slicer.month}` : `${slicer.week} (${slicer.month})`;
+
+      const combinedAttCrit = branchRows
+        .filter(r => r.status && (r.status.key === 'KRITIS' || r.status.key === 'PERHATIAN'))
+        .sort((a, b) => a.avgScore - b.avgScore || a.no - b.no);
+
+      const critCount = combinedAttCrit.filter(r => r.status.key === 'KRITIS').length;
+      const attCount = combinedAttCrit.filter(r => r.status.key === 'PERHATIAN').length;
+
+      const subEl = document.getElementById('chart-attention-critical-subtitle');
+      const critBadgeEl = document.getElementById('badge-count-critical');
+      const attBadgeEl = document.getElementById('badge-count-attention');
+      if (subEl) subEl.textContent = `Total ${combinedAttCrit.length} cabang perlu perhatian & perbaikan • ${weekText}`;
+      if (critBadgeEl) critBadgeEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span>Kritis (&lt;90%): ${critCount}`;
+      if (attBadgeEl) attBadgeEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span>Perhatian (90–94.9%): ${attCount}`;
+
+      const wrapperEl = document.getElementById('chart-attention-critical-wrapper');
+      if (wrapperEl) {
+        const dynamicHeight = Math.max(250, Math.min(620, combinedAttCrit.length * 38 + 70));
+        wrapperEl.style.height = `${dynamicHeight}px`;
+      }
+
+      const ctxAttCrit = document.getElementById('chart-attention-critical-branches')?.getContext('2d');
+      if (ctxAttCrit) {
+        if (chartAttentionCriticalInstance) chartAttentionCriticalInstance.destroy();
+
+        const hasItems = combinedAttCrit.length > 0;
+        const labels = hasItems
+          ? combinedAttCrit.map(b => b.branch.name)
+          : ['Seluruh cabang terinput dalam kondisi Optimal (≥ 95%)'];
+        const dataVals = hasItems ? combinedAttCrit.map(b => b.avgScore) : [0];
+
+        const bgColors = hasItems
+          ? combinedAttCrit.map(b => {
+            const g = ctxAttCrit.createLinearGradient(0, 0, 420, 0);
+            if (b.status.key === 'KRITIS') {
+              g.addColorStop(0, 'rgba(254, 205, 211, 0.55)');
+              g.addColorStop(1, 'rgba(244, 63, 94, 0.78)');
+            } else {
+              g.addColorStop(0, 'rgba(254, 243, 199, 0.65)');
+              g.addColorStop(1, 'rgba(245, 158, 11, 0.78)');
+            }
+            return g;
+          })
+          : ['rgba(203, 213, 225, 0.45)'];
+
+        const borderColors = hasItems
+          ? combinedAttCrit.map(b =>
+            b.status.key === 'KRITIS' ? 'rgba(244, 63, 94, 0.55)' : 'rgba(245, 158, 11, 0.55)'
+          )
+          : ['rgba(203, 213, 225, 0.6)'];
+
+        const pctAndStatusPlugin = {
+          id: 'pctAndStatusPlugin',
+          afterDatasetsDraw(chart) {
+            if (!hasItems) return;
+            const { ctx: c } = chart;
+            const meta = chart.getDatasetMeta(0);
+            c.save();
+            c.font = '700 11px Inter, system-ui, sans-serif';
+            c.textBaseline = 'middle';
+            meta.data.forEach((bar, idx) => {
+              const item = combinedAttCrit[idx];
+              const val = dataVals[idx];
+              if (!item || val === null || val === undefined) return;
+              const isCrit = item.status.key === 'KRITIS';
+              c.fillStyle = isCrit ? '#BE123C' : '#B45309';
+              c.fillText(`${Number(val).toFixed(1)}% (${isCrit ? 'Kritis' : 'Perhatian'})`, bar.x + 8, bar.y);
+            });
+            c.restore();
+          }
+        };
+
+        chartAttentionCriticalInstance = new Chart(ctxAttCrit, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [{
+              label: 'Skor Premises (%)',
+              data: dataVals,
+              backgroundColor: bgColors,
+              borderColor: borderColors,
+              borderWidth: 1,
+              borderRadius: 10,
+              borderSkipped: false,
+              maxBarThickness: 26
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            layout: { padding: { right: 112 } },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                ...softTooltip,
+                callbacks: {
+                  label: c => hasItems
+                    ? ` Skor: ${Number(c.parsed.x).toFixed(1)}% • Status: ${combinedAttCrit[c.dataIndex].status.label}`
+                    : ' Seluruh cabang terinput dalam kondisi Optimal'
+                }
+              }
+            },
+            scales: {
+              x: {
+                min: 0,
+                max: 100,
+                border: { display: false },
+                ticks: { callback: v => v + '%', font: { size: 11 }, color: softTickColor },
+                grid: { color: softGridColor }
+              },
+              y: {
+                border: { display: false },
+                ticks: { font: { size: 11, weight: '600' }, color: '#1E293B' },
+                grid: { display: false }
+              }
+            }
+          },
+          plugins: [pctAndStatusPlugin]
+        });
+      }
+    }
+
+    function downloadRankingPdf() {
+      const rankSelectEl = document.getElementById('monitoring-rank-filter');
+      const statusSelectEl = document.getElementById('monitoring-status-filter');
+      const rankModeLabel = rankSelectEl ? rankSelectEl.options[rankSelectEl.selectedIndex].text : 'Urutan Default';
+      const statusModeLabel = statusSelectEl ? statusSelectEl.options[statusSelectEl.selectedIndex].text : 'Semua Status';
+      const rankFilterVal = rankSelectEl ? rankSelectEl.value : 'DEFAULT';
+
+      const rows = lastDisplayedMonitoringRows || [];
+      if (rows.length === 0) {
+        showToast('Tidak ada data cabang untuk dicetak ke PDF.', 'info');
+        return;
+      }
+
+      const formatScorePdf = (val) => {
+        if (val === null || val === undefined) return `<span style="color:#94A3B8;">-</span>`;
+        const color = val >= 95 ? '#006747' : val >= 90 ? '#D97706' : '#E11D48';
+        return `<span style="color:${color};font-weight:700;">${val.toFixed(1)}%</span>`;
+      };
+
+      const getStatusPillPdf = (label) => {
+        if (label.startsWith('Optimal')) {
+          return `<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;background:#ECFDF5;color:#006747;border:1px solid #A7F3D0;">${escapeHtml(label)}</span>`;
+        }
+        if (label.startsWith('Perhatian')) {
+          return `<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;background:#FFFBEB;color:#B45309;border:1px solid #FDE68A;">${escapeHtml(label)}</span>`;
+        }
+        if (label.startsWith('Kritis')) {
+          return `<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;background:#FFF1F2;color:#BE123C;border:1px solid #FECDD3;">${escapeHtml(label)}</span>`;
+        }
+        return `<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:600;background:#F1F5F9;color:#475569;border:1px solid #E2E8F0;">${escapeHtml(label)}</span>`;
+      };
+
+      const rowsHtml = rows.map((r, idx) => {
+        const rankNum = rankFilterVal !== 'DEFAULT' ? `#${idx + 1}` : r.noCabang;
+        return `
+          <tr style="border-bottom:1px solid #E2E8F0;">
+            <td style="padding:6px 8px;text-align:center;font-weight:700;color:#475569;">${rankNum}</td>
+            <td style="padding:6px 10px;font-weight:600;color:#0F172A;">${escapeHtml(r.branchName)}</td>
+            <td style="padding:6px 8px;text-align:center;">${formatScorePdf(r.w1)}</td>
+            <td style="padding:6px 8px;text-align:center;">${formatScorePdf(r.w2)}</td>
+            <td style="padding:6px 8px;text-align:center;">${formatScorePdf(r.w3)}</td>
+            <td style="padding:6px 8px;text-align:center;">${formatScorePdf(r.w4)}</td>
+            <td style="padding:6px 8px;text-align:center;background:#F8FAFC;">${formatScorePdf(r.avgScore)}</td>
+            <td style="padding:6px 8px;text-align:center;">${getStatusPillPdf(r.statusLabel)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const sheetEl = document.getElementById('ranking-pdf-sheet');
+      sheetEl.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:2px solid #006747;margin-bottom:16px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <img src="logo-danantara.png" onerror="this.onerror=null;this.src=DANANTARA_LOGO_SRC;" alt="Danantara" style="width:34px;height:34px;object-fit:contain;" />
+            <div style="width:1px;height:28px;background:#CBD5E1;"></div>
+            <img src="logo-bsn.png" onerror="this.onerror=null;this.src=BSN_LOGO_SRC;" alt="BSN" style="height:38px;width:auto;object-fit:contain;" />
+            <div>
+              <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;color:#006747;">BANK SYARIAH NASIONAL</div>
+              <div style="font-size:11px;color:#64748B;">Laporan Peringkat &amp; Rekapitulasi Skor Premises Mingguan</div>
+            </div>
+          </div>
+          <div style="text-align:right;font-size:11px;color:#334155;">
+            <div>Periode: <strong>${escapeHtml(slicer.month)}</strong></div>
+            <div>Total Ditampilkan: <strong>${rows.length} Cabang</strong></div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:10px 14px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;margin-bottom:14px;font-size:11px;color:#334155;">
+          <div>Urutan Peringkat: <strong style="color:#006747;">${escapeHtml(rankModeLabel)}</strong></div>
+          <div>Filter Status: <strong>${escapeHtml(statusModeLabel)}</strong></div>
+          <div>Dicetak: <strong>${escapeHtml(formatBsnTimestamp(new Date()).fullStr)}</strong></div>
+        </div>
+
+        <table style="width:100%;border-collapse:collapse;font-size:11px;border:1px solid #CBD5E1;">
+          <thead>
+            <tr style="background:#006747;color:#FFFFFF;">
+              <th style="padding:8px;text-align:center;width:48px;">${rankFilterVal !== 'DEFAULT' ? 'Rank' : 'No'}</th>
+              <th style="padding:8px 10px;text-align:left;">Nama Cabang</th>
+              <th style="padding:8px;text-align:center;">Week 1</th>
+              <th style="padding:8px;text-align:center;">Week 2</th>
+              <th style="padding:8px;text-align:center;">Week 3</th>
+              <th style="padding:8px;text-align:center;">Week 4</th>
+              <th style="padding:8px;text-align:center;">Rata-Rata</th>
+              <th style="padding:8px;text-align:center;">Status Kepatuhan</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
+      `;
+
+      const prevTitle = document.title;
+      document.title = `Ranking_Premises_BSN_${slicer.month}_${rankFilterVal.toLowerCase()}`;
+      document.body.classList.add('printing-ranking');
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => {
+          document.body.classList.remove('printing-ranking');
+          document.title = prevTitle;
+        }, 500);
+      }, 150);
     }
 
     function quickEditBranch(branchId) {
@@ -2283,7 +2864,7 @@
                     <i data-lucide="camera" class="w-3.5 h-3.5"></i>
                     <span>Kamera</span>
                   </button>
-                  <input id="cam-note-input-${idx}" type="file" accept="image/*" capture="environment" onchange="handleNotePhotoUpload(event, ${idx})" class="hidden" />
+                  <input id="cam-note-input-${idx}" type="file" accept="image/*" capture="environment" onchange="handleCameraInputUpload(event, 'note', ${idx})" class="hidden" />
                 </div>
                 ${(() => {
           const nPhotos = getPhotoArray(note.photo);
@@ -2358,7 +2939,7 @@
             condition: 'Tidak Rusak',
             note: '',
             photo: '',
-            followUp: 'Belum Ditindaklanjuti'
+            followUp: 'Belum Diperbaiki'
           };
           if (!st.availability) st.availability = 'Ada';
           const isMissing = st.availability === 'Tidak Ada';
@@ -2379,7 +2960,9 @@
                   <p class="text-sm font-semibold text-slate-800">${escapeHtml(itemName)}</p>
                 </div>
 
+                <!-- 3 Checklist Toggle Groups: (1) Ketersediaan, (2) Kebersihan & (3) Kondisi Fisik -->
                 <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                  <!-- Group 1: Ketersediaan -->
                   <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
                     <button type="button" onclick="updateItemStatus('${itemId}', 'availability', 'Ada')"
                       class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${!isMissing ? 'bg-emeraldBSN-700 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
@@ -2391,6 +2974,7 @@
                     </button>
                   </div>
 
+                  <!-- Group 2: Kebersihan -->
                   <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 ${isMissing ? 'opacity-40 pointer-events-none' : ''}">
                     <button type="button" onclick="updateItemStatus('${itemId}', 'clean', 'Bersih')"
                       class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${st.clean === 'Bersih' ? 'bg-emeraldBSN-700 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
@@ -2402,6 +2986,7 @@
                     </button>
                   </div>
 
+                  <!-- Group 3: Kondisi Fisik -->
                   <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 ${isMissing ? 'opacity-40 pointer-events-none' : ''}">
                     <button type="button" onclick="updateItemStatus('${itemId}', 'condition', 'Tidak Rusak')"
                       class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${st.condition === 'Tidak Rusak' ? 'bg-emeraldBSN-700 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
@@ -2415,7 +3000,9 @@
                 </div>
               </div>
 
+              <!-- Detail Temuan, Bukti Foto (Opsional) & Tindak Lanjut -->
               <div class="${hasIssue ? 'mt-4 pt-4 border-t border-rose-200/70 grid grid-cols-1 lg:grid-cols-2 gap-4' : 'hidden'}">
+                <!-- Kolom Kiri: Detail & Foto Temuan -->
                 <div class="p-3.5 rounded-xl bg-white border border-slate-200/80 space-y-3">
                   <div>
                     <label class="block text-[11px] font-semibold text-slate-700 mb-1">Keterangan Temuan (Opsional)</label>
@@ -2438,7 +3025,7 @@
                           <i data-lucide="camera" class="w-3.5 h-3.5"></i>
                           <span>Kamera</span>
                         </button>
-                        <input id="cam-input-${itemId}" type="file" accept="image/*" capture="environment" onchange="handleItemPhotoUpload(event, '${itemId}')" class="hidden" />
+                        <input id="cam-input-${itemId}" type="file" accept="image/*" capture="environment" onchange="handleCameraInputUpload(event, 'item', '${itemId}', 'photo')" class="hidden" />
                       </div>
                       ${(() => {
               const photos = getPhotoArray(st.photo);
@@ -2463,14 +3050,15 @@
                   </div>
                 </div>
 
+                <!-- Kolom Kanan: Status, Keterangan & Foto Tindak Lanjut -->
                 <div class="p-3.5 rounded-xl bg-white border border-slate-200/80 space-y-3">
                   <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
                     <div class="sm:col-span-5">
                       <label class="block text-[11px] font-semibold text-slate-700 mb-1">Status Tindak Lanjut</label>
                       <select onchange="updateItemField('${itemId}', 'followUp', this.value)"
                         class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-semibold text-slate-800 focus:bg-white focus:outline-none focus:border-emeraldBSN-700">
-                        <option value="Belum Ditindaklanjuti" ${st.followUp === 'Belum Ditindaklanjuti' ? 'selected' : ''}>Belum Ditindaklanjuti</option>
-                        <option value="Sudah Ditindaklanjuti" ${st.followUp === 'Sudah Ditindaklanjuti' ? 'selected' : ''}>Sudah Ditindaklanjuti</option>
+                        <option value="Belum Diperbaiki" ${st.followUp === 'Belum Diperbaiki' ? 'selected' : ''}>Belum Diperbaiki</option>
+                        <option value="Sudah Diperbaiki" ${st.followUp === 'Sudah Diperbaiki' ? 'selected' : ''}>Sudah Diperbaiki</option>
                       </select>
                     </div>
                     <div class="sm:col-span-7">
@@ -2495,7 +3083,7 @@
                           <i data-lucide="camera" class="w-3.5 h-3.5"></i>
                           <span>Kamera</span>
                         </button>
-                        <input id="cam-input-${itemId}-followUpPhoto" type="file" accept="image/*" capture="environment" onchange="handleItemPhotoUpload(event, '${itemId}', 'followUpPhoto')" class="hidden" />
+                        <input id="cam-input-${itemId}-followUpPhoto" type="file" accept="image/*" capture="environment" onchange="handleCameraInputUpload(event, 'item', '${itemId}', 'followUpPhoto')" class="hidden" />
                       </div>
                       ${(() => {
               const fPhotos = getPhotoArray(st.followUpPhoto);
@@ -2596,7 +3184,270 @@
     let activeCameraStream = null;
     let activeCameraFacing = 'environment';
 
-    function compressSourceToDataUrl(sourceEl, srcW, srcH) {
+    const BRANCH_FALLBACK_LOCATIONS = {
+      "KC Balikpapan": "Jl. Jend. Sudirman, Klandasan Ilir, Kota Balikpapan, Kalimantan Timur",
+      "KCP Penajam Paser": "Jl. Propinsi Km. 1, Penajam, Kab. Penajam Paser Utara, Kalimantan Timur",
+      "KC Samarinda": "Jl. Pahlawan, Sidodadi, Kec. Samarinda Ulu, Kota Samarinda, Kalimantan Timur",
+      "KCP Tenggarong": "Jl. KH. Ahmad Muksin, Timbau, Tenggarong, Kab. Kutai Kartanegara, Kalimantan Timur",
+      "KC Banda Aceh": "Jl. Tgk. H. M. Daud Beureueh, Kuta Alam, Kota Banda Aceh, Aceh",
+      "KC Bandar lampung": "Jl. Raden Intan, Tanjung Karang Pusat, Kota Bandar Lampung, Lampung",
+      "KC Bandung": "Jl. Asia Afrika, Braga, Kec. Sumur Bandung, Kota Bandung, Jawa Barat",
+      "KC Banjarmasin": "Jl. Lambung Mangkurat, Kertak Baru Ulu, Kota Banjarmasin, Kalimantan Selatan",
+      "KC Batam": "Jl. Raja Ali Haji, Sungai Jodoh, Kec. Batu Ampar, Kota Batam, Kepulauan Riau",
+      "KC Bekasi": "Jl. Jend. Ahmad Yani, Marga Jaya, Kec. Bekasi Selatan, Kota Bekasi, Jawa Barat",
+      "KC Bengkulu": "Jl. S. Parman, Padang Jati, Kec. Ratu Samban, Kota Bengkulu, Bengkulu",
+      "KC Bogor": "Jl. Ir. H. Juanda, Pabaton, Kec. Bogor Tengah, Kota Bogor, Jawa Barat",
+      "KC Cirebon": "Jl. Siliwangi, Kesenden, Kec. Kejaksan, Kota Cirebon, Jawa Barat",
+      "KC Depok": "Jl. Margonda Raya, Kemiri Muka, Kec. Beji, Kota Depok, Jawa Barat",
+      "KC Jakarta Harmoni": "Jl. Hayam Wuruk, Kebon Kelapa, Gambir, Kota Jakarta Pusat, DKI Jakarta",
+      "KCP Jakarta Menara BTN": "Menara BTN, Jl. Gajah Mada No. 1, Petojo Utara, Gambir, Jakarta Pusat",
+      "KC Jakarta Pasar Minggu": "Jl. Raya Ragunan, Pasar Minggu, Kota Jakarta Selatan, DKI Jakarta",
+      "KC Jakarta Tanah Abang": "Jl. KH. Mas Mansyur, Kebon Melati, Tanah Abang, Kota Jakarta Pusat",
+      "KC Jember": "Jl. Sultan Agung, Kaliwates, Kab. Jember, Jawa Timur",
+      "KC Kendari": "Jl. Jend. Ahmad Yani, Wuawua, Kota Kendari, Sulawesi Tenggara",
+      "KC Lhokseumawe": "Jl. Merdeka, Simpang Empat, Banda Sakti, Kota Lhokseumawe, Aceh",
+      "KC Makassar": "Jl. Slamet Riyadi, Baru, Kec. Ujung Pandang, Kota Makassar, Sulawesi Selatan",
+      "KC Malang": "Jl. Jaksa Agung Suprapto, Klojen, Kota Malang, Jawa Timur",
+      "KC Mataram": "Jl. Pejanggik, Cakranegara, Kota Mataram, Nusa Tenggara Barat",
+      "KC Medan": "Jl. Pemuda, Aur, Kec. Medan Maimun, Kota Medan, Sumatera Utara",
+      "KC Padang": "Jl. Jend. Sudirman, Padang Pasir, Kec. Padang Barat, Kota Padang, Sumatera Barat",
+      "KC Palembang": "Jl. Jend. Sudirman, 20 Ilir D. III, Kec. Ilir Tim. I, Kota Palembang, Sumatera Selatan",
+      "KC Palu": "Jl. Mohammad Hatta, Lolu Utara, Kec. Palu Tim., Kota Palu, Sulawesi Tengah",
+      "KC Pekanbaru": "Jl. Jend. Sudirman, Simpang Empat, Kec. Pekanbaru Kota, Kota Pekanbaru, Riau",
+      "KC Pontianak": "Jl. Tanjung Pura, Benua Melayu Laut, Kec. Pontianak Sel., Kota Pontianak, Kalimantan Barat",
+      "KC Semarang": "Jl. Pemuda, Sekayu, Kec. Semarang Tengah, Kota Semarang, Jawa Tengah",
+      "KC Serang": "Jl. Veteran, Kotabaru, Kec. Serang, Kota Serang, Banten",
+      "KC Solo": "Jl. Slamet Riyadi, Sriwedari, Kec. Laweyan, Kota Surakarta, Jawa Tengah",
+      "KC Surabaya": "Jl. Pemuda, Embong Kaliasin, Kec. Genteng, Kota Surabaya, Jawa Timur",
+      "KC Tangerang": "Jl. Daan Mogot, Sukarasa, Kec. Tangerang, Kota Tangerang, Banten",
+      "KC Karawang": "Jl. Tuparev, Nagasari, Kec. Karawang Bar., Kab. Karawang, Jawa Barat",
+      "KC Tasikmalaya": "Jl. Yudanagara, Yudanagara, Kec. Cihideung, Kota Tasikmalaya, Jawa Barat, 46121",
+      "KC Tomang": "Jl. Tomang Raya, Tomang, Kec. Grogol Petamburan, Kota Jakarta Barat, DKI Jakarta",
+      "KC Tegal": "Jl. Pancasila, Panggung, Kec. Tegal Tim., Kota Tegal, Jawa Tengah",
+      "KC Purwokerto": "Jl. Jend. Sudirman, Sokanegara, Kec. Purwokerto Tim., Kab. Banyumas, Jawa Tengah",
+      "KC Yogyakarta": "Jl. Jend. Sudirman, Gowongan, Kec. Jetis, Kota Yogyakarta, DI Yogyakarta",
+      "KC Jambi": "Jl. Jend. Sudirman, Tambak Sari, Kec. Jambi Sel., Kota Jambi, Jambi"
+    };
+
+    const ID_DAYS = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    let cachedCameraLocationText = '';
+    let cameraOverlayTimer = null;
+
+    function formatBsnTimestamp(dateObj = new Date()) {
+      const pad = n => String(n).padStart(2, '0');
+      const day = pad(dateObj.getDate());
+      const month = pad(dateObj.getMonth() + 1);
+      const year = dateObj.getFullYear();
+      const hours = pad(dateObj.getHours());
+      const mins = pad(dateObj.getMinutes());
+      const secs = pad(dateObj.getSeconds());
+      const dayName = ID_DAYS[dateObj.getDay()] || 'Senin';
+      return {
+        dateStr: `${day}/${month}/${year}`,
+        timeShort: `${hours}:${mins}`,
+        timeStr: `${hours}:${mins}:${secs} WIB`,
+        dayName,
+        fullStr: `${day}/${month}/${year} • ${hours}:${mins}:${secs} WIB`
+      };
+    }
+
+    function getSelectedFormBranchName() {
+      const bId = document.getElementById('form-branch')?.value;
+      const found = BRANCHES.find(b => b.id === bId);
+      return found ? found.name : 'Cabang BSN';
+    }
+
+    function getDefaultBranchAddress(branchName) {
+      if (BRANCH_FALLBACK_LOCATIONS[branchName]) {
+        return BRANCH_FALLBACK_LOCATIONS[branchName];
+      }
+      const cleanCity = branchName.replace(/^(KCP|KC)\s+/i, '').trim();
+      return `Kantor ${branchName}, Kota/Kab. ${cleanCity}, Indonesia`;
+    }
+
+    async function resolveLocationViaIpOrGps(branchName) {
+      // 1. Set alamat cabang langsung agar tidak pernah kosong/error
+      if (!cachedCameraLocationText) {
+        cachedCameraLocationText = getDefaultBranchAddress(branchName);
+        updateCameraLiveOverlay();
+      }
+
+      // 2. Coba GPS browser jika diizinkan
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          async (pos) => {
+            const lat = pos.coords.latitude.toFixed(6);
+            const lng = pos.coords.longitude.toFixed(6);
+            cachedCameraLocationText = `${getDefaultBranchAddress(branchName)} (${lat}, ${lng})`;
+            updateCameraLiveOverlay();
+            try {
+              const resp = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`);
+              if (resp.ok) {
+                const geo = await resp.json();
+                const addr = geo.address || {};
+                const parts = [
+                  addr.road,
+                  addr.suburb || addr.village || addr.neighbourhood,
+                  addr.city || addr.town || addr.county,
+                  addr.state,
+                  addr.postcode
+                ].filter(Boolean);
+                if (parts.length > 0) {
+                  cachedCameraLocationText = parts.join(', ');
+                  updateCameraLiveOverlay();
+                }
+              }
+            } catch (e) { }
+          },
+          async () => {
+            // Jika izin GPS diblokir (misal dibuka dari file:// atau HTTP), coba deteksi lokasi jaringan/IP atau gunakan alamat resmi cabang
+            try {
+              const ipRes = await fetch('https://ipapi.co/json/');
+              if (ipRes.ok) {
+                const ipData = await ipRes.json();
+                const ipParts = [ipData.city, ipData.region, ipData.postal].filter(Boolean);
+                if (ipParts.length > 0 && !BRANCH_FALLBACK_LOCATIONS[branchName]) {
+                  cachedCameraLocationText = `${getDefaultBranchAddress(branchName)} • ${ipParts.join(', ')}`;
+                  updateCameraLiveOverlay();
+                  return;
+                }
+              }
+            } catch (e) { }
+            cachedCameraLocationText = getDefaultBranchAddress(branchName);
+            updateCameraLiveOverlay();
+          },
+          { enableHighAccuracy: true, timeout: 5000, maximumAge: 60000 }
+        );
+      }
+    }
+
+    function refreshCameraLocation() {
+      const branchName = getSelectedFormBranchName();
+      cachedCameraLocationText = getDefaultBranchAddress(branchName);
+      updateCameraLiveOverlay();
+      resolveLocationViaIpOrGps(branchName);
+    }
+
+    function updateCameraLiveOverlay() {
+      const ts = formatBsnTimestamp(new Date());
+      const branchName = getSelectedFormBranchName();
+      const timeEl = document.getElementById('cam-live-time');
+      const dateEl = document.getElementById('cam-live-date');
+      const dayEl = document.getElementById('cam-live-day');
+      const branchEl = document.getElementById('cam-live-branch');
+      const locEl = document.getElementById('cam-live-location');
+      if (timeEl) timeEl.textContent = ts.timeShort;
+      if (dateEl) dateEl.textContent = ts.dateStr;
+      if (dayEl) dayEl.textContent = ts.dayName;
+      if (branchEl) branchEl.textContent = `Bank Syariah Nasional ${branchName}`;
+      if (locEl) locEl.textContent = cachedCameraLocationText || getDefaultBranchAddress(branchName);
+    }
+
+    function wrapCanvasLines(ctx, text, maxWidth) {
+      const words = String(text || '').split(/\s+/);
+      const lines = [];
+      let current = '';
+      words.forEach(word => {
+        const test = current ? `${current} ${word}` : word;
+        if (ctx.measureText(test).width > maxWidth && current) {
+          lines.push(current);
+          current = word;
+        } else {
+          current = test;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    function drawBsnCameraWatermark(ctx, w, h) {
+      const ts = formatBsnTimestamp(new Date());
+      const branchName = getSelectedFormBranchName();
+      const locText = cachedCameraLocationText || getDefaultBranchAddress(branchName);
+
+      const padX = Math.max(14, Math.round(w * 0.028));
+      const padBottom = Math.max(14, Math.round(h * 0.026));
+      const timeFontSize = Math.max(30, Math.round(w * 0.062));
+      const dateFontSize = Math.max(12, Math.round(w * 0.022));
+      const branchFontSize = Math.max(13, Math.round(w * 0.024));
+      const addrFontSize = Math.max(11, Math.round(w * 0.020));
+      const brandFontSize = Math.max(14, Math.round(w * 0.026));
+
+      ctx.save();
+      ctx.font = `500 ${addrFontSize}px Inter, system-ui, sans-serif`;
+      const maxAddrWidth = w - padX * 2 - Math.round(w * 0.22);
+      const addrLines = wrapCanvasLines(ctx, locText, maxAddrWidth).slice(0, 2);
+
+      const addrLineHeight = Math.round(addrFontSize * 1.35);
+      const totalBlockHeight = timeFontSize + 10 + branchFontSize + 6 + addrLines.length * addrLineHeight + padBottom;
+      const gradTop = Math.max(0, h - totalBlockHeight - 28);
+
+      // Soft bottom shadow gradient like Timemark so white text is crystal clear without ugly solid box
+      const grad = ctx.createLinearGradient(0, gradTop, 0, h);
+      grad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+      grad.addColorStop(0.35, 'rgba(0, 0, 0, 0.42)');
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0.76)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, gradTop, w, h - gradTop);
+
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+      ctx.shadowBlur = 4;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 1;
+
+      // Bottom-up Y positioning
+      let curY = h - padBottom;
+
+      // 1. Address lines at the very bottom left
+      ctx.font = `500 ${addrFontSize}px Inter, system-ui, sans-serif`;
+      ctx.fillStyle = 'rgba(241, 245, 249, 0.96)';
+      for (let i = addrLines.length - 1; i >= 0; i--) {
+        ctx.fillText(addrLines[i], padX, curY);
+        curY -= addrLineHeight;
+      }
+
+      // 2. Branch Name line above address
+      curY -= 4;
+      ctx.font = `600 ${branchFontSize}px Inter, system-ui, sans-serif`;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(`Bank Syariah Nasional ${branchName}`, padX, curY);
+
+      // 3. Large Time + Vertical Green Accent Bar + Date & Day Name
+      const timeBaselineY = curY - branchFontSize - 8;
+      ctx.font = `700 ${timeFontSize}px "Plus Jakarta Sans", Inter, sans-serif`;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(ts.timeShort, padX, timeBaselineY);
+
+      const timeWidth = ctx.measureText(ts.timeShort).width;
+      const barX = padX + timeWidth + Math.max(8, Math.round(w * 0.015));
+      const barHeight = Math.round(timeFontSize * 0.78);
+      const barTop = timeBaselineY - barHeight + Math.round(timeFontSize * 0.06);
+
+      ctx.fillStyle = '#10B981';
+      ctx.fillRect(barX, barTop, Math.max(3, Math.round(w * 0.005)), barHeight);
+
+      const metaX = barX + Math.max(8, Math.round(w * 0.014));
+      ctx.font = `600 ${dateFontSize}px Inter, system-ui, sans-serif`;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(ts.dateStr, metaX, barTop + dateFontSize - 1);
+      ctx.fillStyle = 'rgba(226, 232, 240, 0.95)';
+      ctx.fillText(ts.dayName, metaX, barTop + barHeight - 1);
+
+      // 4. Bottom-right BSN Mark (Timemark corner badge style)
+      const rightX = w - padX;
+      ctx.textAlign = 'right';
+      ctx.font = `800 ${brandFontSize}px "Plus Jakarta Sans", Inter, sans-serif`;
+      ctx.fillStyle = '#FBBF24';
+      ctx.fillText('BSN', rightX, h - padBottom - addrLineHeight + 2);
+
+      ctx.font = `600 ${Math.max(10, Math.round(addrFontSize * 0.88))}px Inter, system-ui, sans-serif`;
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+      ctx.fillText('Premises 100% Akurat', rightX, h - padBottom);
+
+      ctx.restore();
+    }
+
+    function compressSourceToDataUrl(sourceEl, srcW, srcH, withCameraWatermark = false) {
       const canvas = document.createElement('canvas');
       const maxDim = 800;
       let w = srcW;
@@ -2614,7 +3465,43 @@
       canvas.height = h;
       const ctx = canvas.getContext('2d');
       ctx.drawImage(sourceEl, 0, 0, w, h);
+      if (withCameraWatermark) {
+        drawBsnCameraWatermark(ctx, w, h);
+      }
       return canvas.toDataURL('image/jpeg', 0.72);
+    }
+
+    function handleCameraInputUpload(event, mode, idOrIdx, targetField = 'photo') {
+      const files = Array.from(event.target.files || []);
+      if (files.length === 0) return;
+      refreshCameraLocation();
+      let loaded = 0;
+      const existingArr = mode === 'note'
+        ? getPhotoArray(currentNotesState[idOrIdx]?.photo)
+        : getPhotoArray(currentFormState[idOrIdx]?.[targetField]);
+
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const img = new Image();
+          img.onload = function () {
+            existingArr.push(compressSourceToDataUrl(img, img.width, img.height, true));
+            loaded++;
+            if (loaded === files.length) {
+              if (mode === 'note' && currentNotesState[idOrIdx]) {
+                currentNotesState[idOrIdx].photo = existingArr;
+                renderFormNotes();
+              } else if (currentFormState[idOrIdx]) {
+                currentFormState[idOrIdx][targetField] = existingArr;
+                renderChecklistForm();
+              }
+              showToast('Foto kamera dengan watermark BSN berhasil dilampirkan.', 'success');
+            }
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
     }
 
     function handleItemPhotoUpload(event, itemId, targetField = 'photo') {
@@ -2663,6 +3550,10 @@
       const statusEl = document.getElementById('camera-status-msg');
       stopCameraStream();
       if (statusEl) statusEl.classList.add('hidden');
+      refreshCameraLocation();
+      updateCameraLiveOverlay();
+      if (cameraOverlayTimer) clearInterval(cameraOverlayTimer);
+      cameraOverlayTimer = setInterval(updateCameraLiveOverlay, 1000);
 
       try {
         activeCameraStream = await navigator.mediaDevices.getUserMedia({
@@ -2671,6 +3562,7 @@
         });
         videoEl.srcObject = activeCameraStream;
       } catch (err) {
+        // Jika akses kamera live ditolak/tidak tersedia, langsung fallback ke input kamera bawaan perangkat
         closeCameraModal();
         const fallbackInput = activeCameraMode === 'note'
           ? document.getElementById(`cam-note-input-${activeCameraNoteIdx}`)
@@ -2724,7 +3616,7 @@
         showToast('Kamera belum siap. Tunggu sebentar lalu coba lagi.', 'info');
         return;
       }
-      const dataUrl = compressSourceToDataUrl(videoEl, videoEl.videoWidth, videoEl.videoHeight);
+      const dataUrl = compressSourceToDataUrl(videoEl, videoEl.videoWidth, videoEl.videoHeight, true);
       if (activeCameraMode === 'note') {
         if (activeCameraNoteIdx < 0 || !currentNotesState[activeCameraNoteIdx]) return;
         const nArr = getPhotoArray(currentNotesState[activeCameraNoteIdx].photo);
@@ -2744,6 +3636,10 @@
     }
 
     function closeCameraModal() {
+      if (cameraOverlayTimer) {
+        clearInterval(cameraOverlayTimer);
+        cameraOverlayTimer = null;
+      }
       stopCameraStream();
       const modal = document.getElementById('camera-modal');
       if (modal) {
@@ -2817,6 +3713,7 @@
       saveDatabase();
       showToast(`Penilaian ${branchObj.name} (${week}) disimpan. Skor: ${metrics.score}%`, 'success');
 
+      // Sync to Google Sheets & Google Drive if Cloud URL configured
       const cloudUrl = getCloudUrl();
       if (cloudUrl) {
         const saveBtn = document.getElementById('save-form-btn');
@@ -2885,6 +3782,7 @@
             throw new Error(result.message || 'Gagal menyimpan data di Google Apps Script.');
           }
 
+          // Replace first base64 photo in local record with lightweight Google Drive URL (preserve additional local photos)
           if (result.photoUrls && typeof result.photoUrls === 'object') {
             Object.entries(result.photoUrls).forEach(([itemId, drivePreviewUrl]) => {
               if (record.items[itemId]) {
@@ -2922,7 +3820,7 @@
     }
 
     // =========================================================================
-    // I. LAPORAN PER CABANG
+    // I. LAPORAN PER CABANG (PDF + PHOTO LIGHTBOX + HAPUS WEEK + TANDA TANGAN)
     // =========================================================================
     function openPhotoModalFromEl(el) {
       const src = el?.dataset?.photo;
@@ -3041,6 +3939,7 @@
       const branchObj = BRANCHES.find(b => b.id === branchId) || BRANCHES[0];
       const record = inspectionsDB.find(r => r.branchId === branchId && r.month === month && r.week === week);
 
+      // Update Week 1-4 Quick Status Bar & Delete Button
       const weeksBar = document.getElementById('report-weeks-bar');
       if (weeksBar) {
         const weekNames = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
@@ -3105,6 +4004,7 @@
       const observerName = (!rawObs || rawObs === 'Admin BSN') ? '-' : rawObs;
       const sourceLabel = record.source || 'Kunjungan Langsung';
 
+      // Tampilkan SELURUH 6 AREA: jika ada temuan tampilkan detailnya, jika tidak ada temuan tampilkan "Tidak ada temuan"
       const areaSectionsHtml = PREMISES_CHECKLIST.map(catObj => {
         const areaFindings = itemValues.filter(it => it.category === catObj.category && hasItemIssue(it));
 
@@ -3159,7 +4059,7 @@
           })()}
             </td>
             <td class="py-3 px-1.5 text-center w-24">
-              <span class="block text-[10px] leading-tight font-semibold ${f.followUp === 'Sudah Ditindaklanjuti' ? 'text-emeraldBSN-700' : 'text-rose-600'}">
+              <span class="block text-[10px] leading-tight font-semibold ${f.followUp === 'Sudah Diperbaiki' ? 'text-emeraldBSN-700' : 'text-rose-600'}">
                 ${escapeHtml(f.followUp)}
               </span>
               ${f.followUpNote && f.followUpNote.trim() ? `<p class="mt-1 text-[10px] leading-tight text-slate-600 whitespace-pre-line text-left">${escapeHtml(f.followUpNote.trim())}</p>` : ''}
@@ -3188,6 +4088,7 @@
       sheet.innerHTML = `
         ${headerHtml}
 
+        <!-- Identitas Cabang, Observer, Sumber & Skor -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs">
           <div class="space-y-1.5">
             <p><span class="text-slate-500 inline-block w-36">Nama Cabang</span>: <strong class="text-slate-900">${escapeHtml(record.branchName)}</strong></p>
@@ -3213,6 +4114,7 @@
           </div>
         </div>
 
+        <!-- Tabel Temuan Cabang (Seluruh 6 Area) -->
         <div class="mb-6">
           <h3 class="font-display font-bold text-sm text-slate-900 mb-3">Rincian Temuan Per Area Premises</h3>
           <div class="overflow-x-auto border border-slate-200 rounded-xl">
@@ -3234,6 +4136,7 @@
           </div>
         </div>
 
+        <!-- Catatan Tambahan dari Form Checklist (Tidak Mengurangi Skor) -->
         <div class="mb-8">
           <h3 class="font-display font-bold text-sm text-slate-900 mb-3">Catatan Penilaian Premises</h3>
           ${(() => {
@@ -3285,13 +4188,40 @@
             `;
         })()}
         </div>
-              
+
+        <!-- Blok Tanda Tangan Resmi (Jangan terpotong antar halaman) -->
+        <div class="mt-10 pt-6 border-t border-slate-200" style="break-inside: avoid; page-break-inside: avoid;">
+          <p class="font-display font-bold text-xs uppercase tracking-wider text-slate-700 mb-6">TANDA TANGAN</p>
+          <div class="grid grid-cols-2 gap-8 text-xs text-slate-800">
+            <div class="space-y-16">
+              <div>
+                <p class="font-bold text-slate-900">Dicek Oleh</p>
+              </div>
+              <div class="space-y-1.5">
+                <p>Nama   : ………………………………..</p>
+                <p>Jabatan: ………………………………..</p>
+                <p>Tanggal: ………………………………..</p>
+              </div>
+            </div>
+
+            <div class="space-y-16">
+              <div>
+                <p class="font-bold text-slate-900">Mengetahui</p>
+              </div>
+              <div class="space-y-1.5">
+                <p>Nama   : ………………………………..</p>
+                <p>Jabatan: ………………………………..</p>
+                <p>Tanggal: ………………………………..</p>
+              </div>
+            </div>
+          </div>
+        </div>
       `;
       lucide.createIcons();
     }
 
     // =========================================================================
-    // J. LAPORAN KONSOLIDASI MINGGUAN
+    // J. LAPORAN KONSOLIDASI MINGGUAN (HIGHLIGHT TEMUAN SEMUA CABANG)
     // =========================================================================
     function renderWeeklyConsolidation() {
       const month = document.getElementById('weekly-report-month').value || '2026-12';
@@ -3416,6 +4346,7 @@
 
       const wb = XLSX.utils.book_new();
 
+      // Sheet 1: Rekap_119_Cabang
       const rekapData = inspectionsDB.map((r, i) => {
         const m = calculateScoreFromItems(normalizeItemsMap(r.items));
         return {
@@ -3437,6 +4368,7 @@
       const wsRekap = XLSX.utils.json_to_sheet(rekapData.length ? rekapData : [{ Info: 'Belum ada data' }]);
       XLSX.utils.book_append_sheet(wb, wsRekap, 'Rekap_Premises_BSN');
 
+      // Sheet 2: Detail_Temuan_Semua_Cabang
       const findingsRows = [];
       inspectionsDB.forEach(r => {
         Object.values(normalizeItemsMap(r.items)).forEach(it => {
@@ -3645,11 +4577,11 @@
           throw new Error((payload && payload.message) || 'Format respon Cloud tidak dikenali.');
         }
 
+        const beforeSeedLen = inspectionsDB.length;
         inspectionsDB = inspectionsDB.filter(r => r && !String(r.id || '').startsWith('SEED-'));
-        const normText = s => String(s || '').replace(/\s+/g, ' ').trim().toLowerCase();
-        const cloudKeySet = new Set();
-        let syncedCount = 0;
+        const removedSeed = inspectionsDB.length !== beforeSeedLen;
 
+        let syncedCount = 0;
         cloudRecords.forEach(cRec => {
           if (String(cRec?.id || '').startsWith('SEED-')) return;
           const rawBName = String(cRec.branchName || cRec.branch || '').trim();
@@ -3660,21 +4592,20 @@
           const itemsMap = createDefaultItemsMap();
           const cloudFindings = Array.isArray(cRec.findings) ? cRec.findings : [];
           cloudFindings.forEach(cf => {
-            const cfName = normText(cf.name);
-            const cfCat = normText(cf.category);
+            const cfName = String(cf.name || '').trim().toLowerCase();
+            const cfCat = String(cf.category || '').trim().toLowerCase();
             const matchItem = (cf.id && itemsMap[cf.id])
               ? itemsMap[cf.id]
               : (cfCat
-                ? Object.values(itemsMap).find(it => normText(it.category) === cfCat && normText(it.name) === cfName)
-                : null) || Object.values(itemsMap).find(it => normText(it.name) === cfName);
-
+                ? Object.values(itemsMap).find(it => it.category.trim().toLowerCase() === cfCat && it.name.trim().toLowerCase() === cfName)
+                : null) || Object.values(itemsMap).find(it => it.name.trim().toLowerCase() === cfName);
             if (matchItem) {
               const availability = cf.availability === 'Tidak Ada' ? 'Tidak Ada' : 'Ada';
               matchItem.availability = availability;
               matchItem.clean = availability === 'Ada' && cf.clean === 'Kotor' ? 'Kotor' : 'Bersih';
               matchItem.condition = availability === 'Ada' && cf.condition === 'Rusak' ? 'Rusak' : 'Tidak Rusak';
               matchItem.note = cf.note && cf.note !== '-' ? cf.note : '';
-              matchItem.followUp = cf.followUp || 'Belum Ditindak Lanjut';
+              matchItem.followUp = cf.followUp || 'Belum Diperbaiki';
               matchItem.photo = cf.photo || '';
             }
           });
@@ -3682,9 +4613,6 @@
           const metrics = calculateScoreFromItems(itemsMap);
           const rawObs = cRec.observer !== undefined ? cRec.observer : (cRec.auditor || '');
           const obsName = (rawObs && rawObs !== '-') ? String(rawObs).trim() : '';
-          const periodKey = `${branchObj.id}||${String(cRec.month)}||${String(cRec.week)}`;
-          cloudKeySet.add(periodKey);
-
           const mergedRecord = {
             id: cRec.id || `CLOUD-${Date.now()}-${syncedCount}`,
             branchId: branchObj.id,
@@ -3740,14 +4668,13 @@
           syncedCount++;
         });
 
-        // Hapus data lokal yang sudah tidak ada di Google Sheets agar 100% identik
-        inspectionsDB = inspectionsDB.filter(r => cloudKeySet.has(`${r.branchId}||${r.month}||${r.week}`));
-
-        saveDatabase();
-        renderDashboard();
-        loadExistingToForm();
-        renderBranchReport();
-        renderWeeklyConsolidation();
+        if (syncedCount > 0 || removedSeed) {
+          saveDatabase();
+          renderDashboard();
+          loadExistingToForm();
+          renderBranchReport();
+          renderWeeklyConsolidation();
+        }
 
         const msg = `Sinkronisasi berhasil: ${syncedCount} data penilaian dimuat dari Google Sheets.`;
         if (!silent) {
