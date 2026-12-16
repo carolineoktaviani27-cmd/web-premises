@@ -1355,9 +1355,9 @@
             <p id="cam-live-branch" class="text-[11px] font-semibold text-white truncate mt-1.5 drop-shadow">Bank Syariah Nasional</p>
             <p id="cam-live-location" class="text-[10px] text-slate-200 leading-snug line-clamp-2 drop-shadow">Mendeteksi lokasi cabang...</p>
           </div>
-          <div class="text-right shrink-0 leading-tight drop-shadow">
-            <span class="block font-display font-extrabold text-xs tracking-wide text-amber-300">BSN</span>
-            <span class="block text-[9px] text-slate-200">Verified Premises</span>
+          <div class="text-right shrink-0 flex flex-col items-end justify-end drop-shadow">
+            <img id="cam-live-bsn-logo" alt="Logo BSN" class="h-7 sm:h-8 w-auto object-contain drop-shadow" />
+            <span class="block text-[9px] text-slate-200 mt-0.5">Premises 100% Akurat</span>
           </div>
         </div>
         <p id="camera-status-msg"
@@ -1844,6 +1844,7 @@
       closeMobileSidebar();
 
       if (tabName === 'dashboard') renderDashboard();
+      if (tabName === 'form') startLiveGpsTracking();
       if (tabName === 'report-branch') renderBranchReport();
       if (tabName === 'report-weekly') renderWeeklyConsolidation();
     }
@@ -3229,8 +3230,15 @@
       "KC Jambi": "Jl. Jend. Sudirman, Tambak Sari, Kec. Jambi Sel., Kota Jambi, Jambi"
     };
 
+    const BSN_WHITE_WATERMARK_LOGO_SRC = 'data:image/png;base64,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';
+    const bsnWatermarkLogoImg = new Image();
+    bsnWatermarkLogoImg.src = BSN_WHITE_WATERMARK_LOGO_SRC;
+
     const ID_DAYS = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
     let cachedCameraLocationText = '';
+    let cachedGpsLocationText = '';
+    let lastGpsFixTimestamp = 0;
+    let cameraGeoWatchId = null;
     let cameraOverlayTimer = null;
 
     function formatBsnTimestamp(dateObj = new Date()) {
@@ -3265,67 +3273,106 @@
       return `Kantor ${branchName}, Kota/Kab. ${cleanCity}, Indonesia`;
     }
 
-    async function resolveLocationViaIpOrGps(branchName) {
-      // 1. Set alamat cabang langsung agar tidak pernah kosong/error
-      if (!cachedCameraLocationText) {
-        cachedCameraLocationText = getDefaultBranchAddress(branchName);
-        updateCameraLiveOverlay();
-      }
+    async function reverseGeocodeCoords(lat, lng) {
+      const coordLabel = `Koordinat GPS: ${lat}, ${lng}`;
+      cachedGpsLocationText = coordLabel;
+      cachedCameraLocationText = coordLabel;
+      lastGpsFixTimestamp = Date.now();
+      updateCameraLiveOverlay();
 
-      // 2. Coba GPS browser jika diizinkan
-      if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(
-          async (pos) => {
-            const lat = pos.coords.latitude.toFixed(6);
-            const lng = pos.coords.longitude.toFixed(6);
-            cachedCameraLocationText = `${getDefaultBranchAddress(branchName)} (${lat}, ${lng})`;
+      // Provider 1: BigDataCloud (cepat & ramah CORS tanpa rate limit ketat)
+      try {
+        const bdcRes = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=id`);
+        if (bdcRes.ok) {
+          const bdc = await bdcRes.json();
+          const parts = [
+            bdc.locality,
+            bdc.city || bdc.principalSubdivision,
+            bdc.postcode
+          ].filter(Boolean);
+          const uniqueParts = [...new Set(parts)];
+          if (uniqueParts.length > 0) {
+            cachedGpsLocationText = `${uniqueParts.join(', ')} (${lat}, ${lng})`;
+            cachedCameraLocationText = cachedGpsLocationText;
             updateCameraLiveOverlay();
-            try {
-              const resp = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`);
-              if (resp.ok) {
-                const geo = await resp.json();
-                const addr = geo.address || {};
-                const parts = [
-                  addr.road,
-                  addr.suburb || addr.village || addr.neighbourhood,
-                  addr.city || addr.town || addr.county,
-                  addr.state,
-                  addr.postcode
-                ].filter(Boolean);
-                if (parts.length > 0) {
-                  cachedCameraLocationText = parts.join(', ');
-                  updateCameraLiveOverlay();
-                }
-              }
-            } catch (e) { }
-          },
-          async () => {
-            // Jika izin GPS diblokir (misal dibuka dari file:// atau HTTP), coba deteksi lokasi jaringan/IP atau gunakan alamat resmi cabang
-            try {
-              const ipRes = await fetch('https://ipapi.co/json/');
-              if (ipRes.ok) {
-                const ipData = await ipRes.json();
-                const ipParts = [ipData.city, ipData.region, ipData.postal].filter(Boolean);
-                if (ipParts.length > 0 && !BRANCH_FALLBACK_LOCATIONS[branchName]) {
-                  cachedCameraLocationText = `${getDefaultBranchAddress(branchName)} • ${ipParts.join(', ')}`;
-                  updateCameraLiveOverlay();
-                  return;
-                }
-              }
-            } catch (e) { }
-            cachedCameraLocationText = getDefaultBranchAddress(branchName);
+          }
+        }
+      } catch (e) { }
+
+      // Provider 2: OpenStreetMap Nominatim (detail jalan & kelurahan)
+      try {
+        const resp = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=id`);
+        if (resp.ok) {
+          const geo = await resp.json();
+          const addr = geo.address || {};
+          const roadPart = [addr.road, addr.house_number].filter(Boolean).join(' ');
+          const parts = [
+            roadPart,
+            addr.suburb || addr.village || addr.neighbourhood,
+            addr.city || addr.town || addr.county,
+            addr.state,
+            addr.postcode
+          ].filter(Boolean);
+          const uniqueParts = [...new Set(parts)];
+          if (uniqueParts.length > 0) {
+            cachedGpsLocationText = `${uniqueParts.join(', ')} (${lat}, ${lng})`;
+            cachedCameraLocationText = cachedGpsLocationText;
             updateCameraLiveOverlay();
-          },
-          { enableHighAccuracy: true, timeout: 5000, maximumAge: 60000 }
-        );
+          }
+        }
+      } catch (e) { }
+    }
+
+    function stopCameraGeoWatch() {
+      if (cameraGeoWatchId !== null && navigator.geolocation) {
+        navigator.geolocation.clearWatch(cameraGeoWatchId);
+        cameraGeoWatchId = null;
       }
     }
 
-    function refreshCameraLocation() {
+    function startLiveGpsTracking() {
       const branchName = getSelectedFormBranchName();
-      cachedCameraLocationText = getDefaultBranchAddress(branchName);
+      if (!cachedGpsLocationText) {
+        cachedCameraLocationText = getDefaultBranchAddress(branchName);
+      } else {
+        cachedCameraLocationText = cachedGpsLocationText;
+      }
       updateCameraLiveOverlay();
-      resolveLocationViaIpOrGps(branchName);
+
+      if (!navigator.geolocation) return;
+
+      stopCameraGeoWatch();
+
+      const onPositionSuccess = (pos) => {
+        const lat = pos.coords.latitude.toFixed(6);
+        const lng = pos.coords.longitude.toFixed(6);
+        reverseGeocodeCoords(lat, lng);
+      };
+
+      const onPositionError = () => {
+        if (!cachedGpsLocationText) {
+          cachedCameraLocationText = getDefaultBranchAddress(getSelectedFormBranchName());
+          updateCameraLiveOverlay();
+        }
+      };
+
+      // Ambil posisi cepat terlebih dahulu (maximumAge: 0 agar tidak pakai cache lama)
+      navigator.geolocation.getCurrentPosition(onPositionSuccess, onPositionError, {
+        enableHighAccuracy: false,
+        timeout: 4000,
+        maximumAge: 0
+      });
+
+      // Pantau perubahan lokasi GPS akurasi tinggi secara real-time selama kamera terbuka
+      cameraGeoWatchId = navigator.geolocation.watchPosition(onPositionSuccess, onPositionError, {
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 0
+      });
+    }
+
+    function refreshCameraLocation() {
+      startLiveGpsTracking();
     }
 
     function updateCameraLiveOverlay() {
@@ -3336,11 +3383,13 @@
       const dayEl = document.getElementById('cam-live-day');
       const branchEl = document.getElementById('cam-live-branch');
       const locEl = document.getElementById('cam-live-location');
+      const logoEl = document.getElementById('cam-live-bsn-logo');
+      if (logoEl && !logoEl.src) logoEl.src = BSN_WHITE_WATERMARK_LOGO_SRC;
       if (timeEl) timeEl.textContent = ts.timeShort;
       if (dateEl) dateEl.textContent = ts.dateStr;
       if (dayEl) dayEl.textContent = ts.dayName;
       if (branchEl) branchEl.textContent = `Bank Syariah Nasional ${branchName}`;
-      if (locEl) locEl.textContent = cachedCameraLocationText || getDefaultBranchAddress(branchName);
+      if (locEl) locEl.textContent = cachedGpsLocationText || cachedCameraLocationText || getDefaultBranchAddress(branchName);
     }
 
     function wrapCanvasLines(ctx, text, maxWidth) {
@@ -3363,7 +3412,7 @@
     function drawBsnCameraWatermark(ctx, w, h) {
       const ts = formatBsnTimestamp(new Date());
       const branchName = getSelectedFormBranchName();
-      const locText = cachedCameraLocationText || getDefaultBranchAddress(branchName);
+      const locText = cachedGpsLocationText || cachedCameraLocationText || getDefaultBranchAddress(branchName);
 
       const padX = Math.max(14, Math.round(w * 0.028));
       const padBottom = Math.max(14, Math.round(h * 0.026));
@@ -3371,22 +3420,21 @@
       const dateFontSize = Math.max(12, Math.round(w * 0.022));
       const branchFontSize = Math.max(13, Math.round(w * 0.024));
       const addrFontSize = Math.max(11, Math.round(w * 0.020));
-      const brandFontSize = Math.max(14, Math.round(w * 0.026));
 
       ctx.save();
       ctx.font = `500 ${addrFontSize}px Inter, system-ui, sans-serif`;
-      const maxAddrWidth = w - padX * 2 - Math.round(w * 0.22);
+      const maxAddrWidth = w - padX * 2 - Math.round(w * 0.28);
       const addrLines = wrapCanvasLines(ctx, locText, maxAddrWidth).slice(0, 2);
 
       const addrLineHeight = Math.round(addrFontSize * 1.35);
       const totalBlockHeight = timeFontSize + 10 + branchFontSize + 6 + addrLines.length * addrLineHeight + padBottom;
       const gradTop = Math.max(0, h - totalBlockHeight - 28);
 
-      // Soft bottom shadow gradient like Timemark so white text is crystal clear without ugly solid box
+      // Soft bottom shadow gradient like Timemark
       const grad = ctx.createLinearGradient(0, gradTop, 0, h);
       grad.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      grad.addColorStop(0.35, 'rgba(0, 0, 0, 0.42)');
-      grad.addColorStop(1, 'rgba(0, 0, 0, 0.76)');
+      grad.addColorStop(0.35, 'rgba(0, 0, 0, 0.45)');
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0.78)');
       ctx.fillStyle = grad;
       ctx.fillRect(0, gradTop, w, h - gradTop);
 
@@ -3433,16 +3481,28 @@
       ctx.fillStyle = 'rgba(226, 232, 240, 0.95)';
       ctx.fillText(ts.dayName, metaX, barTop + barHeight - 1);
 
-      // 4. Bottom-right BSN Mark (Timemark corner badge style)
+      // 4. Bottom-right Official White BSN Logo Image + Sub-label
       const rightX = w - padX;
-      ctx.textAlign = 'right';
-      ctx.font = `800 ${brandFontSize}px "Plus Jakarta Sans", Inter, sans-serif`;
-      ctx.fillStyle = '#FBBF24';
-      ctx.fillText('BSN', rightX, h - padBottom - addrLineHeight + 2);
+      const subFontSize = Math.max(10, Math.round(addrFontSize * 0.88));
+      const subY = h - padBottom;
 
-      ctx.font = `600 ${Math.max(10, Math.round(addrFontSize * 0.88))}px Inter, system-ui, sans-serif`;
+      if (bsnWatermarkLogoImg && bsnWatermarkLogoImg.complete && bsnWatermarkLogoImg.naturalWidth > 0) {
+        const logoH = Math.max(26, Math.round(w * 0.055));
+        const logoW = Math.round(logoH * (bsnWatermarkLogoImg.naturalWidth / bsnWatermarkLogoImg.naturalHeight));
+        const logoX = rightX - logoW;
+        const logoY = subY - subFontSize - 4 - logoH;
+        ctx.drawImage(bsnWatermarkLogoImg, logoX, logoY, logoW, logoH);
+      } else {
+        ctx.textAlign = 'right';
+        ctx.font = `800 ${Math.max(16, Math.round(w * 0.03))}px "Plus Jakarta Sans", Inter, sans-serif`;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText('bsn', rightX, subY - subFontSize - 4);
+      }
+
+      ctx.textAlign = 'right';
+      ctx.font = `600 ${subFontSize}px Inter, system-ui, sans-serif`;
       ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
-      ctx.fillText('Premises 100% Akurat', rightX, h - padBottom);
+      ctx.fillText('Premises 100% Akurat', rightX, subY);
 
       ctx.restore();
     }
@@ -3636,6 +3696,7 @@
     }
 
     function closeCameraModal() {
+      stopCameraGeoWatch();
       if (cameraOverlayTimer) {
         clearInterval(cameraOverlayTimer);
         cameraOverlayTimer = null;
