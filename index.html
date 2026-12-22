@@ -306,16 +306,19 @@
     #tab-form .bg-slate-50,
     #checklist-container .bg-white,
     #monitoring-tbody,
+    #kc-monitoring-tbody,
     #tab-dashboard .overflow-x-auto {
       background: rgba(248, 250, 252, 0.65) !important;
       border-color: rgba(226, 232, 240, 0.85) !important;
     }
 
-    #monitoring-tbody tr {
+    #monitoring-tbody tr,
+    #kc-monitoring-tbody tr {
       border-color: rgba(226, 232, 240, 0.7) !important;
     }
 
-    #monitoring-tbody tr:hover {
+    #monitoring-tbody tr:hover,
+    #kc-monitoring-tbody tr:hover {
       background: rgba(241, 245, 249, 0.75) !important;
     }
 
@@ -654,10 +657,10 @@
             <span id="header-slicer-text">Semua Cabang • Des 2026 • Semua Week</span>
           </div>
 
-          <button onclick="openCloudModal()" id="cloud-status-btn"
+          <button onclick="openCloudModal()" id="cloud-status-btn" title="Sinkronisasi otomatis lintas perangkat aktif (klik untuk pengaturan)"
             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-emeraldBSN-50 hover:border-emeraldBSN-200 text-xs font-semibold text-slate-700 transition cursor-pointer">
-            <span id="cloud-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
-            <span class="hidden sm:inline">Sync Cloud</span>
+            <span id="cloud-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span id="cloud-status-label" class="hidden sm:inline">Auto-Sync Aktif</span>
           </button>
 
           <button onclick="switchTab('form')"
@@ -683,7 +686,17 @@
               <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Rekapitulasi kepatuhan 72 standar kebersihan &amp;
                 kelayakan fisik di 119 kantor cabang.</p>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="downloadKcConsolidationPdf('ALL')"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emeraldBSN-700 hover:bg-emeraldBSN-800 text-white text-xs font-semibold shadow-sm transition cursor-pointer">
+                <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+                <span>PDF Rekap per KC</span>
+              </button>
+              <button onclick="downloadKcConsolidationExcel('ALL')"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emeraldBSN-50 border border-emeraldBSN-200 hover:bg-emeraldBSN-700 hover:text-white text-xs font-semibold text-emeraldBSN-700 shadow-sm transition cursor-pointer">
+                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+                <span>Excel Rekap per KC</span>
+              </button>
               <button onclick="exportToExcel()"
                 class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-emeraldBSN-700 text-xs font-semibold text-slate-700 hover:text-emeraldBSN-700 shadow-sm transition cursor-pointer">
                 <i data-lucide="download" class="w-3.5 h-3.5 text-emeraldBSN-700"></i>
@@ -900,6 +913,96 @@
                   </tr>
                 </thead>
                 <tbody id="monitoring-tbody" class="divide-y divide-slate-100 text-xs bg-white">
+                  <!-- Rendered via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- REKAP KONSOLIDASI BULANAN PER KC (GABUNGAN KC DAN KCP DI BAWAHNYA) -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+            <!-- Baris 1: Judul & Aksi Unduh per KC -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3.5 border-b border-slate-100">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-5 rounded-full bg-emeraldBSN-700 shrink-0"></span>
+                  <h2 class="font-display font-bold text-base sm:text-lg text-slate-900 truncate">Laporan &amp; Rata-Rata Bulanan per KC</h2>
+                </div>
+                <p id="kc-consolidation-subtitle" class="text-xs text-slate-500 mt-1 pl-4">Rata-rata gabungan setiap KC bersama seluruh KCP binaannya pada bulan terpilih.</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <select id="kc-download-scope"
+                  class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:bg-white focus:outline-none focus:border-emeraldBSN-700 min-w-[180px] max-w-[240px]">
+                  <option value="ALL">Semua KC (39 KC)</option>
+                </select>
+
+                <button type="button" onclick="downloadKcConsolidationPdf()"
+                  class="px-3.5 py-2 rounded-xl bg-emeraldBSN-700 hover:bg-emeraldBSN-800 text-white text-xs font-semibold shadow-sm transition inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+                  <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+                  <span>Download PDF KC</span>
+                </button>
+
+                <button type="button" onclick="downloadKcConsolidationExcel()"
+                  class="px-3.5 py-2 rounded-xl bg-emeraldBSN-50 hover:bg-emeraldBSN-700 text-emeraldBSN-700 hover:text-white border border-emeraldBSN-200 text-xs font-semibold transition inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+                  <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+                  <span>Excel KC</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Baris 2: Filter Pencarian, Status & Urutan -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="relative">
+                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input id="kc-monitoring-search" type="text" oninput="renderKcConsolidationTable()"
+                  placeholder="Cari nama KC atau KCP..."
+                  class="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-800 focus:bg-white focus:outline-none focus:border-emeraldBSN-700" />
+              </div>
+
+              <select id="kc-monitoring-status-filter" onchange="renderKcConsolidationTable()"
+                class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 focus:bg-white focus:outline-none focus:border-emeraldBSN-700">
+                <option value="ALL">Semua Status (39 KC)</option>
+                <option value="OPTIMAL">Optimal (≥ 95%)</option>
+                <option value="PERHATIAN">Perhatian (90% – 94.9%)</option>
+                <option value="KRITIS">Kritis (&lt; 90%)</option>
+                <option value="BELUM">Belum Input</option>
+              </select>
+
+              <select id="kc-monitoring-rank-filter" onchange="renderKcConsolidationTable()"
+                class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-emeraldBSN-700 focus:bg-white focus:outline-none focus:border-emeraldBSN-700">
+                <option value="DEFAULT">Urutan Default</option>
+                <option value="HIGHEST_AVG">Tertinggi - Rata-Rata KC</option>
+                <option value="LOWEST_AVG">Terendah - Rata-Rata KC</option>
+                <option value="HIGHEST_W1">Tertinggi - Week 1</option>
+                <option value="LOWEST_W1">Terendah - Week 1</option>
+                <option value="HIGHEST_W2">Tertinggi - Week 2</option>
+                <option value="LOWEST_W2">Terendah - Week 2</option>
+                <option value="HIGHEST_W3">Tertinggi - Week 3</option>
+                <option value="LOWEST_W3">Terendah - Week 3</option>
+                <option value="HIGHEST_W4">Tertinggi - Week 4</option>
+                <option value="LOWEST_W4">Terendah - Week 4</option>
+              </select>
+            </div>
+
+            <!-- Tabel Rekap Konsolidasi per KC -->
+            <div class="overflow-x-auto rounded-xl border border-slate-200 max-h-[520px]">
+              <table class="w-full text-left border-collapse min-w-[900px]">
+                <thead class="sticky top-0 z-10 bg-slate-50/95 backdrop-blur-sm border-b border-slate-200">
+                  <tr class="text-[10.5px] font-bold uppercase tracking-wider text-slate-500">
+                    <th id="kc-col-no" class="py-3.5 px-3 text-center w-12">No</th>
+                    <th class="py-3.5 px-4 min-w-[280px]">KC &amp; KCP Binaan</th>
+                    <th class="py-3.5 px-2.5 text-center w-20">Outlet</th>
+                    <th class="py-3.5 px-2.5 text-center w-20">Week 1</th>
+                    <th class="py-3.5 px-2.5 text-center w-20">Week 2</th>
+                    <th class="py-3.5 px-2.5 text-center w-20">Week 3</th>
+                    <th class="py-3.5 px-2.5 text-center w-20">Week 4</th>
+                    <th class="py-3.5 px-3 text-center w-28 bg-emeraldBSN-50/80 text-emeraldBSN-800 border-x border-emeraldBSN-100/80">Rata-Rata KC</th>
+                    <th class="py-3.5 px-3 text-center w-36">Status</th>
+                    <th class="py-3.5 px-3 text-center w-28">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="kc-monitoring-tbody" class="divide-y divide-slate-100 text-xs bg-white">
                   <!-- Rendered via JS -->
                 </tbody>
               </table>
@@ -1562,8 +1665,8 @@
       "KCP Klaten", "KCP Karanganyar", "KCP Sragen", "KC Surabaya", "KCP Rungkut Merr",
       "KCP Madiun", "KCP Mulyosari", "KCP Jombang", "KCP Surabaya Bukit Darmo", "KCP Pamekasan",
       "KCP Sidoarjo", "KCP Gresik", "KC Jakarta Tanah Abang", "KC Tangerang", "KCP Ciputat",
-      "KCP Karawaci", "KC Karawang", "KC Tasikmalaya", "KC Tomang", "KC Tegal",
-      "KC Purwokerto", "KCP Pekalongan", "KCP Batang", "KCP Pemalang", "KC Yogyakarta",
+      "KCP Karawaci", "KC Karawang", "KC Tasikmalaya", "KC Tomang", "KC Purwokerto",
+      "KC Tegal", "KCP Pekalongan", "KCP Batang", "KCP Pemalang", "KC Yogyakarta",
       "KCP Bantul", "KCP Condongcatur", "KC Jambi", "KCP Muara Bungo"
     ];
 
@@ -1571,6 +1674,36 @@
       id: `BSN-${String(idx + 1).padStart(3, '0')}`,
       name: name
     }));
+
+    // Pemetaan Otomatis 39 KC beserta seluruh KCP di bawahnya
+    const KC_GROUPS = [];
+    BRANCHES.forEach(branch => {
+      if (/^KC\s+/i.test(branch.name)) {
+        KC_GROUPS.push({
+          kcId: branch.id,
+          kcName: branch.name,
+          kcBranch: branch,
+          kcpBranches: [],
+          members: [branch]
+        });
+      } else if (KC_GROUPS.length > 0) {
+        const currentGroup = KC_GROUPS[KC_GROUPS.length - 1];
+        currentGroup.kcpBranches.push(branch);
+        currentGroup.members.push(branch);
+      }
+    });
+
+    // Indeks O(1) untuk mempercepat sinkronisasi & parsing data cloud
+    const BRANCH_BY_NAME_MAP = new Map(BRANCHES.map(b => [b.name.toLowerCase(), b]));
+    const ITEM_BY_ID_MAP = new Map(FLAT_CHECKLIST.map(it => [it.id, it]));
+    const ITEM_BY_CAT_NAME_MAP = new Map(
+      FLAT_CHECKLIST.map(it => [`${it.category.trim().toLowerCase()}||${it.name.trim().toLowerCase()}`, it])
+    );
+    const ITEM_BY_NAME_MAP = new Map();
+    FLAT_CHECKLIST.forEach(it => {
+      const k = it.name.trim().toLowerCase();
+      if (!ITEM_BY_NAME_MAP.has(k)) ITEM_BY_NAME_MAP.set(k, it);
+    });
 
     // =========================================================================
     // C. STATE & INITIAL SEED DATA
@@ -1604,6 +1737,16 @@
     let chartAreaInstance = null;
     let chartAttentionCriticalInstance = null;
     let lastDisplayedMonitoringRows = [];
+    let lastKcConsolidationRows = [];
+    let autoSyncIntervalId = null;
+    let isCloudSyncing = false;
+    let activeCloudPullPromise = null;
+    let lastCloudSyncAt = 0;
+    let lastSyncedSignature = '';
+    let lastCloudRawHash = '';
+    const AUTO_SYNC_INTERVAL_MS = 45000;
+    const AUTO_SYNC_MIN_GAP_MS = 10000;
+    const CLOUD_FETCH_TIMEOUT_MS = 60000;
 
     function createDefaultItemsMap() {
       const map = {};
@@ -1699,6 +1842,44 @@
       return { score, issueCount, dirtyCount, damagedCount, missingCount };
     }
 
+    // Simpan hanya item bermasalah agar localStorage ringan & parsing 10x lebih cepat
+    function compactItemsMap(itemsMap) {
+      const compact = {};
+      if (!itemsMap || typeof itemsMap !== 'object') return compact;
+      Object.values(itemsMap).forEach(it => {
+        if (hasItemIssue(it)) {
+          compact[it.id] = {
+            id: it.id,
+            category: it.category,
+            name: it.name,
+            availability: it.availability === 'Tidak Ada' ? 'Tidak Ada' : 'Ada',
+            clean: it.availability === 'Tidak Ada' ? 'Bersih' : (it.clean === 'Kotor' ? 'Kotor' : 'Bersih'),
+            condition: it.availability === 'Tidak Ada' ? 'Tidak Rusak' : (it.condition === 'Rusak' ? 'Rusak' : 'Tidak Rusak'),
+            note: it.note || '',
+            photo: it.photo || '',
+            followUp: it.followUp || 'Belum Ditindaklanjuti',
+            followUpNote: it.followUpNote || '',
+            followUpPhoto: it.followUpPhoto || ''
+          };
+        }
+      });
+      return compact;
+    }
+
+    // Ambil skor & jumlah temuan secara instan (O(1)) tanpa membangun ulang 72 item setiap render
+    function getRecordMetrics(rec) {
+      if (!rec) return { score: 100, issueCount: 0, dirtyCount: 0, damagedCount: 0, missingCount: 0 };
+      if (rec._metricsCached) return rec._metricsCached;
+      const m = calculateScoreFromItems(rec.items || {});
+      rec.score = m.score;
+      rec.issueCount = m.issueCount;
+      rec.dirtyCount = m.dirtyCount;
+      rec.damagedCount = m.damagedCount;
+      rec.missingCount = m.missingCount;
+      rec._metricsCached = m;
+      return m;
+    }
+
     function seedInitialDemoData() {
       const empty = [];
       localStorage.setItem(DB_KEY, JSON.stringify(empty));
@@ -1732,7 +1913,14 @@
 
     function saveDatabase() {
       try {
-        localStorage.setItem(DB_KEY, JSON.stringify(inspectionsDB));
+        const compactDB = inspectionsDB.map(rec => {
+          const { _metricsCached, ...rest } = rec;
+          return {
+            ...rest,
+            items: compactItemsMap(rec.items)
+          };
+        });
+        localStorage.setItem(DB_KEY, JSON.stringify(compactDB));
       } catch (err) {
         console.warn('Penyimpanan lokal penuh:', err);
         showToast('Memori browser penuh; data tetap diupayakan tersimpan ke Google Sheets.', 'info');
@@ -1792,8 +1980,9 @@
       loadExistingToForm();
       renderBranchReport();
       renderWeeklyConsolidation();
+      startAutoCloudSync();
       if (getCloudUrl()) {
-        pullFromCloud(true);
+        triggerAutoCloudSync(true);
       }
     }
 
@@ -1842,10 +2031,19 @@
 
       closeMobileSidebar();
 
-      if (tabName === 'dashboard') renderDashboard();
+      if (tabName === 'dashboard') {
+        renderDashboard();
+        triggerAutoCloudSync(false);
+      }
       if (tabName === 'form') startLiveGpsTracking();
-      if (tabName === 'report-branch') renderBranchReport();
-      if (tabName === 'report-weekly') renderWeeklyConsolidation();
+      if (tabName === 'report-branch') {
+        renderBranchReport();
+        triggerAutoCloudSync(false);
+      }
+      if (tabName === 'report-weekly') {
+        renderWeeklyConsolidation();
+        triggerAutoCloudSync(false);
+      }
     }
 
     // =========================================================================
@@ -1964,6 +2162,17 @@
       filterBranchDropdown('form');
       filterBranchDropdown('report');
 
+      const kcScopeSel = document.getElementById('kc-download-scope');
+      if (kcScopeSel) {
+        kcScopeSel.innerHTML = `<option value="ALL">Semua KC (${KC_GROUPS.length} KC)</option>`;
+        KC_GROUPS.forEach((g, idx) => {
+          kcScopeSel.insertAdjacentHTML(
+            'beforeend',
+            `<option value="${g.kcId}">${idx + 1}. ${escapeHtml(g.kcName)} (${g.members.length} Outlet)</option>`
+          );
+        });
+      }
+
       // Set default date today
       const todayStr = new Date().toISOString().split('T')[0];
       document.getElementById('form-date').value = todayStr;
@@ -2041,12 +2250,24 @@
       let totalMissing = 0;
 
       filteredRecords.forEach(rec => {
-        const m = calculateScoreFromItems(normalizeItemsMap(rec.items));
+        const m = getRecordMetrics(rec);
         sumScores += m.score;
         totalFindings += m.issueCount;
         totalDirty += m.dirtyCount;
         totalDamaged += m.damagedCount;
         totalMissing += m.missingCount;
+      });
+
+      // Indeks cepat per cabang untuk bulan terpilih (O(N))
+      const monthRecsByBranch = new Map();
+      inspectionsDB.forEach(r => {
+        if (r.month !== slicer.month) return;
+        let list = monthRecsByBranch.get(r.branchId);
+        if (!list) {
+          list = [];
+          monthRecsByBranch.set(r.branchId, list);
+        }
+        list.push(r);
       });
 
       // Evaluate all 119 branches for the selected month & week slicer
@@ -2058,7 +2279,7 @@
       let inputtedBranchCount = 0;
 
       const branchRows = BRANCHES.map((branch, index) => {
-        const monthRecs = inspectionsDB.filter(r => r.branchId === branch.id && r.month === slicer.month);
+        const monthRecs = monthRecsByBranch.get(branch.id) || [];
         const w1 = monthRecs.find(r => r.week === 'Week 1');
         const w2 = monthRecs.find(r => r.week === 'Week 2');
         const w3 = monthRecs.find(r => r.week === 'Week 3');
@@ -2070,7 +2291,7 @@
 
         const hasRecord = evalRecs.length > 0;
         const avgBranchScore = hasRecord
-          ? Number((evalRecs.reduce((acc, item) => acc + calculateScoreFromItems(normalizeItemsMap(item.items)).score, 0) / evalRecs.length).toFixed(1))
+          ? Number((evalRecs.reduce((acc, item) => acc + getRecordMetrics(item).score, 0) / evalRecs.length).toFixed(1))
           : null;
 
         if (hasRecord && (slicer.branchId === 'ALL' || branch.id === slicer.branchId)) {
@@ -2084,7 +2305,7 @@
         else if (status.key === 'KRITIS') countKritis++;
         else countBelum++;
 
-        const getWeekScore = (wRec) => wRec ? calculateScoreFromItems(normalizeItemsMap(wRec.items)).score : null;
+        const getWeekScore = (wRec) => wRec ? getRecordMetrics(wRec).score : null;
 
         return {
           no: index + 1,
@@ -2178,6 +2399,7 @@
 
       const tbody = document.getElementById('monitoring-tbody');
       if (displayedRows.length === 0) {
+        renderKcConsolidationTable(branchRows);
         tbody.innerHTML = `
           <tr>
             <td colspan="8" class="py-10 text-center text-slate-400 font-medium">
@@ -2186,6 +2408,8 @@
           </tr>`;
         return;
       }
+
+      renderKcConsolidationTable(branchRows);
 
       tbody.innerHTML = displayedRows.map((row, dispIdx) => {
         const metricKeyMap = {
@@ -2664,6 +2888,500 @@
           document.title = prevTitle;
         }, 500);
       }, 150);
+    }
+
+
+    // =========================================================================
+    // G2. REKAP & DOWNLOAD PENILAIAN BULANAN PER KC (GABUNGAN KC + KCP)
+    // =========================================================================
+    function computeKcConsolidationRows(monthStr = slicer.month) {
+      const avgOf = (nums) => {
+        const valid = nums.filter(v => v !== null && v !== undefined && !Number.isNaN(v));
+        if (valid.length === 0) return null;
+        return Number((valid.reduce((acc, v) => acc + v, 0) / valid.length).toFixed(1));
+      };
+
+      const monthRecsByBranch = new Map();
+      inspectionsDB.forEach(r => {
+        if (r.month !== monthStr) return;
+        let list = monthRecsByBranch.get(r.branchId);
+        if (!list) {
+          list = [];
+          monthRecsByBranch.set(r.branchId, list);
+        }
+        list.push(r);
+      });
+
+      return KC_GROUPS.map((group, gIdx) => {
+        const memberDetails = group.members.map(branch => {
+          const monthRecs = monthRecsByBranch.get(branch.id) || [];
+          const getW = (wName) => {
+            const rec = monthRecs.find(r => r.week === wName);
+            return rec ? getRecordMetrics(rec).score : null;
+          };
+          const w1 = getW('Week 1');
+          const w2 = getW('Week 2');
+          const w3 = getW('Week 3');
+          const w4 = getW('Week 4');
+          const memberAvg = avgOf([w1, w2, w3, w4]);
+          const memberFindings = monthRecs.reduce((sum, rec) => sum + getRecordMetrics(rec).issueCount, 0);
+          return {
+            branch,
+            isKc: branch.id === group.kcId,
+            w1, w2, w3, w4,
+            avgScore: memberAvg,
+            totalFindings: memberFindings,
+            status: getComplianceCategory(memberAvg, memberAvg !== null)
+          };
+        });
+
+        const kcW1 = avgOf(memberDetails.map(m => m.w1));
+        const kcW2 = avgOf(memberDetails.map(m => m.w2));
+        const kcW3 = avgOf(memberDetails.map(m => m.w3));
+        const kcW4 = avgOf(memberDetails.map(m => m.w4));
+        const kcMonthlyAvg = avgOf(memberDetails.map(m => m.avgScore));
+        const inputtedOutlets = memberDetails.filter(m => m.avgScore !== null).length;
+        const totalFindings = memberDetails.reduce((sum, m) => sum + m.totalFindings, 0);
+
+        return {
+          no: gIdx + 1,
+          kcId: group.kcId,
+          kcName: group.kcName,
+          kcpNames: group.kcpBranches.map(b => b.name),
+          totalOutlets: group.members.length,
+          inputtedOutlets,
+          w1: kcW1,
+          w2: kcW2,
+          w3: kcW3,
+          w4: kcW4,
+          avgScore: kcMonthlyAvg,
+          totalFindings,
+          status: getComplianceCategory(kcMonthlyAvg, inputtedOutlets > 0),
+          memberDetails
+        };
+      });
+    }
+
+    function renderKcConsolidationTable() {
+      const tbody = document.getElementById('kc-monitoring-tbody');
+      if (!tbody) return;
+
+      const allKcRows = computeKcConsolidationRows(slicer.month);
+      lastKcConsolidationRows = allKcRows;
+
+      const subEl = document.getElementById('kc-consolidation-subtitle');
+      const inputtedKcCount = allKcRows.filter(r => r.inputtedOutlets > 0).length;
+      if (subEl) {
+        subEl.textContent = `Periode ${slicer.month} • ${inputtedKcCount}/${allKcRows.length} KC terinput (rata-rata gabungan KC beserta seluruh KCP binaannya).`;
+      }
+
+      const searchQuery = (document.getElementById('kc-monitoring-search')?.value || '').trim().toLowerCase();
+      const statusFilter = document.getElementById('kc-monitoring-status-filter')?.value || 'ALL';
+      const rankFilter = document.getElementById('kc-monitoring-rank-filter')?.value || 'DEFAULT';
+
+      let displayed = allKcRows.filter(row => {
+        const matchSlicer = slicer.branchId === 'ALL' || row.memberDetails.some(m => m.branch.id === slicer.branchId);
+        const matchSearch = !searchQuery
+          || row.kcName.toLowerCase().includes(searchQuery)
+          || row.kcpNames.some(k => k.toLowerCase().includes(searchQuery));
+        const matchStatus = statusFilter === 'ALL' || row.status.key === statusFilter;
+        return matchSlicer && matchSearch && matchStatus;
+      });
+
+      const colNoEl = document.getElementById('kc-col-no');
+      const metricKeyMap = {
+        HIGHEST_AVG: 'avgScore', LOWEST_AVG: 'avgScore',
+        HIGHEST_W1: 'w1', LOWEST_W1: 'w1',
+        HIGHEST_W2: 'w2', LOWEST_W2: 'w2',
+        HIGHEST_W3: 'w3', LOWEST_W3: 'w3',
+        HIGHEST_W4: 'w4', LOWEST_W4: 'w4'
+      };
+
+      if (rankFilter !== 'DEFAULT') {
+        if (colNoEl) colNoEl.textContent = 'Rank';
+        const mKey = metricKeyMap[rankFilter] || 'avgScore';
+        const isAsc = rankFilter.startsWith('LOWEST');
+        displayed = [...displayed].sort((a, b) => {
+          const valA = a[mKey];
+          const valB = b[mKey];
+          const hasA = valA !== null && valA !== undefined;
+          const hasB = valB !== null && valB !== undefined;
+          if (!hasA && !hasB) return a.no - b.no;
+          if (!hasA) return 1;
+          if (!hasB) return -1;
+          if (valA === valB) return a.no - b.no;
+          return isAsc ? valA - valB : valB - valA;
+        });
+      } else {
+        if (colNoEl) colNoEl.textContent = 'No';
+      }
+
+      if (displayed.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="10" class="py-10 text-center text-slate-400 font-medium">
+              Tidak ditemukan KC yang sesuai dengan filter pencarian.
+            </td>
+          </tr>`;
+        return;
+      }
+
+      const fmtCell = (val, isPrimary = false) => {
+        if (val === null || val === undefined) return `<span class="text-slate-300 tabular-nums">-</span>`;
+        if (isPrimary) {
+          const pillCls = val >= 95
+            ? 'bg-emeraldBSN-50 text-emeraldBSN-700 border-emeraldBSN-200'
+            : val >= 90
+              ? 'bg-amber-50 text-amber-700 border-amber-200'
+              : 'bg-rose-50 text-rose-700 border-rose-200';
+          return `<span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg border text-xs font-extrabold tabular-nums ${pillCls}">${val.toFixed(1)}%</span>`;
+        }
+        const cls = val >= 95
+          ? 'text-emeraldBSN-700 font-semibold'
+          : val >= 90
+            ? 'text-amber-600 font-semibold'
+            : 'text-rose-600 font-semibold';
+        return `<span class="${cls} tabular-nums">${val.toFixed(1)}%</span>`;
+      };
+
+      tbody.innerHTML = displayed.map((row, dispIdx) => {
+        const activeMKey = metricKeyMap[rankFilter];
+        const hasRankedVal = rankFilter !== 'DEFAULT' && activeMKey && row[activeMKey] !== null && row[activeMKey] !== undefined;
+        const rankDisplay = rankFilter !== 'DEFAULT'
+          ? (hasRankedVal
+            ? `<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md text-[11px] font-bold ${rankFilter.startsWith('LOWEST') ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-emeraldBSN-50 text-emeraldBSN-700 border border-emeraldBSN-200'}">#${dispIdx + 1}</span>`
+            : `<span class="text-slate-300">-</span>`)
+          : row.no;
+
+        const kcpChipsHtml = row.kcpNames.length > 0
+          ? `<div class="flex flex-wrap gap-1 mt-1.5">${row.kcpNames.map(k => `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-medium text-slate-600 leading-tight shadow-2xs">${escapeHtml(k)}</span>`).join('')}</div>`
+          : `<span class="inline-flex items-center mt-1.5 px-2 py-0.5 rounded-md bg-slate-50 border border-slate-200/70 text-[10px] font-medium text-slate-400">KC Mandiri</span>`;
+
+        return `
+          <tr class="hover:bg-emeraldBSN-50/25 transition align-middle">
+            <td class="py-3.5 px-3 text-center text-slate-400 font-semibold tabular-nums">${rankDisplay}</td>
+            <td class="py-3.5 px-4">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-bold text-slate-900 text-[13px] tracking-tight">${escapeHtml(row.kcName)}</span>
+                <span class="px-2 py-0.5 rounded-full bg-emeraldBSN-50 text-emeraldBSN-700 border border-emeraldBSN-200/80 text-[10px] font-semibold">${row.totalOutlets} Outlet</span>
+              </div>
+              ${kcpChipsHtml}
+            </td>
+            <td class="py-3.5 px-2.5 text-center font-semibold tabular-nums ${row.inputtedOutlets === row.totalOutlets ? 'text-emeraldBSN-700' : 'text-slate-600'}">
+              ${row.inputtedOutlets}/${row.totalOutlets}
+            </td>
+            <td class="py-3.5 px-2.5 text-center">${fmtCell(row.w1)}</td>
+            <td class="py-3.5 px-2.5 text-center">${fmtCell(row.w2)}</td>
+            <td class="py-3.5 px-2.5 text-center">${fmtCell(row.w3)}</td>
+            <td class="py-3.5 px-2.5 text-center">${fmtCell(row.w4)}</td>
+            <td class="py-3.5 px-3 text-center bg-emeraldBSN-50/35 border-x border-emeraldBSN-100/60">${fmtCell(row.avgScore, true)}</td>
+            <td class="py-3 px-3 text-center">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap ${row.status.badge}">
+                ${row.status.label}
+              </span>
+            </td>
+            <td class="py-3 px-3 text-center">
+              <button type="button" onclick="downloadKcConsolidationPdf('${row.kcId}')"
+                class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-emeraldBSN-700 text-emeraldBSN-700 hover:text-white border border-emeraldBSN-200 text-[11px] font-semibold transition inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shadow-2xs">
+                <i data-lucide="file-down" class="w-3 h-3"></i>
+                <span>Unduh PDF</span>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function downloadKcConsolidationPdf(explicitScope = null) {
+      const scope = explicitScope || document.getElementById('kc-download-scope')?.value || 'ALL';
+      const rankSelectEl = document.getElementById('kc-monitoring-rank-filter');
+      const rankFilterVal = rankSelectEl ? rankSelectEl.value : 'DEFAULT';
+      const rankModeLabel = rankSelectEl ? rankSelectEl.options[rankSelectEl.selectedIndex].text : 'Urutan Default';
+
+      const allKcRows = computeKcConsolidationRows(slicer.month);
+
+      const fmtPdf = (val, bold = false) => {
+        if (val === null || val === undefined) return `<span style="color:#94A3B8;">-</span>`;
+        const color = val >= 95 ? '#006747' : val >= 90 ? '#D97706' : '#E11D48';
+        return `<span style="color:${color};font-weight:${bold ? '800' : '700'};">${val.toFixed(1)}%</span>`;
+      };
+
+      const pillPdf = (label) => {
+        if (label.startsWith('Optimal')) {
+          return `<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;background:#ECFDF5;color:#006747;border:1px solid #A7F3D0;">${escapeHtml(label)}</span>`;
+        }
+        if (label.startsWith('Perhatian')) {
+          return `<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;background:#FFFBEB;color:#B45309;border:1px solid #FDE68A;">${escapeHtml(label)}</span>`;
+        }
+        if (label.startsWith('Kritis')) {
+          return `<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;background:#FFF1F2;color:#BE123C;border:1px solid #FECDD3;">${escapeHtml(label)}</span>`;
+        }
+        return `<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:600;background:#F1F5F9;color:#475569;border:1px solid #E2E8F0;">${escapeHtml(label)}</span>`;
+      };
+
+      const sheetEl = document.getElementById('ranking-pdf-sheet');
+      let pdfTitle = `Rekap_Konsolidasi_KC_BSN_${slicer.month}`;
+
+      if (scope !== 'ALL') {
+        const targetKc = allKcRows.find(r => r.kcId === scope);
+        if (!targetKc) {
+          showToast('Data KC tidak ditemukan.', 'error');
+          return;
+        }
+        pdfTitle = `Laporan_Bulanan_${targetKc.kcName.replace(/\s+/g, '_')}_${slicer.month}`;
+        const membersHtml = targetKc.memberDetails.map((m, i) => `
+          <tr style="border-bottom:1px solid #E2E8F0;">
+            <td style="padding:7px 8px;text-align:center;color:#475569;font-weight:600;">${i + 1}</td>
+            <td style="padding:7px 10px;font-weight:${m.isKc ? '800' : '600'};color:#0F172A;">
+              ${escapeHtml(m.branch.name)}
+              ${m.isKc ? '<span style="margin-left:6px;padding:1px 6px;border-radius:4px;font-size:9px;background:#ECFDF5;color:#006747;border:1px solid #A7F3D0;">KC</span>' : '<span style="margin-left:6px;padding:1px 6px;border-radius:4px;font-size:9px;background:#F1F5F9;color:#475569;">KCP</span>'}
+            </td>
+            <td style="padding:7px 8px;text-align:center;">${fmtPdf(m.w1)}</td>
+            <td style="padding:7px 8px;text-align:center;">${fmtPdf(m.w2)}</td>
+            <td style="padding:7px 8px;text-align:center;">${fmtPdf(m.w3)}</td>
+            <td style="padding:7px 8px;text-align:center;">${fmtPdf(m.w4)}</td>
+            <td style="padding:7px 8px;text-align:center;background:#F8FAFC;">${fmtPdf(m.avgScore, true)}</td>
+            <td style="padding:7px 8px;text-align:center;font-weight:600;color:#334155;">${m.totalFindings}</td>
+            <td style="padding:7px 8px;text-align:center;">${pillPdf(m.status.label)}</td>
+          </tr>
+        `).join('');
+
+        sheetEl.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:2px solid #006747;margin-bottom:16px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <img src="logo-danantara.png" onerror="this.onerror=null;this.src=DANANTARA_LOGO_SRC;" alt="Danantara" style="width:34px;height:34px;object-fit:contain;" />
+              <div style="width:1px;height:28px;background:#CBD5E1;"></div>
+              <img src="logo-bsn.png" onerror="this.onerror=null;this.src=BSN_LOGO_SRC;" alt="BSN" style="height:38px;width:auto;object-fit:contain;" />
+              <div>
+                <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;color:#006747;">BANK SYARIAH NASIONAL</div>
+                <div style="font-size:11px;color:#64748B;">Laporan Bulanan Konsolidasi Penilaian Premises per KC (KC + KCP)</div>
+              </div>
+            </div>
+            <div style="text-align:right;font-size:11px;color:#334155;">
+              <div>Periode Bulan: <strong>${escapeHtml(slicer.month)}</strong></div>
+              <div>Dicetak: <strong>${escapeHtml(formatBsnTimestamp(new Date()).fullStr)}</strong></div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:14px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;margin-bottom:16px;font-size:11px;">
+            <div>
+              <div style="color:#64748B;margin-bottom:3px;">Kantor Cabang Induk</div>
+              <div style="font-size:14px;font-weight:800;color:#0F172A;">${escapeHtml(targetKc.kcName)}</div>
+              <div style="color:#64748B;margin-top:2px;">Cakupan: <strong>${targetKc.inputtedOutlets}/${targetKc.totalOutlets} Outlet Terinput</strong></div>
+            </div>
+            <div style="text-align:center;">
+              <div style="color:#64748B;margin-bottom:3px;">Rata-Rata Gabungan Bulanan KC</div>
+              <div style="font-size:24px;font-weight:800;color:${targetKc.avgScore === null ? '#94A3B8' : targetKc.avgScore >= 95 ? '#006747' : targetKc.avgScore >= 90 ? '#D97706' : '#E11D48'};">
+                ${targetKc.avgScore !== null ? targetKc.avgScore.toFixed(1) + '%' : '-'}
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div style="color:#64748B;margin-bottom:4px;">Status Kepatuhan KC</div>
+              <div>${pillPdf(targetKc.status.label)}</div>
+              <div style="color:#64748B;margin-top:4px;">Total Temuan Gabungan: <strong>${targetKc.totalFindings} Item</strong></div>
+            </div>
+          </div>
+
+          <table style="width:100%;border-collapse:collapse;font-size:11px;border:1px solid #CBD5E1;">
+            <thead>
+              <tr style="background:#006747;color:#FFFFFF;">
+                <th style="padding:8px;text-align:center;width:40px;">No</th>
+                <th style="padding:8px 10px;text-align:left;">Nama Outlet (KC &amp; KCP Binaan)</th>
+                <th style="padding:8px;text-align:center;">Week 1</th>
+                <th style="padding:8px;text-align:center;">Week 2</th>
+                <th style="padding:8px;text-align:center;">Week 3</th>
+                <th style="padding:8px;text-align:center;">Week 4</th>
+                <th style="padding:8px;text-align:center;">Rata-Rata</th>
+                <th style="padding:8px;text-align:center;">Temuan</th>
+                <th style="padding:8px;text-align:center;">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${membersHtml}
+              <tr style="background:#ECFDF5;border-top:2px solid #006747;font-weight:800;">
+                <td colspan="2" style="padding:9px 10px;color:#006747;">RATA-RATA GABUNGAN ${escapeHtml(targetKc.kcName.toUpperCase())} (${targetKc.inputtedOutlets}/${targetKc.totalOutlets} Outlet)</td>
+                <td style="padding:9px 8px;text-align:center;">${fmtPdf(targetKc.w1, true)}</td>
+                <td style="padding:9px 8px;text-align:center;">${fmtPdf(targetKc.w2, true)}</td>
+                <td style="padding:9px 8px;text-align:center;">${fmtPdf(targetKc.w3, true)}</td>
+                <td style="padding:9px 8px;text-align:center;">${fmtPdf(targetKc.w4, true)}</td>
+                <td style="padding:9px 8px;text-align:center;font-size:12px;">${fmtPdf(targetKc.avgScore, true)}</td>
+                <td style="padding:9px 8px;text-align:center;color:#0F172A;">${targetKc.totalFindings}</td>
+                <td style="padding:9px 8px;text-align:center;">${pillPdf(targetKc.status.label)}</td>
+              </tr>
+            </tbody>
+          </table>
+        `;
+      } else {
+        const metricKeyMap = {
+          HIGHEST_AVG: 'avgScore', LOWEST_AVG: 'avgScore',
+          HIGHEST_W1: 'w1', LOWEST_W1: 'w1',
+          HIGHEST_W2: 'w2', LOWEST_W2: 'w2',
+          HIGHEST_W3: 'w3', LOWEST_W3: 'w3',
+          HIGHEST_W4: 'w4', LOWEST_W4: 'w4'
+        };
+        let rowsToPrint = [...allKcRows];
+        if (rankFilterVal !== 'DEFAULT') {
+          const mKey = metricKeyMap[rankFilterVal] || 'avgScore';
+          const isAsc = rankFilterVal.startsWith('LOWEST');
+          rowsToPrint.sort((a, b) => {
+            const valA = a[mKey];
+            const valB = b[mKey];
+            const hasA = valA !== null && valA !== undefined;
+            const hasB = valB !== null && valB !== undefined;
+            if (!hasA && !hasB) return a.no - b.no;
+            if (!hasA) return 1;
+            if (!hasB) return -1;
+            if (valA === valB) return a.no - b.no;
+            return isAsc ? valA - valB : valB - valA;
+          });
+        }
+
+        const inputtedKcs = rowsToPrint.filter(r => r.avgScore !== null);
+        const nationalKcAvg = inputtedKcs.length > 0
+          ? (inputtedKcs.reduce((s, r) => s + r.avgScore, 0) / inputtedKcs.length).toFixed(1)
+          : '0.0';
+
+        const rowsHtml = rowsToPrint.map((r, idx) => {
+          const kcpText = r.kcpNames.length > 0
+            ? `<div style="font-size:9.5px;color:#64748B;margin-top:2px;">KCP: ${escapeHtml(r.kcpNames.join(', '))}</div>`
+            : `<div style="font-size:9.5px;color:#94A3B8;margin-top:2px;font-style:italic;">KC Mandiri</div>`;
+          return `
+            <tr style="border-bottom:1px solid #E2E8F0;">
+              <td style="padding:6px 6px;text-align:center;font-weight:700;color:#475569;">${rankFilterVal !== 'DEFAULT' ? '#' + (idx + 1) : r.no}</td>
+              <td style="padding:6px 8px;">
+                <div style="font-weight:700;color:#0F172A;">${escapeHtml(r.kcName)}</div>
+                ${kcpText}
+              </td>
+              <td style="padding:6px 6px;text-align:center;color:#475569;font-weight:600;">${r.inputtedOutlets}/${r.totalOutlets}</td>
+              <td style="padding:6px 6px;text-align:center;">${fmtPdf(r.w1)}</td>
+              <td style="padding:6px 6px;text-align:center;">${fmtPdf(r.w2)}</td>
+              <td style="padding:6px 6px;text-align:center;">${fmtPdf(r.w3)}</td>
+              <td style="padding:6px 6px;text-align:center;">${fmtPdf(r.w4)}</td>
+              <td style="padding:6px 6px;text-align:center;background:#ECFDF5;">${fmtPdf(r.avgScore, true)}</td>
+              <td style="padding:6px 6px;text-align:center;">${pillPdf(r.status.label)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        sheetEl.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:2px solid #006747;margin-bottom:16px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <img src="logo-danantara.png" onerror="this.onerror=null;this.src=DANANTARA_LOGO_SRC;" alt="Danantara" style="width:34px;height:34px;object-fit:contain;" />
+              <div style="width:1px;height:28px;background:#CBD5E1;"></div>
+              <img src="logo-bsn.png" onerror="this.onerror=null;this.src=BSN_LOGO_SRC;" alt="BSN" style="height:38px;width:auto;object-fit:contain;" />
+              <div>
+                <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;color:#006747;">BANK SYARIAH NASIONAL</div>
+                <div style="font-size:11px;color:#64748B;">Laporan Bulanan Konsolidasi Rata-Rata Penilaian Premises per KC (KC + KCP)</div>
+              </div>
+            </div>
+            <div style="text-align:right;font-size:11px;color:#334155;">
+              <div>Periode Bulan: <strong>${escapeHtml(slicer.month)}</strong></div>
+              <div>Total KC: <strong>${inputtedKcs.length}/${rowsToPrint.length} KC Terinput</strong></div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:10px 14px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;margin-bottom:14px;font-size:11px;color:#334155;">
+            <div>Rata-Rata Nasional per KC: <strong style="color:#006747;">${nationalKcAvg}%</strong></div>
+            <div>Urutan: <strong>${escapeHtml(rankModeLabel)}</strong></div>
+            <div>Dicetak: <strong>${escapeHtml(formatBsnTimestamp(new Date()).fullStr)}</strong></div>
+          </div>
+
+          <table style="width:100%;border-collapse:collapse;font-size:10.5px;border:1px solid #CBD5E1;">
+            <thead>
+              <tr style="background:#006747;color:#FFFFFF;">
+                <th style="padding:8px 6px;text-align:center;width:42px;">${rankFilterVal !== 'DEFAULT' ? 'Rank' : 'No'}</th>
+                <th style="padding:8px 8px;text-align:left;">KC &amp; KCP Binaan</th>
+                <th style="padding:8px 6px;text-align:center;">Outlet</th>
+                <th style="padding:8px 6px;text-align:center;">Week 1</th>
+                <th style="padding:8px 6px;text-align:center;">Week 2</th>
+                <th style="padding:8px 6px;text-align:center;">Week 3</th>
+                <th style="padding:8px 6px;text-align:center;">Week 4</th>
+                <th style="padding:8px 6px;text-align:center;">Rata-Rata KC</th>
+                <th style="padding:8px 6px;text-align:center;">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+        `;
+      }
+
+      const prevTitle = document.title;
+      document.title = pdfTitle;
+      document.body.classList.add('printing-ranking');
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => {
+          document.body.classList.remove('printing-ranking');
+          document.title = prevTitle;
+        }, 500);
+      }, 150);
+    }
+
+    function downloadKcConsolidationExcel(explicitScope = null) {
+      if (typeof XLSX === 'undefined') {
+        showToast('Library Excel belum siap.', 'error');
+        return;
+      }
+      const scope = explicitScope || document.getElementById('kc-download-scope')?.value || 'ALL';
+      const allKcRows = computeKcConsolidationRows(slicer.month);
+      const selectedRows = scope === 'ALL' ? allKcRows : allKcRows.filter(r => r.kcId === scope);
+
+      if (selectedRows.length === 0) {
+        showToast('Tidak ada data KC untuk diunduh.', 'info');
+        return;
+      }
+
+      const wb = XLSX.utils.book_new();
+
+      const summarySheetData = selectedRows.map((r, i) => ({
+        No: i + 1,
+        Bulan: slicer.month,
+        Nama_KC_Induk: r.kcName,
+        Daftar_KCP_Binaan: r.kcpNames.length > 0 ? r.kcpNames.join(', ') : '-',
+        Jumlah_Outlet: r.totalOutlets,
+        Outlet_Terinput: r.inputtedOutlets,
+        Rata_Rata_Week_1: r.w1 !== null ? r.w1 : '-',
+        Rata_Rata_Week_2: r.w2 !== null ? r.w2 : '-',
+        Rata_Rata_Week_3: r.w3 !== null ? r.w3 : '-',
+        Rata_Rata_Week_4: r.w4 !== null ? r.w4 : '-',
+        Rata_Rata_Bulanan_KC_Persen: r.avgScore !== null ? r.avgScore : '-',
+        Total_Temuan_Bulanan: r.totalFindings,
+        Status_Kepatuhan: r.status.label
+      }));
+      const wsSummary = XLSX.utils.json_to_sheet(summarySheetData);
+      XLSX.utils.book_append_sheet(wb, wsSummary, 'Rekap_Konsolidasi_KC');
+
+      const detailSheetData = [];
+      selectedRows.forEach(r => {
+        r.memberDetails.forEach(m => {
+          detailSheetData.push({
+            KC_Induk: r.kcName,
+            Tipe_Outlet: m.isKc ? 'KC' : 'KCP',
+            Nama_Outlet: m.branch.name,
+            Bulan: slicer.month,
+            Week_1: m.w1 !== null ? m.w1 : '-',
+            Week_2: m.w2 !== null ? m.w2 : '-',
+            Week_3: m.w3 !== null ? m.w3 : '-',
+            Week_4: m.w4 !== null ? m.w4 : '-',
+            Rata_Rata_Outlet_Persen: m.avgScore !== null ? m.avgScore : '-',
+            Total_Temuan: m.totalFindings,
+            Status_Outlet: m.status.label,
+            Rata_Rata_Gabungan_KC_Persen: r.avgScore !== null ? r.avgScore : '-'
+          });
+        });
+      });
+      const wsDetail = XLSX.utils.json_to_sheet(detailSheetData);
+      XLSX.utils.book_append_sheet(wb, wsDetail, 'Rincian_KC_dan_KCP');
+
+      const fileSuffix = scope === 'ALL'
+        ? `Semua_KC_${slicer.month}`
+        : `${selectedRows[0].kcName.replace(/\s+/g, '_')}_${slicer.month}`;
+      XLSX.writeFile(wb, `Rekap_Penilaian_KC_BSN_${fileSuffix}.xlsx`);
+      showToast('File Excel Rekap per KC berhasil diunduh.', 'success');
     }
 
     function quickEditBranch(branchId) {
@@ -3758,7 +4476,8 @@
         dirtyCount: metrics.dirtyCount,
         damagedCount: metrics.damagedCount,
         missingCount: metrics.missingCount,
-        items: JSON.parse(JSON.stringify(currentFormState))
+        _metricsCached: metrics,
+        items: compactItemsMap(currentFormState)
       };
 
       const existingIdx = inspectionsDB.findIndex(
@@ -4442,6 +5161,24 @@
       const wsFindings = XLSX.utils.json_to_sheet(findingsRows.length ? findingsRows : [{ Info: 'Nihil temuan' }]);
       XLSX.utils.book_append_sheet(wb, wsFindings, 'Detail_Temuan_Cabang');
 
+      // Sheet 3: Rekap_Konsolidasi_KC (Gabungan KC + KCP untuk bulan terpilih)
+      const kcConsolidationData = computeKcConsolidationRows(slicer.month).map((r, i) => ({
+        No: i + 1,
+        Bulan: slicer.month,
+        Nama_KC_Induk: r.kcName,
+        Daftar_KCP_Binaan: r.kcpNames.length > 0 ? r.kcpNames.join(', ') : '-',
+        Outlet_Terinput: `${r.inputtedOutlets}/${r.totalOutlets}`,
+        Week_1: r.w1 !== null ? r.w1 : '-',
+        Week_2: r.w2 !== null ? r.w2 : '-',
+        Week_3: r.w3 !== null ? r.w3 : '-',
+        Week_4: r.w4 !== null ? r.w4 : '-',
+        Rata_Rata_Bulanan_KC: r.avgScore !== null ? r.avgScore : '-',
+        Total_Temuan: r.totalFindings,
+        Status_Kepatuhan: r.status.label
+      }));
+      const wsKc = XLSX.utils.json_to_sheet(kcConsolidationData);
+      XLSX.utils.book_append_sheet(wb, wsKc, 'Rekap_Konsolidasi_KC');
+
       XLSX.writeFile(wb, `Database_Premises_BSN_${slicer.month}.xlsx`);
       showToast('File Excel (.xlsx) berhasil diunduh.', 'success');
     }
@@ -4554,15 +5291,84 @@
       closeCloudModal();
     }
 
+    function setCloudSyncBadge(state, detailText = '') {
+      const dot = document.getElementById('cloud-dot');
+      const label = document.getElementById('cloud-status-label');
+      if (!dot) return;
+      dot.classList.remove('bg-slate-400', 'bg-emerald-500', 'bg-amber-500', 'bg-rose-500', 'animate-pulse');
+      if (state === 'syncing') {
+        dot.classList.add('bg-emerald-500', 'animate-pulse');
+        if (label) label.textContent = 'Menyinkronkan...';
+      } else if (state === 'synced') {
+        dot.classList.add('bg-emerald-500');
+        if (label) label.textContent = detailText ? `Auto-Sync • ${detailText}` : 'Auto-Sync Aktif';
+      } else if (state === 'offline') {
+        dot.classList.add('bg-amber-500');
+        if (label) label.textContent = 'Offline (Lokal)';
+      } else if (state === 'error') {
+        dot.classList.add('bg-rose-500');
+        if (label) label.textContent = 'Sync Tertunda';
+      } else {
+        dot.classList.add('bg-slate-400');
+        if (label) label.textContent = 'Cloud Nonaktif';
+      }
+    }
+
     function updateCloudIndicator() {
       const url = getCloudUrl();
-      const dot = document.getElementById('cloud-dot');
-      if (url) {
-        dot.classList.remove('bg-slate-400');
-        dot.classList.add('bg-emerald-500');
-      } else {
-        dot.classList.remove('bg-emerald-500');
-        dot.classList.add('bg-slate-400');
+      if (!url) {
+        setCloudSyncBadge('disabled');
+        return;
+      }
+      if (!navigator.onLine) {
+        setCloudSyncBadge('offline');
+        return;
+      }
+      setCloudSyncBadge('synced', lastCloudSyncAt ? formatBsnTimestamp(new Date(lastCloudSyncAt)).timeShort : '');
+    }
+
+    function computeDbSignature(dbArr) {
+      return dbArr
+        .map(r => `${r.branchId}|${r.month}|${r.week}|${r.date}|${r.score}|${r.issueCount}|${r.observer || ''}|${r.source || ''}|${(r.generalNote || '').length}`)
+        .sort()
+        .join('||');
+    }
+
+    function triggerAutoCloudSync(force = false) {
+      if (!getCloudUrl()) return;
+      if (!navigator.onLine) {
+        setCloudSyncBadge('offline');
+        return;
+      }
+      if (isCloudSyncing) return;
+      const now = Date.now();
+      if (!force && (now - lastCloudSyncAt) < AUTO_SYNC_MIN_GAP_MS) return;
+      pullFromCloud(true);
+    }
+
+    function startAutoCloudSync() {
+      if (autoSyncIntervalId) clearInterval(autoSyncIntervalId);
+      autoSyncIntervalId = setInterval(() => {
+        if (!document.hidden && navigator.onLine && getCloudUrl()) {
+          triggerAutoCloudSync(false);
+        }
+      }, AUTO_SYNC_INTERVAL_MS);
+
+      if (!window.__bsnAutoSyncListenersBound) {
+        window.__bsnAutoSyncListenersBound = true;
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) triggerAutoCloudSync(false);
+        });
+        window.addEventListener('focus', () => {
+          triggerAutoCloudSync(false);
+        });
+        window.addEventListener('online', () => {
+          setCloudSyncBadge('syncing');
+          triggerAutoCloudSync(true);
+        });
+        window.addEventListener('offline', () => {
+          setCloudSyncBadge('offline');
+        });
       }
     }
 
@@ -4598,145 +5404,202 @@
     }
 
     async function pullFromCloud(silent = false) {
+      if (isCloudSyncing && activeCloudPullPromise) return activeCloudPullPromise;
       const inputEl = document.getElementById('cloud-url-input');
-      const url = (inputEl ? inputEl.value.trim() : '') || getCloudUrl();
+      const url = (!silent && inputEl && inputEl.value.trim()) ? inputEl.value.trim() : getCloudUrl();
       if (!url) {
         if (!silent) showToast('Masukkan URL Web App terlebih dahulu.', 'error');
         return;
       }
-      try {
-        if (!silent) {
-          setCloudModalStatus('Menarik data dari Google Sheets...', 'info');
-          showToast('Menarik data terbaru dari Google Sheets...', 'info');
-        }
-        const res = await fetch(url, { redirect: 'follow' });
-        const rawText = await res.text();
-        if (rawText.trim().startsWith('<')) {
-          throw new Error('Akses ditolak. Pastikan Deploy Web App diset "Who has access: Anyone".');
-        }
 
-        const payload = JSON.parse(rawText);
-        const cloudRecords = Array.isArray(payload)
-          ? payload
-          : (payload && payload.status === 'ok' && Array.isArray(payload.records))
-            ? payload.records
-            : null;
+      isCloudSyncing = true;
+      setCloudSyncBadge('syncing');
 
-        if (!cloudRecords) {
-          throw new Error((payload && payload.message) || 'Format respon Cloud tidak dikenali.');
-        }
+      activeCloudPullPromise = (async () => {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), CLOUD_FETCH_TIMEOUT_MS);
+        try {
+          if (!silent) {
+            setCloudModalStatus('Menarik data dari Google Sheets...', 'info');
+            showToast('Menarik data terbaru dari Google Sheets...', 'info');
+          }
+          const res = await fetch(url, { redirect: 'follow', signal: controller.signal });
+          clearTimeout(timeoutId);
 
-        const beforeSeedLen = inspectionsDB.length;
-        inspectionsDB = inspectionsDB.filter(r => r && !String(r.id || '').startsWith('SEED-'));
-        const removedSeed = inspectionsDB.length !== beforeSeedLen;
+          const rawText = await res.text();
+          if (rawText.trim().startsWith('<')) {
+            throw new Error('Akses ditolak. Pastikan Deploy Web App diset "Who has access: Anyone".');
+          }
 
-        let syncedCount = 0;
-        cloudRecords.forEach(cRec => {
-          if (String(cRec?.id || '').startsWith('SEED-')) return;
-          const rawBName = String(cRec.branchName || cRec.branch || '').trim();
-          const bName = rawBName.toLowerCase() === 'kcp samarinda' ? 'KC Samarinda' : rawBName;
-          const branchObj = BRANCHES.find(b => b.name.toLowerCase() === bName.toLowerCase());
-          if (!branchObj || !cRec.month || !cRec.week) return;
+          // Fast-path: jika respon server identik persis dengan tarikan sebelumnya, lewati parsing & render ulang
+          const quickHash = `${rawText.length}:${rawText.slice(0, 64)}:${rawText.slice(-64)}`;
+          if (silent && quickHash === lastCloudRawHash) {
+            lastCloudSyncAt = Date.now();
+            setCloudSyncBadge('synced', formatBsnTimestamp(new Date(lastCloudSyncAt)).timeShort);
+            return;
+          }
+          lastCloudRawHash = quickHash;
 
-          const itemsMap = createDefaultItemsMap();
-          const cloudFindings = Array.isArray(cRec.findings) ? cRec.findings : [];
-          cloudFindings.forEach(cf => {
-            const cfName = String(cf.name || '').trim().toLowerCase();
-            const cfCat = String(cf.category || '').trim().toLowerCase();
-            const matchItem = (cf.id && itemsMap[cf.id])
-              ? itemsMap[cf.id]
-              : (cfCat
-                ? Object.values(itemsMap).find(it => it.category.trim().toLowerCase() === cfCat && it.name.trim().toLowerCase() === cfName)
-                : null) || Object.values(itemsMap).find(it => it.name.trim().toLowerCase() === cfName);
-            if (matchItem) {
+          const payload = JSON.parse(rawText);
+          const cloudRecords = Array.isArray(payload)
+            ? payload
+            : (payload && payload.status === 'ok' && Array.isArray(payload.records))
+              ? payload.records
+              : null;
+
+          if (!cloudRecords) {
+            throw new Error((payload && payload.message) || 'Format respon Cloud tidak dikenali.');
+          }
+
+          const prevSignature = computeDbSignature(inspectionsDB);
+          const existingLocalMap = new Map();
+          inspectionsDB
+            .filter(r => r && !String(r.id || '').startsWith('SEED-'))
+            .forEach(r => existingLocalMap.set(`${r.branchId}__${r.month}__${r.week}`, r));
+
+          const reconciledMap = new Map();
+          let syncedCount = 0;
+
+          cloudRecords.forEach(cRec => {
+            if (String(cRec?.id || '').startsWith('SEED-')) return;
+            const rawBName = String(cRec.branchName || cRec.branch || '').trim();
+            const bNameLower = rawBName.toLowerCase() === 'kcp samarinda' ? 'kc samarinda' : rawBName.toLowerCase();
+            const branchObj = BRANCH_BY_NAME_MAP.get(bNameLower);
+            if (!branchObj || !cRec.month || !cRec.week) return;
+
+            // Hanya proses item temuan (O(findings)) bukan 72 item penuh
+            const compactItems = {};
+            const cloudFindings = Array.isArray(cRec.findings) ? cRec.findings : [];
+            cloudFindings.forEach(cf => {
+              const cfName = String(cf.name || '').trim().toLowerCase();
+              const cfCat = String(cf.category || '').trim().toLowerCase();
+              const meta = (cf.id && ITEM_BY_ID_MAP.get(cf.id))
+                || (cfCat ? ITEM_BY_CAT_NAME_MAP.get(`${cfCat}||${cfName}`) : null)
+                || ITEM_BY_NAME_MAP.get(cfName);
+              if (!meta) return;
+
               const availability = cf.availability === 'Tidak Ada' ? 'Tidak Ada' : 'Ada';
-              matchItem.availability = availability;
-              matchItem.clean = availability === 'Ada' && cf.clean === 'Kotor' ? 'Kotor' : 'Bersih';
-              matchItem.condition = availability === 'Ada' && cf.condition === 'Rusak' ? 'Rusak' : 'Tidak Rusak';
-              matchItem.note = cf.note && cf.note !== '-' ? cf.note : '';
-              matchItem.followUp = cf.followUp || 'Belum Ditindaklanjuti';
-              matchItem.photo = cf.photo || '';
+              const clean = availability === 'Ada' && cf.clean === 'Kotor' ? 'Kotor' : 'Bersih';
+              const condition = availability === 'Ada' && cf.condition === 'Rusak' ? 'Rusak' : 'Tidak Rusak';
+
+              if (availability === 'Tidak Ada' || clean === 'Kotor' || condition === 'Rusak') {
+                compactItems[meta.id] = {
+                  id: meta.id,
+                  category: meta.category,
+                  name: meta.name,
+                  availability,
+                  clean,
+                  condition,
+                  note: cf.note && cf.note !== '-' ? cf.note : '',
+                  followUp: cf.followUp || 'Belum Ditindaklanjuti',
+                  photo: cf.photo || '',
+                  followUpNote: '',
+                  followUpPhoto: ''
+                };
+              }
+            });
+
+            const metrics = calculateScoreFromItems(compactItems);
+            const rawObs = cRec.observer !== undefined ? cRec.observer : (cRec.auditor || '');
+            const obsName = (rawObs && rawObs !== '-') ? String(rawObs).trim() : '';
+            const mergedRecord = {
+              id: cRec.id || `CLOUD-${Date.now()}-${syncedCount}`,
+              branchId: branchObj.id,
+              branchName: branchObj.name,
+              date: cRec.date || new Date().toISOString().split('T')[0],
+              month: String(cRec.month),
+              week: String(cRec.week),
+              observer: obsName,
+              auditor: obsName,
+              source: cRec.source || 'Kunjungan Langsung',
+              score: metrics.score,
+              issueCount: metrics.issueCount,
+              dirtyCount: metrics.dirtyCount,
+              damagedCount: metrics.damagedCount,
+              missingCount: metrics.missingCount,
+              _metricsCached: metrics,
+              items: compactItems
+            };
+
+            const key = `${branchObj.id}__${mergedRecord.month}__${mergedRecord.week}`;
+            const existingLocal = existingLocalMap.get(key);
+            if (existingLocal) {
+              if (existingLocal.items) {
+                Object.keys(mergedRecord.items).forEach(k => {
+                  const localIt = existingLocal.items[k];
+                  if (!localIt) return;
+                  const localPhotos = getPhotoArray(localIt.photo);
+                  const cloudPhoto = mergedRecord.items[k].photo;
+                  if (localPhotos.length > 1) {
+                    mergedRecord.items[k].photo = [cloudPhoto || localPhotos[0], ...localPhotos.slice(1)].filter(Boolean);
+                  } else if (!cloudPhoto && localPhotos.length === 1) {
+                    mergedRecord.items[k].photo = localPhotos;
+                  }
+                  if (!mergedRecord.items[k].followUpNote && localIt.followUpNote) {
+                    mergedRecord.items[k].followUpNote = localIt.followUpNote;
+                  }
+                  if (getPhotoArray(localIt.followUpPhoto).length > 0) {
+                    mergedRecord.items[k].followUpPhoto = localIt.followUpPhoto;
+                  }
+                });
+              }
+              mergedRecord.notes = Array.isArray(cRec.notes) && cRec.notes.length > 0
+                ? cRec.notes
+                : (existingLocal.notes || []);
+              mergedRecord.generalNote = cRec.generalNote || existingLocal.generalNote || '';
+            } else {
+              mergedRecord.notes = Array.isArray(cRec.notes) ? cRec.notes : [];
+              mergedRecord.generalNote = cRec.generalNote || '';
             }
+
+            reconciledMap.set(key, mergedRecord);
+            syncedCount++;
           });
 
-          const metrics = calculateScoreFromItems(itemsMap);
-          const rawObs = cRec.observer !== undefined ? cRec.observer : (cRec.auditor || '');
-          const obsName = (rawObs && rawObs !== '-') ? String(rawObs).trim() : '';
-          const mergedRecord = {
-            id: cRec.id || `CLOUD-${Date.now()}-${syncedCount}`,
-            branchId: branchObj.id,
-            branchName: branchObj.name,
-            date: cRec.date || new Date().toISOString().split('T')[0],
-            month: String(cRec.month),
-            week: String(cRec.week),
-            observer: obsName,
-            auditor: obsName,
-            source: cRec.source || 'Kunjungan Langsung',
-            score: metrics.score,
-            issueCount: metrics.issueCount,
-            dirtyCount: metrics.dirtyCount,
-            damagedCount: metrics.damagedCount,
-            missingCount: metrics.missingCount,
-            items: itemsMap
-          };
+          inspectionsDB = Array.from(reconciledMap.values());
+          const nextSignature = computeDbSignature(inspectionsDB);
+          const hasChanges = nextSignature !== prevSignature;
 
-          const idx = inspectionsDB.findIndex(
-            r => r.branchId === branchObj.id && r.month === mergedRecord.month && r.week === mergedRecord.week
-          );
-          if (idx >= 0) {
-            const existingLocal = inspectionsDB[idx];
-            if (existingLocal && existingLocal.items) {
-              Object.keys(mergedRecord.items).forEach(k => {
-                const localIt = existingLocal.items[k];
-                if (!localIt) return;
-                const localPhotos = getPhotoArray(localIt.photo);
-                const cloudPhoto = mergedRecord.items[k].photo;
-                if (localPhotos.length > 1) {
-                  mergedRecord.items[k].photo = [cloudPhoto || localPhotos[0], ...localPhotos.slice(1)].filter(Boolean);
-                } else if (!cloudPhoto && localPhotos.length === 1) {
-                  mergedRecord.items[k].photo = localPhotos;
-                }
-                if (!mergedRecord.items[k].followUpNote && localIt.followUpNote) {
-                  mergedRecord.items[k].followUpNote = localIt.followUpNote;
-                }
-                if (getPhotoArray(localIt.followUpPhoto).length > 0) {
-                  mergedRecord.items[k].followUpPhoto = localIt.followUpPhoto;
-                }
-              });
-            }
-            mergedRecord.notes = Array.isArray(cRec.notes) && cRec.notes.length > 0
-              ? cRec.notes
-              : (existingLocal.notes || []);
-            mergedRecord.generalNote = cRec.generalNote || existingLocal.generalNote || '';
-            inspectionsDB[idx] = mergedRecord;
-          } else {
-            mergedRecord.notes = Array.isArray(cRec.notes) ? cRec.notes : [];
-            mergedRecord.generalNote = cRec.generalNote || '';
-            inspectionsDB.push(mergedRecord);
+          lastCloudSyncAt = Date.now();
+          lastSyncedSignature = nextSignature;
+          setCloudSyncBadge('synced', formatBsnTimestamp(new Date(lastCloudSyncAt)).timeShort);
+
+          if (hasChanges || !silent) {
+            saveDatabase();
+            // Hanya render ulang tab yang sedang aktif agar jauh lebih cepat & tidak lag
+            const isDashboardActive = !document.getElementById('tab-dashboard')?.classList.contains('hidden');
+            const isFormActive = !document.getElementById('tab-form')?.classList.contains('hidden');
+            const isBranchReportActive = !document.getElementById('tab-report-branch')?.classList.contains('hidden');
+            const isWeeklyActive = !document.getElementById('tab-report-weekly')?.classList.contains('hidden');
+
+            if (isDashboardActive) renderDashboard();
+            if (isBranchReportActive) renderBranchReport();
+            if (isWeeklyActive) renderWeeklyConsolidation();
+            if (!silent && !isFormActive) loadExistingToForm();
           }
-          syncedCount++;
-        });
 
-        if (syncedCount > 0 || removedSeed) {
-          saveDatabase();
-          renderDashboard();
-          loadExistingToForm();
-          renderBranchReport();
-          renderWeeklyConsolidation();
+          const msg = `Sinkronisasi berhasil: ${syncedCount} data penilaian dimuat dari Google Sheets.`;
+          if (!silent) {
+            setCloudModalStatus(msg, 'success');
+            showToast(msg, 'success');
+          }
+        } catch (e) {
+          clearTimeout(timeoutId);
+          setCloudSyncBadge(navigator.onLine ? 'error' : 'offline');
+          const errMsg = e.name === 'AbortError'
+            ? 'Waktu tarik data habis (server Google Sheets sedang lambat). Coba lagi sebentar.'
+            : (e.message || 'Gagal mengambil data dari Cloud. Periksa izin deployment Apps Script.');
+          if (!silent) {
+            setCloudModalStatus(errMsg, 'error');
+            showToast(errMsg, 'error');
+          }
+        } finally {
+          isCloudSyncing = false;
+          activeCloudPullPromise = null;
         }
+      })();
 
-        const msg = `Sinkronisasi berhasil: ${syncedCount} data penilaian dimuat dari Google Sheets.`;
-        if (!silent) {
-          setCloudModalStatus(msg, 'success');
-          showToast(msg, 'success');
-        }
-      } catch (e) {
-        const errMsg = e.message || 'Gagal mengambil data dari Cloud. Periksa izin deployment Apps Script.';
-        if (!silent) {
-          setCloudModalStatus(errMsg, 'error');
-          showToast(errMsg, 'error');
-        }
-      }
+      return activeCloudPullPromise;
     }
 
     // =========================================================================
@@ -4814,6 +5677,7 @@
           localStorage.removeItem(AUTH_KEY);
         }
       } else if (getCloudUrl()) {
+        // Pre-fetch diam-diam saat masih di halaman login agar begitu masuk data sudah siap
         pullFromCloud(true);
       }
     });
