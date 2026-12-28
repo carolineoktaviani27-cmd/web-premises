@@ -170,9 +170,17 @@
         border: none !important;
         padding: 0 !important;
         margin: 0 auto !important;
-        width: 190mm !important;
-        max-width: 190mm !important;
-        zoom: 0.9 !important;
+        width: 196mm !important;
+        max-width: 196mm !important;
+        zoom: 0.92 !important;
+      }
+      #ranking-pdf-sheet table th,
+      #ranking-pdf-sheet table td {
+        padding: 3px 2px !important;
+        font-size: 7.2px !important;
+        line-height: 1.25 !important;
+        word-break: normal !important;
+        overflow-wrap: break-word !important;
       }
 
       /* Seragamkan layout A4 di HP maupun Desktop */
@@ -564,16 +572,25 @@
                 class="w-full px-2 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-800 focus:outline-none focus:border-emeraldBSN-700" />
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Minggu</label>
-              <select id="slicer-week" onchange="handleSlicerChange()"
-                class="w-full px-2 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-800 focus:outline-none focus:border-emeraldBSN-700">
-                <option value="ALL">Semua Week</option>
-                <option value="Week 1">Week 1</option>
-                <option value="Week 2">Week 2</option>
-                <option value="Week 3">Week 3</option>
-                <option value="Week 4">Week 4</option>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Jml Minggu</label>
+              <select id="slicer-weeks-in-month" onchange="handleMonthWeeksCountChange(this.value)"
+                class="w-full px-2 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-emeraldBSN-700 focus:outline-none focus:border-emeraldBSN-700">
+                <option value="4">4 Minggu</option>
+                <option value="5">5 Minggu</option>
               </select>
             </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Filter Minggu</label>
+            <select id="slicer-week" onchange="handleSlicerChange()"
+              class="w-full px-2 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-800 focus:outline-none focus:border-emeraldBSN-700">
+              <option value="ALL">Semua Week</option>
+              <option value="Week 1">Week 1</option>
+              <option value="Week 2">Week 2</option>
+              <option value="Week 3">Week 3</option>
+              <option value="Week 4">Week 4</option>
+              <option value="Week 5">Week 5</option>
+            </select>
           </div>
         </div>
 
@@ -582,6 +599,12 @@
           <p class="sidebar-expanded-only px-3 pt-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
             Database &amp; Excel
           </p>
+
+          <button onclick="openAddBranchModal()"
+            class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-emeraldBSN-50 hover:text-emeraldBSN-700 transition cursor-pointer">
+            <i data-lucide="building-2" class="w-5 h-5 shrink-0 text-emeraldBSN-700"></i>
+            <span class="sidebar-expanded-only truncate">Tambah / Kelola KC &amp; KCP</span>
+          </button>
 
           <button onclick="openCloudModal()"
             class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-emeraldBSN-50 hover:text-emeraldBSN-700 transition cursor-pointer">
@@ -687,6 +710,11 @@
                 kelayakan fisik di 119 kantor cabang.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
+              <button onclick="openAddBranchModal()"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-emeraldBSN-200 hover:bg-emeraldBSN-50 text-xs font-semibold text-emeraldBSN-700 shadow-sm transition cursor-pointer">
+                <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+                <span>Tambah KC / KCP</span>
+              </button>
               <button onclick="downloadKcConsolidationPdf('ALL')"
                 class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emeraldBSN-700 hover:bg-emeraldBSN-800 text-white text-xs font-semibold shadow-sm transition cursor-pointer">
                 <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
@@ -716,7 +744,7 @@
                     class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">0</span>
                   <span class="text-xs font-semibold text-slate-400">/ 119 Cabang</span>
                 </div>
-                <p id="kpi-branches-pct" class="text-xs font-semibold text-emeraldBSN-700 mt-2">0.0% Cakupan Outlet</p>
+                <p id="kpi-branches-pct" class="text-xs font-semibold text-emeraldBSN-700 mt-2">0.00% Cakupan Outlet</p>
               </div>
               <div
                 class="w-11 h-11 rounded-2xl bg-emeraldBSN-50 border border-emeraldBSN-100 text-emeraldBSN-700 flex items-center justify-center shrink-0">
@@ -730,7 +758,7 @@
                 <p class="text-xs font-semibold text-slate-500">Rata-Rata Skor Premises</p>
                 <div class="flex items-baseline gap-1.5 mt-2">
                   <span id="kpi-avg-score"
-                    class="font-display text-2xl sm:text-3xl font-extrabold text-emeraldBSN-700">0.0%</span>
+                    class="font-display text-2xl sm:text-3xl font-extrabold text-emeraldBSN-700">0.00%</span>
                 </div>
                 <p class="text-xs text-slate-500 mt-2">Standar Optimal: <strong class="text-slate-700">≥ 95.0%</strong>
                 </p>
@@ -908,6 +936,7 @@
                     <th class="py-3 px-3 text-center">Week 2</th>
                     <th class="py-3 px-3 text-center">Week 3</th>
                     <th class="py-3 px-3 text-center">Week 4</th>
+                    <th class="py-3 px-3 text-center col-week-5 hidden">Week 5</th>
                     <th class="py-3 px-3.5 text-center">Status Kepatuhan</th>
                     <th class="py-3 px-4 text-center">Aksi</th>
                   </tr>
@@ -997,6 +1026,7 @@
                     <th class="py-3.5 px-2.5 text-center w-20">Week 2</th>
                     <th class="py-3.5 px-2.5 text-center w-20">Week 3</th>
                     <th class="py-3.5 px-2.5 text-center w-20">Week 4</th>
+                    <th class="py-3.5 px-2.5 text-center w-20 col-week-5 hidden">Week 5</th>
                     <th class="py-3.5 px-3 text-center w-28 bg-emeraldBSN-50/80 text-emeraldBSN-800 border-x border-emeraldBSN-100/80">Rata-Rata KC</th>
                     <th class="py-3.5 px-3 text-center w-36">Status</th>
                     <th class="py-3.5 px-3 text-center w-28">Aksi</th>
@@ -1032,7 +1062,7 @@
                 <div>
                   <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Skor Saat Ini</span>
                   <span id="form-live-score"
-                    class="font-display text-2xl font-extrabold text-emeraldBSN-700">100.0%</span>
+                    class="font-display text-2xl font-extrabold text-emeraldBSN-700">100.00%</span>
                 </div>
                 <div class="h-8 w-px bg-slate-200"></div>
                 <div>
@@ -1094,6 +1124,16 @@
                   <option value="Week 2">Week 2</option>
                   <option value="Week 3">Week 3</option>
                   <option value="Week 4">Week 4</option>
+                  <option value="Week 5">Week 5</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Jml Minggu Bulan Ini</label>
+                <select id="form-weeks-in-month" onchange="handleMonthWeeksCountChange(this.value, document.getElementById('form-month').value)"
+                  class="w-full px-3 py-2 rounded-xl bg-emeraldBSN-50/70 border border-emeraldBSN-200 text-xs font-semibold text-emeraldBSN-800 focus:outline-none focus:border-emeraldBSN-700">
+                  <option value="4">4 Minggu</option>
+                  <option value="5">5 Minggu</option>
                 </select>
               </div>
 
@@ -1361,6 +1401,70 @@
             class="px-4 py-2 rounded-xl bg-emeraldBSN-700 hover:bg-emeraldBSN-800 text-white text-xs font-semibold shadow-sm cursor-pointer">
             Simpan Koneksi
           </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       3A. MODAL TAMBAH / KELOLA CABANG KC & KCP
+  ===================================================================== -->
+  <div id="add-branch-modal" onclick="closeAddBranchModal()"
+    class="fixed inset-0 z-[85] hidden items-center justify-center bg-slate-900/50 backdrop-blur-[1px] p-4">
+    <div onclick="event.stopPropagation()"
+      class="bg-white border border-slate-200 rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between">
+        <div>
+          <span
+            class="inline-block px-2.5 py-0.5 rounded-md bg-emeraldBSN-50 text-emeraldBSN-700 text-[11px] font-bold mb-1">
+            MASTER OUTLET BSN
+          </span>
+          <h3 class="font-display text-lg font-extrabold text-slate-900">Tambah &amp; Kelola KC / KCP</h3>
+        </div>
+        <button type="button" onclick="closeAddBranchModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="add-branch-form" onsubmit="handleAddCustomBranch(event)" class="space-y-3.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Tipe Outlet</label>
+            <select id="new-branch-type" onchange="handleNewBranchTypeChange()"
+              class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-slate-900 focus:outline-none focus:border-emeraldBSN-700">
+              <option value="KC">KC</option>
+              <option value="KCP">KCP</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Nama Cabang (tanpa KC/KCP)</label>
+            <input id="new-branch-name" type="text" required placeholder="Contoh: Jakarta Sudirman"
+              class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-emeraldBSN-700" />
+          </div>
+        </div>
+
+        <div id="new-branch-parent-wrapper" class="hidden">
+          <label class="block text-[11px] font-semibold text-slate-700 mb-1">Masukkan ke KC</label>
+          <select id="new-branch-parent-kc"
+            class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-slate-900 focus:outline-none focus:border-emeraldBSN-700">
+          </select>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="submit"
+            class="px-4 py-2 rounded-xl bg-emeraldBSN-700 hover:bg-emeraldBSN-800 text-white text-xs font-semibold shadow-sm transition inline-flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>Simpan Cabang Baru</span>
+          </button>
+        </div>
+      </form>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-bold text-slate-700">Cabang Tambahan (<span id="custom-branch-count">0</span>)</p>
+          <span class="text-[11px] text-slate-400">Total saat ini: <strong id="total-outlet-count">119</strong> Outlet</span>
+        </div>
+        <div id="custom-branch-list" class="max-h-48 overflow-y-auto divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
         </div>
       </div>
     </div>
@@ -1693,6 +1797,162 @@
       }
     });
 
+
+    // =========================================================================
+    // B2. FITUR TAMBAH / HAPUS KC & KCP LANGSUNG DARI WEB (localStorage)
+    // =========================================================================
+    const CUSTOM_BRANCHES_KEY = 'bsn_premises_custom_branches_v1';
+
+    function loadCustomBranches() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_BRANCHES_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCustomBranches(list) {
+      localStorage.setItem(CUSTOM_BRANCHES_KEY, JSON.stringify(list));
+    }
+
+    function rebuildBranchesAndGroups() {
+      const customList = loadCustomBranches();
+      BRANCHES.length = 0;
+
+      OFFICIAL_BRANCH_NAMES.forEach((name, idx) => {
+        BRANCHES.push({ id: `BSN-${String(idx + 1).padStart(3, '0')}`, name, isCustom: false });
+      });
+
+      customList.forEach(c => {
+        if (!BRANCHES.some(b => b.name.toLowerCase() === c.name.toLowerCase())) {
+          BRANCHES.push({ id: c.id, name: c.name, type: c.type, parentKcId: c.parentKcId || null, isCustom: true });
+        }
+      });
+
+      KC_GROUPS.length = 0;
+      BRANCHES.filter(b => !b.isCustom).forEach(branch => {
+        if (/^KC\s+/i.test(branch.name)) {
+          KC_GROUPS.push({ kcId: branch.id, kcName: branch.name, kcBranch: branch, kcpBranches: [], members: [branch] });
+        } else if (KC_GROUPS.length > 0) {
+          const last = KC_GROUPS[KC_GROUPS.length - 1];
+          last.kcpBranches.push(branch);
+          last.members.push(branch);
+        }
+      });
+
+      BRANCHES.filter(b => b.isCustom).forEach(branch => {
+        if (branch.type === 'KC' || /^KC\s+/i.test(branch.name)) {
+          KC_GROUPS.push({ kcId: branch.id, kcName: branch.name, kcBranch: branch, kcpBranches: [], members: [branch] });
+        } else {
+          const target = KC_GROUPS.find(g => g.kcId === branch.parentKcId) || KC_GROUPS[KC_GROUPS.length - 1];
+          if (target) {
+            target.kcpBranches.push(branch);
+            target.members.push(branch);
+          }
+        }
+      });
+
+      BRANCH_BY_NAME_MAP.clear();
+      BRANCHES.forEach(b => BRANCH_BY_NAME_MAP.set(b.name.toLowerCase(), b));
+    }
+
+    function handleNewBranchTypeChange() {
+      const type = document.getElementById('new-branch-type')?.value;
+      const wrap = document.getElementById('new-branch-parent-wrapper');
+      if (wrap) wrap.classList.toggle('hidden', type !== 'KCP');
+    }
+
+    function openAddBranchModal() {
+      const parentSel = document.getElementById('new-branch-parent-kc');
+      if (parentSel) {
+        parentSel.innerHTML = KC_GROUPS.map(g => `<option value="${g.kcId}">${escapeHtml(g.kcName)}</option>`).join('');
+      }
+      renderCustomBranchList();
+      handleNewBranchTypeChange();
+      const modal = document.getElementById('add-branch-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      lucide.createIcons();
+    }
+
+    function closeAddBranchModal() {
+      const modal = document.getElementById('add-branch-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function handleAddCustomBranch(e) {
+      e.preventDefault();
+      const type = document.getElementById('new-branch-type').value;
+      const rawName = document.getElementById('new-branch-name').value.trim().replace(/^(KC|KCP)\s+/i, '');
+      if (!rawName) return;
+
+      const fullName = `${type} ${rawName}`;
+      if (BRANCHES.some(b => b.name.toLowerCase() === fullName.toLowerCase())) {
+        showToast(`Cabang "${fullName}" sudah ada.`, 'error');
+        return;
+      }
+
+      const list = loadCustomBranches();
+      list.push({
+        id: `BSN-C${Date.now()}`,
+        name: fullName,
+        type,
+        parentKcId: type === 'KCP' ? document.getElementById('new-branch-parent-kc').value : null
+      });
+      saveCustomBranches(list);
+      rebuildBranchesAndGroups();
+      populateAllBranchSelects();
+      renderDashboard();
+      renderCustomBranchList();
+      document.getElementById('new-branch-name').value = '';
+      showToast(`Berhasil menambahkan ${fullName}.`, 'success');
+    }
+
+    function deleteCustomBranch(branchId) {
+      const list = loadCustomBranches().filter(b => b.id !== branchId);
+      saveCustomBranches(list);
+      rebuildBranchesAndGroups();
+      populateAllBranchSelects();
+      renderDashboard();
+      renderCustomBranchList();
+      showToast('Cabang tambahan dihapus.', 'info');
+    }
+
+    function renderCustomBranchList() {
+      const list = loadCustomBranches();
+      const countEl = document.getElementById('custom-branch-count');
+      const totalEl = document.getElementById('total-outlet-count');
+      if (countEl) countEl.textContent = list.length;
+      if (totalEl) totalEl.textContent = BRANCHES.length;
+      const container = document.getElementById('custom-branch-list');
+      if (!container) return;
+      if (list.length === 0) {
+        container.innerHTML = `<div class="p-4 text-center text-xs text-slate-400">Belum ada cabang tambahan.</div>`;
+        return;
+      }
+      container.innerHTML = list.map(b => {
+        const parent = b.parentKcId ? KC_GROUPS.find(g => g.kcId === b.parentKcId)?.kcName : '';
+        return `
+          <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
+            <div>
+              <p class="font-bold text-slate-800">${escapeHtml(b.name)}</p>
+              ${parent ? `<p class="text-[10px] text-slate-400">${escapeHtml(parent)}</p>` : ''}
+            </div>
+            <button type="button" onclick="deleteCustomBranch('${b.id}')"
+              class="px-2 py-1 rounded-lg text-[11px] font-semibold text-rose-600 hover:bg-rose-50 cursor-pointer">
+              Hapus
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
     // Indeks O(1) untuk mempercepat sinkronisasi & parsing data cloud
     const BRANCH_BY_NAME_MAP = new Map(BRANCHES.map(b => [b.name.toLowerCase(), b]));
     const ITEM_BY_ID_MAP = new Map(FLAT_CHECKLIST.map(it => [it.id, it]));
@@ -1731,6 +1991,86 @@
       month: '2026-12',
       week: 'ALL'
     };
+    const MONTH_WEEKS_KEY = 'bsn_premises_month_weeks_v1';
+
+    function getMonthWeeksMap() {
+      try {
+        return JSON.parse(localStorage.getItem(MONTH_WEEKS_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function getWeeksCountForMonth(monthStr = slicer.month) {
+      const map = getMonthWeeksMap();
+      if (map[monthStr] === 5 || map[monthStr] === 4) return map[monthStr];
+      // Default: Desember 2026 = 5 minggu, bulan lain default 4
+      return monthStr === '2026-12' ? 5 : 4;
+    }
+
+    function getWeekNamesForMonth(monthStr = slicer.month) {
+      const count = getWeeksCountForMonth(monthStr);
+      return Array.from({ length: count }, (_, i) => `Week ${i + 1}`);
+    }
+
+    function syncWeekDropdownsForMonth(monthStr = slicer.month) {
+      const count = getWeeksCountForMonth(monthStr);
+      const weekNames = getWeekNamesForMonth(monthStr);
+
+      const countSel = document.getElementById('slicer-weeks-in-month');
+      if (countSel) countSel.value = String(count);
+      const formMonthVal = document.getElementById('form-month')?.value || monthStr;
+      const formCount = getWeeksCountForMonth(formMonthVal);
+      const formCountSel = document.getElementById('form-weeks-in-month');
+      if (formCountSel) formCountSel.value = String(formCount);
+
+      document.querySelectorAll('.col-week-5').forEach(el => {
+        el.classList.toggle('hidden', count < 5);
+      });
+
+      const updateSelect = (id, list, includeAll = false) => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        const prev = sel.value;
+        sel.innerHTML = (includeAll ? '<option value="ALL">Semua Week</option>' : '') +
+          list.map(w => `<option value="${w}">${w}</option>`).join('');
+        sel.value = (includeAll && prev === 'ALL') || list.includes(prev) ? prev : (includeAll ? 'ALL' : 'Week 1');
+      };
+
+      updateSelect('slicer-week', weekNames, true);
+      updateSelect('form-week', getWeekNamesForMonth(formMonthVal), false);
+      updateSelect('report-week-select', getWeekNamesForMonth(document.getElementById('report-month-select')?.value || monthStr), false);
+      updateSelect('weekly-report-week', getWeekNamesForMonth(document.getElementById('weekly-report-month')?.value || monthStr), false);
+
+      ['monitoring-rank-filter', 'kc-monitoring-rank-filter'].forEach(rankId => {
+        const sel = document.getElementById(rankId);
+        if (!sel) return;
+        const hasW5 = sel.querySelector('option[value="HIGHEST_W5"]');
+        if (count === 5 && !hasW5) {
+          sel.insertAdjacentHTML('beforeend',
+            '<option value="HIGHEST_W5">Tertinggi - Week 5</option><option value="LOWEST_W5">Terendah - Week 5</option>'
+          );
+        } else if (count < 5 && hasW5) {
+          sel.querySelector('option[value="HIGHEST_W5"]')?.remove();
+          sel.querySelector('option[value="LOWEST_W5"]')?.remove();
+        }
+      });
+    }
+
+    function handleMonthWeeksCountChange(val, explicitMonth = null) {
+      const targetMonth = explicitMonth || slicer.month;
+      const count = Number(val) === 5 ? 5 : 4;
+      const map = getMonthWeeksMap();
+      map[targetMonth] = count;
+      localStorage.setItem(MONTH_WEEKS_KEY, JSON.stringify(map));
+
+      syncWeekDropdownsForMonth(slicer.month);
+      renderDashboard();
+      renderBranchReport();
+      renderWeeklyConsolidation();
+      showToast(`Periode ${targetMonth} diatur menjadi ${count} minggu.`, 'success');
+    }
+
 
     let chartWeeklyInstance = null;
     let chartPieInstance = null;
@@ -1838,7 +2178,7 @@
       });
 
       const rawScore = 100 - ((issueCount / 72) * 100);
-      const score = Math.max(0, Number(rawScore.toFixed(1)));
+      const score = Math.max(0, Number(rawScore.toFixed(2)));
       return { score, issueCount, dirtyCount, damagedCount, missingCount };
     }
 
@@ -2188,6 +2528,7 @@
         : (BRANCHES.find(b => b.id === slicer.branchId)?.name || 'Cabang');
       const weekLabel = slicer.week === 'ALL' ? 'Semua Week' : slicer.week;
 
+      syncWeekDropdownsForMonth(slicer.month);
       document.getElementById('header-slicer-text').textContent = `${branchLabel} • ${slicer.month} • ${weekLabel}`;
       renderDashboard();
     }
@@ -2284,6 +2625,7 @@
         const w2 = monthRecs.find(r => r.week === 'Week 2');
         const w3 = monthRecs.find(r => r.week === 'Week 3');
         const w4 = monthRecs.find(r => r.week === 'Week 4');
+        const w5 = monthRecs.find(r => r.week === 'Week 5');
 
         const evalRecs = slicer.week === 'ALL'
           ? monthRecs
@@ -2291,7 +2633,7 @@
 
         const hasRecord = evalRecs.length > 0;
         const avgBranchScore = hasRecord
-          ? Number((evalRecs.reduce((acc, item) => acc + getRecordMetrics(item).score, 0) / evalRecs.length).toFixed(1))
+          ? Number((evalRecs.reduce((acc, item) => acc + getRecordMetrics(item).score, 0) / evalRecs.length).toFixed(2))
           : null;
 
         if (hasRecord && (slicer.branchId === 'ALL' || branch.id === slicer.branchId)) {
@@ -2314,19 +2656,20 @@
           w2: getWeekScore(w2),
           w3: getWeekScore(w3),
           w4: getWeekScore(w4),
+          w5: getWeekScore(w5),
           avgScore: avgBranchScore,
           status
         };
       });
 
       const avgScore = inputtedBranchCount > 0
-        ? (sumBranchAvgScores / inputtedBranchCount).toFixed(1)
-        : '0.0';
+        ? (sumBranchAvgScores / inputtedBranchCount).toFixed(2)
+        : '0.00';
 
       // Update 4 KPI Cards
       document.getElementById('kpi-branches').textContent = totalInputtedBranches;
-      document.getElementById('kpi-branches-pct').textContent = `${((totalInputtedBranches / 119) * 100).toFixed(1)}% Cakupan Outlet`;
-      document.getElementById('kpi-avg-score').textContent = `${avgScore}%`;
+      document.getElementById('kpi-branches-pct').textContent = `${((totalInputtedBranches / 119) * 100).toFixed(2)}% Cakupan Outlet`;
+      document.getElementById('kpi-avg-score').textContent = `${formatScorePct(avgScore)}`;
       document.getElementById('kpi-total-findings').textContent = totalFindings;
       document.getElementById('kpi-findings-detail').textContent = `${totalDirty} Kotor • ${totalDamaged} Rusak • ${totalMissing} Tidak Ada`;
       document.getElementById('kpi-critical-count').textContent = countKritis;
@@ -2355,6 +2698,7 @@
           HIGHEST_W2: 'w2', LOWEST_W2: 'w2',
           HIGHEST_W3: 'w3', LOWEST_W3: 'w3',
           HIGHEST_W4: 'w4', LOWEST_W4: 'w4',
+          HIGHEST_W5: 'w5', LOWEST_W5: 'w5',
           HIGHEST_AVG: 'avgScore', LOWEST_AVG: 'avgScore'
         };
         const mKey = metricKeyMap[rankFilter] || 'avgScore';
@@ -2382,7 +2726,7 @@
           : val >= 90
             ? 'text-amber-600 font-bold'
             : 'text-rose-600 font-bold';
-        return `<span class="${cls}">${val.toFixed(1)}%</span>`;
+        return `<span class="${cls}">${formatScorePct(val)}</span>`;
       };
 
       lastDisplayedMonitoringRows = displayedRows.map((row, dispIdx) => ({
@@ -2434,6 +2778,7 @@
           <td class="py-2.5 px-3 text-center">${formatScoreCell(row.w2)}</td>
           <td class="py-2.5 px-3 text-center">${formatScoreCell(row.w3)}</td>
           <td class="py-2.5 px-3 text-center">${formatScoreCell(row.w4)}</td>
+          <td class="py-2.5 px-3 text-center col-week-5 ${getWeeksCountForMonth(slicer.month) < 5 ? 'hidden' : ''}">${formatScoreCell(row.w5)}</td>
           <td class="py-2.5 px-3.5 text-center">
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${row.status.badge}">
               ${row.status.label}
@@ -2475,8 +2820,8 @@
       const softGridColor = 'rgba(148, 163, 184, 0.16)';
       const softTickColor = '#64748B';
 
-      // 1. Line Chart: Tren Temuan Premises per Week (Week 1 - Week 4)
-      const weeks = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
+      // 1. Line Chart: Tren Temuan Premises per Week (Week 1 - Week 4/5)
+      const weeks = getWeekNamesForMonth(slicer.month);
       const weeklyIssues = weeks.map(w => {
         const recs = inspectionsDB.filter(r =>
           (slicer.branchId === 'ALL' || r.branchId === slicer.branchId) &&
@@ -2495,7 +2840,7 @@
       chartWeeklyInstance = new Chart(ctxWeekly, {
         type: 'line',
         data: {
-          labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+          labels: weeks,
           datasets: [{
             label: 'Total Temuan',
             data: weeklyIssues,
@@ -2590,7 +2935,7 @@
               callbacks: {
                 label: ctx => {
                   const val = ctx.parsed || 0;
-                  const pct = ((val / 119) * 100).toFixed(1);
+                  const pct = ((val / 119) * 100).toFixed(2);
                   return ` ${ctx.label}: ${val} Cabang (${pct}%)`;
                 }
               }
@@ -2730,7 +3075,7 @@
               if (!item || val === null || val === undefined) return;
               const isCrit = item.status.key === 'KRITIS';
               c.fillStyle = isCrit ? '#BE123C' : '#B45309';
-              c.fillText(`${Number(val).toFixed(1)}% (${isCrit ? 'Kritis' : 'Perhatian'})`, bar.x + 8, bar.y);
+              c.fillText(`${formatScorePct(val)} (${isCrit ? 'Kritis' : 'Perhatian'})`, bar.x + 8, bar.y);
             });
             c.restore();
           }
@@ -2762,7 +3107,7 @@
                 ...softTooltip,
                 callbacks: {
                   label: c => hasItems
-                    ? ` Skor: ${Number(c.parsed.x).toFixed(1)}% • Status: ${combinedAttCrit[c.dataIndex].status.label}`
+                    ? ` Skor: ${formatScorePct(c.parsed.x)} • Status: ${combinedAttCrit[c.dataIndex].status.label}`
                     : ' Seluruh cabang terinput dalam kondisi Optimal'
                 }
               }
@@ -2803,20 +3148,20 @@
       const formatScorePdf = (val) => {
         if (val === null || val === undefined) return `<span style="color:#94A3B8;">-</span>`;
         const color = val >= 95 ? '#006747' : val >= 90 ? '#D97706' : '#E11D48';
-        return `<span style="color:${color};font-weight:700;">${val.toFixed(1)}%</span>`;
+        return `<span style="color:${color};font-weight:700;">${formatScorePct(val)}</span>`;
       };
 
       const getStatusPillPdf = (label) => {
         if (label.startsWith('Optimal')) {
-          return `<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;background:#ECFDF5;color:#006747;border:1px solid #A7F3D0;">${escapeHtml(label)}</span>`;
+          return `<span style="display:inline-block;padding:1px 6px;border-radius:999px;font-size:8px;font-weight:700;white-space:nowrap;background:#ECFDF5;color:#006747;border:1px solid #A7F3D0;">${escapeHtml(label)}</span>`;
         }
         if (label.startsWith('Perhatian')) {
-          return `<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;background:#FFFBEB;color:#B45309;border:1px solid #FDE68A;">${escapeHtml(label)}</span>`;
+          return `<span style="display:inline-block;padding:1px 6px;border-radius:999px;font-size:8px;font-weight:700;white-space:nowrap;background:#FFFBEB;color:#B45309;border:1px solid #FDE68A;">${escapeHtml(label)}</span>`;
         }
         if (label.startsWith('Kritis')) {
-          return `<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;background:#FFF1F2;color:#BE123C;border:1px solid #FECDD3;">${escapeHtml(label)}</span>`;
+          return `<span style="display:inline-block;padding:1px 6px;border-radius:999px;font-size:8px;font-weight:700;white-space:nowrap;background:#FFF1F2;color:#BE123C;border:1px solid #FECDD3;">${escapeHtml(label)}</span>`;
         }
-        return `<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:600;background:#F1F5F9;color:#475569;border:1px solid #E2E8F0;">${escapeHtml(label)}</span>`;
+        return `<span style="display:inline-block;padding:1px 6px;border-radius:999px;font-size:8px;font-weight:600;white-space:nowrap;background:#F1F5F9;color:#475569;border:1px solid #E2E8F0;">${escapeHtml(label)}</span>`;
       };
 
       const rowsHtml = rows.map((r, idx) => {
@@ -2898,7 +3243,7 @@
       const avgOf = (nums) => {
         const valid = nums.filter(v => v !== null && v !== undefined && !Number.isNaN(v));
         if (valid.length === 0) return null;
-        return Number((valid.reduce((acc, v) => acc + v, 0) / valid.length).toFixed(1));
+        return Number((valid.reduce((acc, v) => acc + v, 0) / valid.length).toFixed(2));
       };
 
       const monthRecsByBranch = new Map();
@@ -2923,12 +3268,14 @@
           const w2 = getW('Week 2');
           const w3 = getW('Week 3');
           const w4 = getW('Week 4');
-          const memberAvg = avgOf([w1, w2, w3, w4]);
+          const w5 = getW('Week 5');
+          const activeWeekScores = getWeeksCountForMonth(monthStr) === 5 ? [w1, w2, w3, w4, w5] : [w1, w2, w3, w4];
+          const memberAvg = avgOf(activeWeekScores);
           const memberFindings = monthRecs.reduce((sum, rec) => sum + getRecordMetrics(rec).issueCount, 0);
           return {
             branch,
             isKc: branch.id === group.kcId,
-            w1, w2, w3, w4,
+            w1, w2, w3, w4, w5,
             avgScore: memberAvg,
             totalFindings: memberFindings,
             status: getComplianceCategory(memberAvg, memberAvg !== null)
@@ -2939,6 +3286,7 @@
         const kcW2 = avgOf(memberDetails.map(m => m.w2));
         const kcW3 = avgOf(memberDetails.map(m => m.w3));
         const kcW4 = avgOf(memberDetails.map(m => m.w4));
+        const kcW5 = avgOf(memberDetails.map(m => m.w5));
         const kcMonthlyAvg = avgOf(memberDetails.map(m => m.avgScore));
         const inputtedOutlets = memberDetails.filter(m => m.avgScore !== null).length;
         const totalFindings = memberDetails.reduce((sum, m) => sum + m.totalFindings, 0);
@@ -2954,6 +3302,7 @@
           w2: kcW2,
           w3: kcW3,
           w4: kcW4,
+          w5: kcW5,
           avgScore: kcMonthlyAvg,
           totalFindings,
           status: getComplianceCategory(kcMonthlyAvg, inputtedOutlets > 0),
@@ -3034,14 +3383,14 @@
             : val >= 90
               ? 'bg-amber-50 text-amber-700 border-amber-200'
               : 'bg-rose-50 text-rose-700 border-rose-200';
-          return `<span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg border text-xs font-extrabold tabular-nums ${pillCls}">${val.toFixed(1)}%</span>`;
+          return `<span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg border text-xs font-extrabold tabular-nums ${pillCls}">${formatScorePct(val)}</span>`;
         }
         const cls = val >= 95
           ? 'text-emeraldBSN-700 font-semibold'
           : val >= 90
             ? 'text-amber-600 font-semibold'
             : 'text-rose-600 font-semibold';
-        return `<span class="${cls} tabular-nums">${val.toFixed(1)}%</span>`;
+        return `<span class="${cls} tabular-nums">${formatScorePct(val)}</span>`;
       };
 
       tbody.innerHTML = displayed.map((row, dispIdx) => {
@@ -3074,6 +3423,7 @@
             <td class="py-3.5 px-2.5 text-center">${fmtCell(row.w2)}</td>
             <td class="py-3.5 px-2.5 text-center">${fmtCell(row.w3)}</td>
             <td class="py-3.5 px-2.5 text-center">${fmtCell(row.w4)}</td>
+            <td class="py-3.5 px-2.5 text-center col-week-5 ${getWeeksCountForMonth(slicer.month) < 5 ? 'hidden' : ''}">${fmtCell(row.w5)}</td>
             <td class="py-3.5 px-3 text-center bg-emeraldBSN-50/35 border-x border-emeraldBSN-100/60">${fmtCell(row.avgScore, true)}</td>
             <td class="py-3 px-3 text-center">
               <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap ${row.status.badge}">
@@ -3105,20 +3455,20 @@
       const fmtPdf = (val, bold = false) => {
         if (val === null || val === undefined) return `<span style="color:#94A3B8;">-</span>`;
         const color = val >= 95 ? '#006747' : val >= 90 ? '#D97706' : '#E11D48';
-        return `<span style="color:${color};font-weight:${bold ? '800' : '700'};">${val.toFixed(1)}%</span>`;
+        return `<span style="color:${color};font-weight:${bold ? '800' : '700'};">${formatScorePct(val)}</span>`;
       };
 
       const pillPdf = (label) => {
         if (label.startsWith('Optimal')) {
-          return `<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;background:#ECFDF5;color:#006747;border:1px solid #A7F3D0;">${escapeHtml(label)}</span>`;
+          return `<span style="display:inline-block;padding:1px 6px;border-radius:999px;font-size:8px;font-weight:700;white-space:nowrap;background:#ECFDF5;color:#006747;border:1px solid #A7F3D0;">${escapeHtml(label)}</span>`;
         }
         if (label.startsWith('Perhatian')) {
-          return `<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;background:#FFFBEB;color:#B45309;border:1px solid #FDE68A;">${escapeHtml(label)}</span>`;
+          return `<span style="display:inline-block;padding:1px 6px;border-radius:999px;font-size:8px;font-weight:700;white-space:nowrap;background:#FFFBEB;color:#B45309;border:1px solid #FDE68A;">${escapeHtml(label)}</span>`;
         }
         if (label.startsWith('Kritis')) {
-          return `<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;background:#FFF1F2;color:#BE123C;border:1px solid #FECDD3;">${escapeHtml(label)}</span>`;
+          return `<span style="display:inline-block;padding:1px 6px;border-radius:999px;font-size:8px;font-weight:700;white-space:nowrap;background:#FFF1F2;color:#BE123C;border:1px solid #FECDD3;">${escapeHtml(label)}</span>`;
         }
-        return `<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:600;background:#F1F5F9;color:#475569;border:1px solid #E2E8F0;">${escapeHtml(label)}</span>`;
+        return `<span style="display:inline-block;padding:1px 6px;border-radius:999px;font-size:8px;font-weight:600;white-space:nowrap;background:#F1F5F9;color:#475569;border:1px solid #E2E8F0;">${escapeHtml(label)}</span>`;
       };
 
       const sheetEl = document.getElementById('ranking-pdf-sheet');
@@ -3174,7 +3524,7 @@
             <div style="text-align:center;">
               <div style="color:#64748B;margin-bottom:3px;">Rata-Rata Gabungan Bulanan KC</div>
               <div style="font-size:24px;font-weight:800;color:${targetKc.avgScore === null ? '#94A3B8' : targetKc.avgScore >= 95 ? '#006747' : targetKc.avgScore >= 90 ? '#D97706' : '#E11D48'};">
-                ${targetKc.avgScore !== null ? targetKc.avgScore.toFixed(1) + '%' : '-'}
+                ${targetKc.avgScore !== null ? formatScorePct(targetKc.avgScore) : '-'}
               </div>
             </div>
             <div style="text-align:right;">
@@ -3184,31 +3534,31 @@
             </div>
           </div>
 
-          <table style="width:100%;border-collapse:collapse;font-size:11px;border:1px solid #CBD5E1;">
+          <table style="width:100%;border-collapse:collapse;font-size:9px;border:1px solid #CBD5E1;table-layout:fixed;">
             <thead>
               <tr style="background:#006747;color:#FFFFFF;">
-                <th style="padding:8px;text-align:center;width:40px;">No</th>
-                <th style="padding:8px 10px;text-align:left;">Nama Outlet (KC &amp; KCP Binaan)</th>
-                <th style="padding:8px;text-align:center;">Week 1</th>
-                <th style="padding:8px;text-align:center;">Week 2</th>
-                <th style="padding:8px;text-align:center;">Week 3</th>
-                <th style="padding:8px;text-align:center;">Week 4</th>
-                <th style="padding:8px;text-align:center;">Rata-Rata</th>
-                <th style="padding:8px;text-align:center;">Temuan</th>
-                <th style="padding:8px;text-align:center;">Status</th>
+                <th style="padding:5px 4px;text-align:center;width:28px;">No</th>
+                <th style="padding:5px 6px;text-align:left;">Nama Outlet (KC &amp; KCP Binaan)</th>
+                <th style="padding:5px 4px;text-align:center;width:54px;">W1</th>
+                <th style="padding:5px 4px;text-align:center;width:54px;">W2</th>
+                <th style="padding:5px 4px;text-align:center;width:54px;">W3</th>
+                <th style="padding:5px 4px;text-align:center;width:54px;">W4</th>
+                <th style="padding:5px 4px;text-align:center;width:62px;">Rata-Rata</th>
+                <th style="padding:5px 4px;text-align:center;width:44px;">Temuan</th>
+                <th style="padding:5px 4px;text-align:center;width:82px;">Status</th>
               </tr>
             </thead>
             <tbody>
               ${membersHtml}
-              <tr style="background:#ECFDF5;border-top:2px solid #006747;font-weight:800;">
-                <td colspan="2" style="padding:9px 10px;color:#006747;">RATA-RATA GABUNGAN ${escapeHtml(targetKc.kcName.toUpperCase())} (${targetKc.inputtedOutlets}/${targetKc.totalOutlets} Outlet)</td>
-                <td style="padding:9px 8px;text-align:center;">${fmtPdf(targetKc.w1, true)}</td>
-                <td style="padding:9px 8px;text-align:center;">${fmtPdf(targetKc.w2, true)}</td>
-                <td style="padding:9px 8px;text-align:center;">${fmtPdf(targetKc.w3, true)}</td>
-                <td style="padding:9px 8px;text-align:center;">${fmtPdf(targetKc.w4, true)}</td>
-                <td style="padding:9px 8px;text-align:center;font-size:12px;">${fmtPdf(targetKc.avgScore, true)}</td>
-                <td style="padding:9px 8px;text-align:center;color:#0F172A;">${targetKc.totalFindings}</td>
-                <td style="padding:9px 8px;text-align:center;">${pillPdf(targetKc.status.label)}</td>
+              <tr style="background:#ECFDF5;border-top:2px solid #006747;font-weight:800;font-size:9px;">
+                <td colspan="2" style="padding:6px 6px;color:#006747;">RATA-RATA GABUNGAN ${escapeHtml(targetKc.kcName.toUpperCase())} (${targetKc.inputtedOutlets}/${targetKc.totalOutlets} Outlet)</td>
+                <td style="padding:6px 4px;text-align:center;">${fmtPdf(targetKc.w1, true)}</td>
+                <td style="padding:6px 4px;text-align:center;">${fmtPdf(targetKc.w2, true)}</td>
+                <td style="padding:6px 4px;text-align:center;">${fmtPdf(targetKc.w3, true)}</td>
+                <td style="padding:6px 4px;text-align:center;">${fmtPdf(targetKc.w4, true)}</td>
+                <td style="padding:6px 4px;text-align:center;font-size:9.5px;">${fmtPdf(targetKc.avgScore, true)}</td>
+                <td style="padding:6px 4px;text-align:center;color:#0F172A;">${targetKc.totalFindings}</td>
+                <td style="padding:6px 4px;text-align:center;">${pillPdf(targetKc.status.label)}</td>
               </tr>
             </tbody>
           </table>
@@ -3240,13 +3590,13 @@
 
         const inputtedKcs = rowsToPrint.filter(r => r.avgScore !== null);
         const nationalKcAvg = inputtedKcs.length > 0
-          ? (inputtedKcs.reduce((s, r) => s + r.avgScore, 0) / inputtedKcs.length).toFixed(1)
-          : '0.0';
+          ? (inputtedKcs.reduce((s, r) => s + r.avgScore, 0) / inputtedKcs.length).toFixed(2)
+          : '0.00';
 
         const rowsHtml = rowsToPrint.map((r, idx) => {
           const kcpText = r.kcpNames.length > 0
-            ? `<div style="font-size:9.5px;color:#64748B;margin-top:2px;">KCP: ${escapeHtml(r.kcpNames.join(', '))}</div>`
-            : `<div style="font-size:9.5px;color:#94A3B8;margin-top:2px;font-style:italic;">KC Mandiri</div>`;
+            ? `<div style="font-size:7.5px;color:#64748B;margin-top:1px;line-height:1.25;">KCP: ${escapeHtml(r.kcpNames.join(', '))}</div>`
+            : `<div style="font-size:7.5px;color:#94A3B8;margin-top:1px;font-style:italic;">KC Mandiri</div>`;
           return `
             <tr style="border-bottom:1px solid #E2E8F0;">
               <td style="padding:6px 6px;text-align:center;font-weight:700;color:#475569;">${rankFilterVal !== 'DEFAULT' ? '#' + (idx + 1) : r.no}</td>
@@ -3258,8 +3608,9 @@
               <td style="padding:6px 6px;text-align:center;">${fmtPdf(r.w1)}</td>
               <td style="padding:6px 6px;text-align:center;">${fmtPdf(r.w2)}</td>
               <td style="padding:6px 6px;text-align:center;">${fmtPdf(r.w3)}</td>
-              <td style="padding:6px 6px;text-align:center;">${fmtPdf(r.w4)}</td>
-              <td style="padding:6px 6px;text-align:center;background:#ECFDF5;">${fmtPdf(r.avgScore, true)}</td>
+              <td style="padding:3px 2px;text-align:center;">${fmtPdf(r.w4)}</td>
+              ${getWeeksCountForMonth(slicer.month) === 5 ? `<td style="padding:3px 2px;text-align:center;">${fmtPdf(r.w5)}</td>` : ''}
+              <td style="padding:3px 2px;text-align:center;background:#ECFDF5;">${fmtPdf(r.avgScore, true)}</td>
               <td style="padding:6px 6px;text-align:center;">${pillPdf(r.status.label)}</td>
             </tr>
           `;
@@ -3283,23 +3634,24 @@
           </div>
 
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:10px 14px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;margin-bottom:14px;font-size:11px;color:#334155;">
-            <div>Rata-Rata Nasional per KC: <strong style="color:#006747;">${nationalKcAvg}%</strong></div>
+            <div>Rata-Rata Nasional per KC: <strong style="color:#006747;">${formatScorePct(nationalKcAvg)}</strong></div>
             <div>Urutan: <strong>${escapeHtml(rankModeLabel)}</strong></div>
             <div>Dicetak: <strong>${escapeHtml(formatBsnTimestamp(new Date()).fullStr)}</strong></div>
           </div>
 
-          <table style="width:100%;border-collapse:collapse;font-size:10.5px;border:1px solid #CBD5E1;">
+          <table style="width:100%;border-collapse:collapse;font-size:7.5px;border:1px solid #CBD5E1;table-layout:fixed;">
             <thead>
               <tr style="background:#006747;color:#FFFFFF;">
-                <th style="padding:8px 6px;text-align:center;width:42px;">${rankFilterVal !== 'DEFAULT' ? 'Rank' : 'No'}</th>
-                <th style="padding:8px 8px;text-align:left;">KC &amp; KCP Binaan</th>
-                <th style="padding:8px 6px;text-align:center;">Outlet</th>
-                <th style="padding:8px 6px;text-align:center;">Week 1</th>
-                <th style="padding:8px 6px;text-align:center;">Week 2</th>
-                <th style="padding:8px 6px;text-align:center;">Week 3</th>
-                <th style="padding:8px 6px;text-align:center;">Week 4</th>
-                <th style="padding:8px 6px;text-align:center;">Rata-Rata KC</th>
-                <th style="padding:8px 6px;text-align:center;">Status</th>
+                <th style="padding:4px 2px;text-align:center;width:24px;">${rankFilterVal !== 'DEFAULT' ? 'Rk' : 'No'}</th>
+                <th style="padding:4px 5px;text-align:left;">KC &amp; KCP Binaan</th>
+                <th style="padding:4px 2px;text-align:center;width:32px;">Outl</th>
+                <th style="padding:4px 2px;text-align:center;width:42px;">W1</th>
+                <th style="padding:4px 2px;text-align:center;width:42px;">W2</th>
+                <th style="padding:4px 2px;text-align:center;width:42px;">W3</th>
+                <th style="padding:4px 2px;text-align:center;width:42px;">W4</th>
+                ${getWeeksCountForMonth(slicer.month) === 5 ? '<th style="padding:4px 2px;text-align:center;width:42px;">W5</th>' : ''}
+                <th style="padding:4px 2px;text-align:center;width:46px;">Rata KC</th>
+                <th style="padding:4px 2px;text-align:center;width:68px;">Status</th>
               </tr>
             </thead>
             <tbody>
@@ -3403,12 +3755,24 @@
       switchTab('report-branch');
     }
 
+    function openBranchDetailFromWeekly(branchId, month, week) {
+      setBranchComboboxValue('report', branchId);
+      const mEl = document.getElementById('report-month-select');
+      const wEl = document.getElementById('report-week-select');
+      if (mEl && month) mEl.value = month;
+      if (wEl && week) wEl.value = week;
+      switchTab('report-branch');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     // =========================================================================
     // H. FORM PENILAIAN 72 CHECKLIST PREMISES
     // =========================================================================
     function loadExistingToForm() {
       const branchId = document.getElementById('form-branch').value;
       const month = document.getElementById('form-month').value;
+      const formCountSel = document.getElementById('form-weeks-in-month');
+      if (formCountSel) formCountSel.value = String(getWeeksCountForMonth(month));
       const week = document.getElementById('form-week').value;
 
       const existing = inspectionsDB.find(r => r.branchId === branchId && r.month === month && r.week === week);
@@ -4429,7 +4793,7 @@
     function updateLiveFormScore() {
       const metrics = calculateScoreFromItems(currentFormState);
       const scoreEl = document.getElementById('form-live-score');
-      scoreEl.textContent = `${metrics.score.toFixed(1)}%`;
+      scoreEl.textContent = `${formatScorePct(metrics.score)}`;
       scoreEl.className = `font-display text-2xl font-extrabold ${metrics.score >= 95 ? 'text-emeraldBSN-700' : metrics.score >= 90 ? 'text-amber-600' : 'text-rose-600'
         }`;
       document.getElementById('form-live-issues').textContent = `${metrics.issueCount} / 72 Item`;
@@ -4490,7 +4854,7 @@
       }
 
       saveDatabase();
-      showToast(`Penilaian ${branchObj.name} (${week}) disimpan. Skor: ${metrics.score}%`, 'success');
+      showToast(`Penilaian ${branchObj.name} (${week}) disimpan. Skor: ${formatScorePct(metrics.score)}`, 'success');
 
       // Sync to Google Sheets & Google Drive if Cloud URL configured
       const cloudUrl = getCloudUrl();
@@ -4721,9 +5085,9 @@
       // Update Week 1-4 Quick Status Bar & Delete Button
       const weeksBar = document.getElementById('report-weeks-bar');
       if (weeksBar) {
-        const weekNames = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
+        const weekNames = getWeekNamesForMonth(month);
         weeksBar.innerHTML = `
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Status 4 Week:</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Status ${weekNames.length} Week:</span>
           ${weekNames.map(w => {
           const wRec = inspectionsDB.find(r => r.branchId === branchId && r.month === month && r.week === w);
           const isActive = w === week;
@@ -4737,7 +5101,7 @@
                 : 'bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100'
             }">
                 <span class="w-2 h-2 rounded-full ${wRec ? (isActive ? 'bg-emerald-300' : 'bg-emerald-500') : 'bg-slate-300'}"></span>
-                <span>${w}${wRec ? ` (${wScore.toFixed(1)}%)` : ' (Kosong)'}</span>
+                <span>${w}${wRec ? ` (${formatScorePct(wScore)})` : ' (Kosong)'}</span>
               </button>
             `;
         }).join('')}
@@ -4882,7 +5246,7 @@
               return `
                 <p class="text-slate-500">Skor Premises</p>
                 <p class="font-display text-3xl font-extrabold ${liveRecMetrics.score >= 95 ? 'text-emeraldBSN-700' : liveRecMetrics.score >= 90 ? 'text-amber-600' : 'text-rose-600'}">
-                  ${liveRecMetrics.score.toFixed(1)}%
+                  ${formatScorePct(liveRecMetrics.score)}
                 </p>
                 <p class="text-slate-600">
                   Total Temuan: <strong>${liveRecMetrics.issueCount} Item</strong>
@@ -5006,8 +5370,8 @@
       });
 
       const avg = sortedRecords.length > 0
-        ? (sortedRecords.reduce((s, r) => s + calculateScoreFromItems(normalizeItemsMap(r.items)).score, 0) / sortedRecords.length).toFixed(1)
-        : '0.0';
+        ? (sortedRecords.reduce((s, r) => s + calculateScoreFromItems(normalizeItemsMap(r.items)).score, 0) / sortedRecords.length).toFixed(2)
+        : '0.00';
       const totalIssues = sortedRecords.reduce((s, r) => s + calculateScoreFromItems(normalizeItemsMap(r.items)).issueCount, 0);
 
       const rowsHtml = sortedRecords.length === 0
@@ -5042,12 +5406,16 @@
               <tr class="border-b border-slate-200 align-top">
                 <td class="py-2.5 px-3 text-center text-slate-500 font-semibold">${idx + 1}</td>
                 <td class="py-2.5 px-3">
-                  <span class="block font-bold text-slate-900">${escapeHtml(rec.branchName)}</span>
+                  <button type="button" onclick="openBranchDetailFromWeekly('${rec.branchId}', '${escapeHtml(rec.month)}', '${escapeHtml(rec.week)}')"
+                    title="Klik untuk membuka detail temuan cabang ini"
+                    class="text-left group cursor-pointer focus:outline-none">
+                    <span class="block font-bold text-emeraldBSN-700 group-hover:text-emeraldBSN-900 group-hover:underline transition">${escapeHtml(rec.branchName)}</span>
+                  </button>
                   <span class="block text-[11px] text-slate-500 mt-0.5">Observer: ${escapeHtml((() => { const v = (rec.observer || rec.auditor || '').trim(); return (!v || v === 'Admin BSN') ? '-' : v; })())} &bull; ${escapeHtml(rec.source || 'Kunjungan Langsung')}</span>
                 </td>
                 <td class="py-2.5 px-2.5 text-center text-slate-600 whitespace-nowrap">${rec.date}</td>
                 <td class="py-2.5 px-2.5 text-center font-extrabold whitespace-nowrap ${liveMetrics.score >= 95 ? 'text-emeraldBSN-700' : liveMetrics.score >= 90 ? 'text-amber-600' : 'text-rose-600'}">
-                  ${liveMetrics.score.toFixed(1)}%
+                  ${formatScorePct(liveMetrics.score)}
                 </td>
                 <td class="py-2.5 px-2.5 text-center font-bold text-slate-800 whitespace-nowrap">${liveMetrics.issueCount}</td>
                 <td class="py-2.5 px-3 text-slate-700 leading-relaxed">${highlightHtml}</td>
@@ -5079,7 +5447,7 @@
           </div>
           <div>
             <span class="block text-slate-500">Rata-Rata Skor / Total Temuan</span>
-            <strong class="text-sm text-slate-900">${avg}% &bull; ${totalIssues} Temuan</strong>
+            <strong class="text-sm text-slate-900">${formatScorePct(avg)} &bull; ${totalIssues} Temuan</strong>
           </div>
         </div>
 
@@ -5635,6 +6003,14 @@
       downloadReportAsPdf('weekly-pdf-sheet', `ppsk_konsolidasi_${month}_${week.replace(/\s+/g, '')}.pdf`);
     }
 
+
+    function formatScorePct(val, decimals = 2) {
+      if (val === null || val === undefined || Number.isNaN(Number(val))) return '-';
+      const num = Number(val);
+      if (Math.abs(num - 100) < 0.0001) return '100%';
+      return `${num.toFixed(decimals)}%`;
+    }
+
     function escapeHtml(str) {
       if (str === null || str === undefined) return '';
       return String(str)
@@ -5664,8 +6040,10 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       applyBrandLogos();
+      rebuildBranchesAndGroups();
       loadDatabase();
       populateAllBranchSelects();
+      syncWeekDropdownsForMonth(slicer.month);
       currentFormState = createDefaultItemsMap();
       lucide.createIcons();
 
