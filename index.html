@@ -818,16 +818,16 @@
             </div>
           </div>
 
-          <!-- 3 KARTU: TOP 10 KC TERBAIK, TOP 10 KCP TERBAIK & CABANG BELUM SESUAI -->
+          <!-- 3 KARTU: TOP 5 KC TERBAIK, TOP 5 KCP TERBAIK & CABANG BELUM SESUAI -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            <!-- 1. Tabel Top 10 KC Terbaik -->
+            <!-- 1. Tabel Top 5 KC Terbaik -->
             <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col">
               <div class="flex items-center justify-between mb-3">
                 <div>
-                  <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Top 10 KC Terbaik</h2>
+                  <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Top 5 KC Terbaik</h2>
                   <p class="text-xs text-slate-500">Rata-rata skor Week 1 – Week 4</p>
                 </div>
-                <span class="px-2.5 py-1 rounded-lg bg-[#006b44]/10 text-[#006b44] text-[11px] font-bold">TOP 10 KC</span>
+                <span class="px-2.5 py-1 rounded-lg bg-[#006b44]/10 text-[#006b44] text-[11px] font-bold">TOP 5 KC</span>
               </div>
               <div class="overflow-x-auto rounded-xl border border-slate-200">
                 <table class="w-full text-left border-collapse text-xs">
@@ -838,19 +838,19 @@
                       <th class="py-2.5 px-2.5 text-right whitespace-nowrap">W1–W4</th>
                     </tr>
                   </thead>
-                  <tbody id="top10-kc-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
+                  <tbody id="top5-kc-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
                 </table>
               </div>
             </div>
 
-            <!-- 2. Tabel Top 10 KCP Terbaik -->
+            <!-- 2. Tabel Top 5 KCP Terbaik -->
             <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col">
               <div class="flex items-center justify-between mb-3">
                 <div>
-                  <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Top 10 KCP Terbaik</h2>
+                  <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Top 5 KCP Terbaik</h2>
                   <p class="text-xs text-slate-500">Rata-rata skor Week 1 – Week 4</p>
                 </div>
-                <span class="px-2.5 py-1 rounded-lg bg-[#006b44]/10 text-[#006b44] text-[11px] font-bold">TOP 10 KCP</span>
+                <span class="px-2.5 py-1 rounded-lg bg-[#006b44]/10 text-[#006b44] text-[11px] font-bold">TOP 5 KCP</span>
               </div>
               <div class="overflow-x-auto rounded-xl border border-slate-200">
                 <table class="w-full text-left border-collapse text-xs">
@@ -861,7 +861,7 @@
                       <th class="py-2.5 px-2.5 text-right whitespace-nowrap">W1–W4</th>
                     </tr>
                   </thead>
-                  <tbody id="top10-kcp-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
+                  <tbody id="top5-kcp-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
                 </table>
               </div>
             </div>
@@ -1082,7 +1082,7 @@
                 <div>
                   <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Skor Saat Ini</span>
                   <span id="form-live-score"
-                    class="font-display text-2xl font-extrabold text-emeraldBSN-700">100.00%</span>
+                    class="font-display text-2xl font-extrabold text-emeraldBSN-700">100%</span>
                 </div>
                 <div class="h-8 w-px bg-slate-200"></div>
                 <div>
@@ -2693,8 +2693,8 @@
       document.getElementById('kpi-critical-count').textContent = '2';
       document.getElementById('kpi-critical-sub').textContent = 'KC Padang • KCP Cikarang';
 
-      // Render Top 10 KC Terbaik & Top 10 KCP Terbaik (rata-rata W1–W4)
-      const renderTop10List = (tbodyId, filterFn, emptyLabel) => {
+      // Render Top 5 KC Terbaik & Top 5 KCP Terbaik (rata-rata W1–W4)
+      const renderTop5List = (tbodyId, filterFn, emptyLabel) => {
         const tbody = document.getElementById(tbodyId);
         if (!tbody) return;
         const ranked = branchRows
@@ -2708,7 +2708,7 @@
           })
           .filter(r => r.avgW1W4 !== null)
           .sort((a, b) => b.avgW1W4 - a.avgW1W4 || a.no - b.no)
-          .slice(0, 10);
+          .slice(0, 5);
 
         if (ranked.length === 0) {
           tbody.innerHTML = `<tr><td colspan="3" class="py-6 text-center text-slate-400">${emptyLabel}</td></tr>`;
@@ -2723,8 +2723,8 @@
         }
       };
 
-      renderTop10List('top10-kc-tbody', r => /^KC\s+/i.test(r.branch.name), 'Belum ada data skor KC W1–W4.');
-      renderTop10List('top10-kcp-tbody', r => /^KCP\s+/i.test(r.branch.name), 'Belum ada data skor KCP W1–W4.');
+      renderTop5List('top5-kc-tbody', r => /^KC\s+/i.test(r.branch.name), 'Belum ada data skor KC W1–W4.');
+      renderTop5List('top5-kcp-tbody', r => /^KCP\s+/i.test(r.branch.name), 'Belum ada data skor KCP W1–W4.');
 
       // Render Charts
       renderDashboardCharts({ countOptimal, countPerhatian, countKritis, countBelum }, filteredRecords, branchRows);
