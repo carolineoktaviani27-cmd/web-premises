@@ -491,12 +491,13 @@
         <!-- Sidebar Top Brand + Pin Button -->
         <div class="h-16 px-4 border-b border-slate-200 flex items-center justify-between shrink-0">
           <div class="flex items-center gap-3 min-w-0">
-            <img src="logo-bsn.png" data-brand-logo="bsn" onerror="this.onerror=null;this.src=BSN_LOGO_SRC;"
-              alt="Logo BSN" class="w-9 h-9 object-contain shrink-0" />
+            <button type="button" onclick="togglePinSidebar()" title="Menu Navigasi"
+              class="w-9 h-9 rounded-xl bg-emeraldBSN-50 hover:bg-emeraldBSN-100 border border-emeraldBSN-200/70 text-emeraldBSN-700 flex items-center justify-center shrink-0 transition cursor-pointer">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
             <div class="sidebar-expanded-only truncate">
-              <span class="block font-display font-extrabold text-sm text-emeraldBSN-700 leading-tight">BSN
-                PREMISES</span>
-              <span class="block text-[11px] font-medium text-slate-400">72 Checklist System</span>
+              <span class="block font-display font-extrabold text-sm text-emeraldBSN-700 leading-tight">BSN PREMISES</span>
+              <span class="block text-[11px] font-medium text-slate-400">72 Checklist Premises</span>
             </div>
           </div>
 
@@ -6047,15 +6048,25 @@
       currentFormState = createDefaultItemsMap();
       lucide.createIcons();
 
+      const isInsidePortal = (window.self !== window.top);
       const savedUser = localStorage.getItem(AUTH_KEY);
-      if (savedUser) {
+
+      if (isInsidePortal) {
+        // Dibuka dari Portal Gabungan: langsung masuk tanpa login ulang
+        enterApp({
+          username: 'admin.bsn',
+          name: 'Admin BSN',
+          role: 'Service Quality & Premises'
+        });
+      } else if (savedUser) {
+        // Dibuka langsung, tapi sesi login masih tersimpan
         try {
           enterApp(JSON.parse(savedUser));
         } catch (e) {
           localStorage.removeItem(AUTH_KEY);
         }
       } else if (getCloudUrl()) {
-        // Pre-fetch diam-diam saat masih di halaman login agar begitu masuk data sudah siap
+        // Dibuka langsung & belum login: tetap di halaman login sambil pre-fetch data
         pullFromCloud(true);
       }
     });
