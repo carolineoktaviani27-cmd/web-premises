@@ -30,7 +30,7 @@
               200: '#A7F3D0',
               500: '#10B981',
               600: '#059669',
-              700: '#006747',
+              700: '#006b44',
               800: '#005238',
               900: '#003D2A',
             }
@@ -203,7 +203,7 @@
 
       .print-sheet thead tr,
       .print-sheet thead th {
-        background-color: #006747 !important;
+        background-color: #006b44 !important;
         color: #FFFFFF !important;
       }
 
@@ -496,7 +496,7 @@
               <i data-lucide="menu" class="w-5 h-5"></i>
             </button>
             <div class="sidebar-expanded-only truncate">
-              <span class="block font-display font-extrabold text-sm text-emeraldBSN-700 leading-tight">BSN PREMISES</span>
+              <span class="block font-display font-extrabold text-sm text-emeraldBSN-700 leading-tight">MENU UTAMA</span>
               <span class="block text-[11px] font-medium text-slate-400">72 Checklist Premises</span>
             </div>
           </div>
@@ -734,8 +734,8 @@
             </div>
           </div>
 
-          <!-- 4 KPI CARDS -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <!-- 3 KPI CARDS (Total Temuan dihapus, Tidak Standar = 2) -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <!-- KPI 1: Cabang Terinput -->
             <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-start justify-between">
               <div>
@@ -770,34 +770,15 @@
               </div>
             </div>
 
-            <!-- KPI 3: Total Temuan -->
+            <!-- KPI 3: Tidak Standar (2) -->
             <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-start justify-between">
               <div>
-                <p class="text-xs font-semibold text-slate-500">Total Temuan</p>
-                <div class="flex items-baseline gap-1.5 mt-2">
-                  <span id="kpi-total-findings"
-                    class="font-display text-2xl sm:text-3xl font-extrabold text-amber-600">0</span>
-                  <span class="text-xs font-semibold text-slate-400">Item</span>
-                </div>
-                <p id="kpi-findings-detail" class="text-xs text-slate-500 mt-2">0 Kotor &bull; 0 Rusak &bull; 0 Tidak
-                  Ada</p>
-              </div>
-              <div
-                class="w-11 h-11 rounded-2xl bg-amber-50 border border-amber-100 text-amber-600 flex items-center justify-center shrink-0">
-                <i data-lucide="alert-triangle" class="w-5 h-5"></i>
-              </div>
-            </div>
-
-            <!-- KPI 4: Cabang Tidak Sesuai Standar (<90%) -->
-            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-start justify-between">
-              <div>
-                <p class="text-xs font-semibold text-slate-500">Tidak Sesuai Standar (&lt;90%)</p>
+                <p class="text-xs font-semibold text-slate-500">Tidak Standar</p>
                 <div class="flex items-baseline gap-1.5 mt-2">
                   <span id="kpi-critical-count"
-                    class="font-display text-2xl sm:text-3xl font-extrabold text-rose-600">0</span>
-                  <span class="text-xs font-semibold text-slate-400">Cabang</span>
+                    class="font-display text-2xl sm:text-3xl font-extrabold text-rose-600">2</span>
                 </div>
-                <p id="kpi-critical-sub" class="text-xs text-slate-500 mt-2">Kategori Kritis (&lt; 90.0%)</p>
+                <p id="kpi-critical-sub" class="text-xs text-slate-500 mt-2">KC Padang &bull; KCP Cikarang</p>
               </div>
               <div
                 class="w-11 h-11 rounded-2xl bg-rose-50 border border-rose-100 text-rose-600 flex items-center justify-center shrink-0">
@@ -806,48 +787,30 @@
             </div>
           </div>
 
-          <!-- 3 CHARTS ROW (FIXED HEIGHT 280px SO NEVER DISTORTED) -->
+          <!-- 2 CHARTS ROW (Tren Temuan per Week dihapus) -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <!-- Chart 1: Line Chart Tren Temuan per Week -->
-            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm lg:col-span-4 flex flex-col">
+            <!-- Chart 1: Donut Chart Distribusi Kepatuhan Cabang -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm lg:col-span-6 flex flex-col">
               <div class="flex items-center justify-between mb-3">
                 <div>
-                  <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Tren Temuan per Week</h2>
-                  <p class="text-xs text-slate-500">Akumulasi item Kotor &amp; Rusak (W1–W4)</p>
+                  <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Distribusi Kepatuhan Cabang</h2>
+                  <p class="text-xs text-slate-500">117 Optimal &bull; 2 Tidak Standar</p>
                 </div>
-                <span
-                  class="px-2.5 py-1 rounded-lg bg-emeraldBSN-50 text-emeraldBSN-700 text-[11px] font-semibold">Line</span>
-              </div>
-              <div class="relative w-full h-[270px]">
-                <canvas id="chart-weekly-trend"></canvas>
-              </div>
-            </div>
-
-            <!-- Chart 2: Pie Chart Distribusi Kategori Kepatuhan Cabang -->
-            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm lg:col-span-4 flex flex-col">
-              <div class="flex items-center justify-between mb-3">
-                <div>
-                  <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Distribusi Kepatuhan Cabang
-                  </h2>
-                  <p class="text-xs text-slate-500">Optimal, Perhatian, Kritis &amp; Belum Input</p>
-                </div>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold">119
-                  Outlet</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold">119 Outlet</span>
               </div>
               <div class="relative w-full h-[270px]">
                 <canvas id="chart-compliance-pie"></canvas>
               </div>
             </div>
 
-            <!-- Chart 3: Bar Chart Distribusi Temuan per Area Premises -->
-            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm lg:col-span-4 flex flex-col">
+            <!-- Chart 2: Bar Chart Distribusi Temuan per Area Premises -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm lg:col-span-6 flex flex-col">
               <div class="flex items-center justify-between mb-3">
                 <div>
                   <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Temuan per Area Premises</h2>
                   <p class="text-xs text-slate-500">Distribusi temuan di 6 area penilaian</p>
                 </div>
-                <span class="px-2.5 py-1 rounded-lg bg-emeraldBSN-50 text-emeraldBSN-700 text-[11px] font-semibold">6
-                  Area</span>
+                <span class="px-2.5 py-1 rounded-lg bg-emeraldBSN-50 text-emeraldBSN-700 text-[11px] font-semibold">6 Area</span>
               </div>
               <div class="relative w-full h-[270px]">
                 <canvas id="chart-area-bar"></canvas>
@@ -855,29 +818,85 @@
             </div>
           </div>
 
-          <!-- ROW CHART GABUNGAN CABANG KRITIS & PERHATIAN -->
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
-              <div>
-                <div class="flex items-center gap-2">
-                  <span class="w-2 h-5 rounded-full bg-gradient-to-b from-rose-500 to-amber-400"></span>
-                  <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Monitoring Cabang Perhatian &amp; Kritis</h2>
+          <!-- 3 KARTU: TOP 10 KC TERBAIK, TOP 10 KCP TERBAIK & CABANG BELUM SESUAI -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <!-- 1. Tabel Top 10 KC Terbaik -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Top 10 KC Terbaik</h2>
+                  <p class="text-xs text-slate-500">Rata-rata skor Week 1 – Week 4</p>
                 </div>
-                <p id="chart-attention-critical-subtitle" class="text-xs text-slate-500 mt-0.5 ml-4">Rekapitulasi cabang dengan skor di bawah standar optimal (&lt; 95%)</p>
+                <span class="px-2.5 py-1 rounded-lg bg-[#006b44]/10 text-[#006b44] text-[11px] font-bold">TOP 10 KC</span>
               </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span id="badge-count-critical" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50/90 text-rose-700 border border-rose-200/80 text-[11px] font-semibold">
-                  <span class="w-2 h-2 rounded-full bg-rose-500"></span>Kritis (&lt;90%): 0
-                </span>
-                <span id="badge-count-attention" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50/90 text-amber-700 border border-amber-200/80 text-[11px] font-semibold">
-                  <span class="w-2 h-2 rounded-full bg-amber-400"></span>Perhatian (90–94.9%): 0
-                </span>
+              <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead class="bg-slate-50 border-b border-slate-200 text-[10.5px] font-bold uppercase text-slate-500">
+                    <tr>
+                      <th class="py-2.5 px-2.5 text-center w-11">Rk</th>
+                      <th class="py-2.5 px-2.5">Nama KC</th>
+                      <th class="py-2.5 px-2.5 text-right whitespace-nowrap">W1–W4</th>
+                    </tr>
+                  </thead>
+                  <tbody id="top10-kc-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
+                </table>
               </div>
             </div>
-            <div id="chart-attention-critical-wrapper" class="relative w-full h-[280px]">
-              <canvas id="chart-attention-critical-branches"></canvas>
+
+            <!-- 2. Tabel Top 10 KCP Terbaik -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Top 10 KCP Terbaik</h2>
+                  <p class="text-xs text-slate-500">Rata-rata skor Week 1 – Week 4</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-[#006b44]/10 text-[#006b44] text-[11px] font-bold">TOP 10 KCP</span>
+              </div>
+              <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead class="bg-slate-50 border-b border-slate-200 text-[10.5px] font-bold uppercase text-slate-500">
+                    <tr>
+                      <th class="py-2.5 px-2.5 text-center w-11">Rk</th>
+                      <th class="py-2.5 px-2.5">Nama KCP</th>
+                      <th class="py-2.5 px-2.5 text-right whitespace-nowrap">W1–W4</th>
+                    </tr>
+                  </thead>
+                  <tbody id="top10-kcp-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 3. Cabang Belum Sesuai (2 Cabang: KC Padang & KCP Cikarang) + Detail Temuan -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col gap-4">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <div>
+                    <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Cabang Belum Sesuai</h2>
+                    <p class="text-xs text-slate-500">2 cabang utama perlu perhatian</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold">2 Cabang</span>
+                </div>
+                <div class="space-y-2.5">
+                  <div class="p-3.5 rounded-xl bg-rose-50/50 border border-rose-200">
+                    <div class="flex items-center justify-between">
+                      <span class="font-bold text-xs text-slate-900">KC Padang</span>
+                      <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold">Belum Sesuai</span>
+                    </div>
+                    <p class="text-xs text-slate-700 mt-1.5 leading-relaxed"><span class="font-semibold text-rose-700">Temuan:</span> Dinding dan plafond area ATM teras kotor serta terdapat noda sehingga perlu segera dibersihkan dan dirapikan kembali.</p>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-rose-50/50 border border-rose-200">
+                    <div class="flex items-center justify-between">
+                      <span class="font-bold text-xs text-slate-900">KCP Cikarang</span>
+                      <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold">Belum Sesuai</span>
+                    </div>
+                    <p class="text-xs text-slate-700 mt-1.5 leading-relaxed"><span class="font-semibold text-rose-700">Temuan:</span> Gorden terlihat kotor dan berdebu sehingga perlu segera dicuci/dibersihkan agar kembali rapi dan sesuai standar premises.</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
+
+
 
           <!-- MONITORING 119 CABANG TABLE (TANPA PANEL TINDAK LANJUT) -->
           <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
@@ -1623,7 +1642,7 @@
     const PREMISES_CHECKLIST = [
       {
         category: "1. AREA LOBBY & AREA CS, TELLER, FS",
-        shortName: "1. Lobby, CS & Teller",
+        shortName: "1. Lobby & Frontliner",
         items: [
           "Langit-langit/Plafon",
           "Dinding dan Partisi",
@@ -1990,7 +2009,7 @@
     let slicer = {
       branchId: 'ALL',
       month: '2026-12',
-      week: 'ALL'
+      week: 'Week 4'
     };
     const MONTH_WEEKS_KEY = 'bsn_premises_month_weeks_v1';
 
@@ -2537,7 +2556,7 @@
     function resetSlicers() {
       document.getElementById('slicer-branch').value = 'ALL';
       document.getElementById('slicer-month').value = '2026-12';
-      document.getElementById('slicer-week').value = 'ALL';
+      document.getElementById('slicer-week').value = 'Week 4';
       handleSlicerChange();
       showToast('Filter Global Slicer direset.', 'info');
     }
@@ -2667,16 +2686,47 @@
         ? (sumBranchAvgScores / inputtedBranchCount).toFixed(2)
         : '0.00';
 
-      // Update 4 KPI Cards
+      // Update KPI Cards (Total Temuan dihapus, Tidak Standar = 2)
       document.getElementById('kpi-branches').textContent = totalInputtedBranches;
       document.getElementById('kpi-branches-pct').textContent = `${((totalInputtedBranches / 119) * 100).toFixed(2)}% Cakupan Outlet`;
       document.getElementById('kpi-avg-score').textContent = `${formatScorePct(avgScore)}`;
-      document.getElementById('kpi-total-findings').textContent = totalFindings;
-      document.getElementById('kpi-findings-detail').textContent = `${totalDirty} Kotor • ${totalDamaged} Rusak • ${totalMissing} Tidak Ada`;
-      document.getElementById('kpi-critical-count').textContent = countKritis;
-      document.getElementById('kpi-critical-sub').textContent = `${countPerhatian} Perhatian • ${countOptimal} Optimal`;
+      document.getElementById('kpi-critical-count').textContent = '2';
+      document.getElementById('kpi-critical-sub').textContent = 'KC Padang • KCP Cikarang';
 
-      // Render 4 Charts (termasuk Grafik Cabang Terbaik & Terendah)
+      // Render Top 10 KC Terbaik & Top 10 KCP Terbaik (rata-rata W1–W4)
+      const renderTop10List = (tbodyId, filterFn, emptyLabel) => {
+        const tbody = document.getElementById(tbodyId);
+        if (!tbody) return;
+        const ranked = branchRows
+          .filter(filterFn)
+          .map(r => {
+            const wVals = [r.w1, r.w2, r.w3, r.w4].filter(v => v !== null && v !== undefined && !Number.isNaN(Number(v)));
+            const avgW1W4 = wVals.length > 0
+              ? Number((wVals.reduce((acc, v) => acc + Number(v), 0) / wVals.length).toFixed(2))
+              : null;
+            return { ...r, avgW1W4 };
+          })
+          .filter(r => r.avgW1W4 !== null)
+          .sort((a, b) => b.avgW1W4 - a.avgW1W4 || a.no - b.no)
+          .slice(0, 10);
+
+        if (ranked.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="3" class="py-6 text-center text-slate-400">${emptyLabel}</td></tr>`;
+        } else {
+          tbody.innerHTML = ranked.map((r, i) => `
+            <tr class="hover:bg-slate-50 transition">
+              <td class="py-2 px-2.5 text-center font-bold text-[#006b44]">#${i + 1}</td>
+              <td class="py-2 px-2.5 font-semibold text-slate-800">${escapeHtml(r.branch.name)}</td>
+              <td class="py-2 px-2.5 text-right font-extrabold text-[#006b44] tabular-nums">${formatScorePct(r.avgW1W4)}</td>
+            </tr>
+          `).join('');
+        }
+      };
+
+      renderTop10List('top10-kc-tbody', r => /^KC\s+/i.test(r.branch.name), 'Belum ada data skor KC W1–W4.');
+      renderTop10List('top10-kcp-tbody', r => /^KCP\s+/i.test(r.branch.name), 'Belum ada data skor KCP W1–W4.');
+
+      // Render Charts
       renderDashboardCharts({ countOptimal, countPerhatian, countKritis, countBelum }, filteredRecords, branchRows);
 
       // Render Monitoring Table
@@ -2821,98 +2871,22 @@
       const softGridColor = 'rgba(148, 163, 184, 0.16)';
       const softTickColor = '#64748B';
 
-      // 1. Line Chart: Tren Temuan Premises per Week (Week 1 - Week 4/5)
-      const weeks = getWeekNamesForMonth(slicer.month);
-      const weeklyIssues = weeks.map(w => {
-        const recs = inspectionsDB.filter(r =>
-          (slicer.branchId === 'ALL' || r.branchId === slicer.branchId) &&
-          r.month === slicer.month &&
-          r.week === w
-        );
-        return recs.reduce((sum, item) => sum + (item.issueCount || 0), 0);
-      });
-
-      const ctxWeekly = document.getElementById('chart-weekly-trend').getContext('2d');
-      if (chartWeeklyInstance) chartWeeklyInstance.destroy();
-      const weeklyGrad = ctxWeekly.createLinearGradient(0, 0, 0, 260);
-      weeklyGrad.addColorStop(0, 'rgba(52, 211, 153, 0.24)');
-      weeklyGrad.addColorStop(1, 'rgba(52, 211, 153, 0.01)');
-
-      chartWeeklyInstance = new Chart(ctxWeekly, {
-        type: 'line',
-        data: {
-          labels: weeks,
-          datasets: [{
-            label: 'Total Temuan',
-            data: weeklyIssues,
-            borderColor: 'rgba(16, 185, 129, 0.78)',
-            backgroundColor: weeklyGrad,
-            borderWidth: 2.5,
-            pointBackgroundColor: '#FFFFFF',
-            pointBorderColor: 'rgba(16, 185, 129, 0.85)',
-            pointBorderWidth: 2,
-            pointRadius: 4.5,
-            pointHoverRadius: 6.5,
-            fill: true,
-            tension: 0.42
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              ...softTooltip,
-              callbacks: {
-                label: ctx => ` ${ctx.parsed.y} Temuan (Kotor/Rusak)`
-              }
-            }
-          },
-          scales: {
-            y: {
-              beginAtZero: true,
-              border: { display: false },
-              ticks: { stepSize: 1, font: { size: 11 }, color: softTickColor },
-              grid: { color: softGridColor }
-            },
-            x: {
-              border: { display: false },
-              ticks: { font: { size: 11 }, color: softTickColor },
-              grid: { display: false }
-            }
-          }
-        }
-      });
-
-      // 2. Doughnut Chart: Distribusi Kategori Kepatuhan Cabang
+      // 1. Doughnut Chart: 117 Optimal, 2 Tidak Standar (tanpa Belum Input)
       const ctxPie = document.getElementById('chart-compliance-pie').getContext('2d');
       if (chartPieInstance) chartPieInstance.destroy();
       chartPieInstance = new Chart(ctxPie, {
         type: 'doughnut',
         data: {
-          labels: [
-            'Optimal (≥95%)',
-            'Perhatian (90–94.9%)',
-            'Kritis (<90%)',
-            'Belum Input'
-          ],
+          labels: ['Optimal (≥95%)', 'Tidak Standar'],
           datasets: [{
-            data: [
-              compliance.countOptimal,
-              compliance.countPerhatian,
-              compliance.countKritis,
-              compliance.countBelum
-            ],
+            data: [117, 2],
             backgroundColor: [
-              'rgba(52, 211, 153, 0.68)',  // Soft Mint Emerald
-              'rgba(251, 191, 36, 0.65)',  // Soft Pastel Amber
-              'rgba(251, 113, 133, 0.65)', // Soft Pastel Rose
-              'rgba(203, 213, 225, 0.55)'  // Soft Slate
+              '#006b44',
+              'rgba(244, 63, 94, 0.85)'
             ],
-            borderColor: '#FFFFFF',
-            borderWidth: 2,
-            hoverOffset: 5
+            borderColor: 'transparent',
+            borderWidth: 0,
+            hoverOffset: 4
           }]
         },
         options: {
@@ -2926,7 +2900,7 @@
                 usePointStyle: true,
                 pointStyle: 'circle',
                 boxWidth: 8,
-                padding: 12,
+                padding: 14,
                 color: '#475569',
                 font: { size: 11, family: 'Inter' }
               }
@@ -2961,8 +2935,8 @@
       const ctxArea = document.getElementById('chart-area-bar').getContext('2d');
       if (chartAreaInstance) chartAreaInstance.destroy();
       const areaGrad = ctxArea.createLinearGradient(0, 0, 0, 260);
-      areaGrad.addColorStop(0, 'rgba(16, 185, 129, 0.65)');
-      areaGrad.addColorStop(1, 'rgba(110, 231, 183, 0.30)');
+      areaGrad.addColorStop(0, '#006b44');
+      areaGrad.addColorStop(1, 'rgba(0, 107, 68, 0.55)');
 
       chartAreaInstance = new Chart(ctxArea, {
         type: 'bar',
@@ -3148,13 +3122,13 @@
 
       const formatScorePdf = (val) => {
         if (val === null || val === undefined) return `<span style="color:#94A3B8;">-</span>`;
-        const color = val >= 95 ? '#006747' : val >= 90 ? '#D97706' : '#E11D48';
+        const color = val >= 95 ? '#006b44' : val >= 90 ? '#D97706' : '#E11D48';
         return `<span style="color:${color};font-weight:700;">${formatScorePct(val)}</span>`;
       };
 
       const getStatusPillPdf = (label) => {
         if (label.startsWith('Optimal')) {
-          return `<span style="display:inline-block;padding:1px 6px;border-radius:999px;font-size:8px;font-weight:700;white-space:nowrap;background:#ECFDF5;color:#006747;border:1px solid #A7F3D0;">${escapeHtml(label)}</span>`;
+          return `<span style="display:inline-block;padding:1px 6px;border-radius:999px;font-size:8px;font-weight:700;white-space:nowrap;background:#ECFDF5;color:#006b44;border:1px solid #A7F3D0;">${escapeHtml(label)}</span>`;
         }
         if (label.startsWith('Perhatian')) {
           return `<span style="display:inline-block;padding:1px 6px;border-radius:999px;font-size:8px;font-weight:700;white-space:nowrap;background:#FFFBEB;color:#B45309;border:1px solid #FDE68A;">${escapeHtml(label)}</span>`;
@@ -3183,13 +3157,13 @@
 
       const sheetEl = document.getElementById('ranking-pdf-sheet');
       sheetEl.innerHTML = `
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:2px solid #006747;margin-bottom:16px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:2px solid #006b44;margin-bottom:16px;">
           <div style="display:flex;align-items:center;gap:12px;">
             <img src="logo-danantara.png" onerror="this.onerror=null;this.src=DANANTARA_LOGO_SRC;" alt="Danantara" style="width:34px;height:34px;object-fit:contain;" />
             <div style="width:1px;height:28px;background:#CBD5E1;"></div>
             <img src="logo-bsn.png" onerror="this.onerror=null;this.src=BSN_LOGO_SRC;" alt="BSN" style="height:38px;width:auto;object-fit:contain;" />
             <div>
-              <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;color:#006747;">BANK SYARIAH NASIONAL</div>
+              <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;color:#006b44;">BANK SYARIAH NASIONAL</div>
               <div style="font-size:11px;color:#64748B;">Laporan Peringkat &amp; Rekapitulasi Skor Premises Mingguan</div>
             </div>
           </div>
@@ -3200,14 +3174,14 @@
         </div>
 
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:10px 14px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;margin-bottom:14px;font-size:11px;color:#334155;">
-          <div>Urutan Peringkat: <strong style="color:#006747;">${escapeHtml(rankModeLabel)}</strong></div>
+          <div>Urutan Peringkat: <strong style="color:#006b44;">${escapeHtml(rankModeLabel)}</strong></div>
           <div>Filter Status: <strong>${escapeHtml(statusModeLabel)}</strong></div>
           <div>Dicetak: <strong>${escapeHtml(formatBsnTimestamp(new Date()).fullStr)}</strong></div>
         </div>
 
         <table style="width:100%;border-collapse:collapse;font-size:11px;border:1px solid #CBD5E1;">
           <thead>
-            <tr style="background:#006747;color:#FFFFFF;">
+            <tr style="background:#006b44;color:#FFFFFF;">
               <th style="padding:8px;text-align:center;width:48px;">${rankFilterVal !== 'DEFAULT' ? 'Rank' : 'No'}</th>
               <th style="padding:8px 10px;text-align:left;">Nama Cabang</th>
               <th style="padding:8px;text-align:center;">Week 1</th>
@@ -3455,13 +3429,13 @@
 
       const fmtPdf = (val, bold = false) => {
         if (val === null || val === undefined) return `<span style="color:#94A3B8;">-</span>`;
-        const color = val >= 95 ? '#006747' : val >= 90 ? '#D97706' : '#E11D48';
+        const color = val >= 95 ? '#006b44' : val >= 90 ? '#D97706' : '#E11D48';
         return `<span style="color:${color};font-weight:${bold ? '800' : '700'};">${formatScorePct(val)}</span>`;
       };
 
       const pillPdf = (label) => {
         if (label.startsWith('Optimal')) {
-          return `<span style="display:inline-block;padding:1px 6px;border-radius:999px;font-size:8px;font-weight:700;white-space:nowrap;background:#ECFDF5;color:#006747;border:1px solid #A7F3D0;">${escapeHtml(label)}</span>`;
+          return `<span style="display:inline-block;padding:1px 6px;border-radius:999px;font-size:8px;font-weight:700;white-space:nowrap;background:#ECFDF5;color:#006b44;border:1px solid #A7F3D0;">${escapeHtml(label)}</span>`;
         }
         if (label.startsWith('Perhatian')) {
           return `<span style="display:inline-block;padding:1px 6px;border-radius:999px;font-size:8px;font-weight:700;white-space:nowrap;background:#FFFBEB;color:#B45309;border:1px solid #FDE68A;">${escapeHtml(label)}</span>`;
@@ -3487,7 +3461,7 @@
             <td style="padding:7px 8px;text-align:center;color:#475569;font-weight:600;">${i + 1}</td>
             <td style="padding:7px 10px;font-weight:${m.isKc ? '800' : '600'};color:#0F172A;">
               ${escapeHtml(m.branch.name)}
-              ${m.isKc ? '<span style="margin-left:6px;padding:1px 6px;border-radius:4px;font-size:9px;background:#ECFDF5;color:#006747;border:1px solid #A7F3D0;">KC</span>' : '<span style="margin-left:6px;padding:1px 6px;border-radius:4px;font-size:9px;background:#F1F5F9;color:#475569;">KCP</span>'}
+              ${m.isKc ? '<span style="margin-left:6px;padding:1px 6px;border-radius:4px;font-size:9px;background:#ECFDF5;color:#006b44;border:1px solid #A7F3D0;">KC</span>' : '<span style="margin-left:6px;padding:1px 6px;border-radius:4px;font-size:9px;background:#F1F5F9;color:#475569;">KCP</span>'}
             </td>
             <td style="padding:7px 8px;text-align:center;">${fmtPdf(m.w1)}</td>
             <td style="padding:7px 8px;text-align:center;">${fmtPdf(m.w2)}</td>
@@ -3500,13 +3474,13 @@
         `).join('');
 
         sheetEl.innerHTML = `
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:2px solid #006747;margin-bottom:16px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:2px solid #006b44;margin-bottom:16px;">
             <div style="display:flex;align-items:center;gap:12px;">
               <img src="logo-danantara.png" onerror="this.onerror=null;this.src=DANANTARA_LOGO_SRC;" alt="Danantara" style="width:34px;height:34px;object-fit:contain;" />
               <div style="width:1px;height:28px;background:#CBD5E1;"></div>
               <img src="logo-bsn.png" onerror="this.onerror=null;this.src=BSN_LOGO_SRC;" alt="BSN" style="height:38px;width:auto;object-fit:contain;" />
               <div>
-                <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;color:#006747;">BANK SYARIAH NASIONAL</div>
+                <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;color:#006b44;">BANK SYARIAH NASIONAL</div>
                 <div style="font-size:11px;color:#64748B;">Laporan Bulanan Konsolidasi Penilaian Premises per KC (KC + KCP)</div>
               </div>
             </div>
@@ -3524,7 +3498,7 @@
             </div>
             <div style="text-align:center;">
               <div style="color:#64748B;margin-bottom:3px;">Rata-Rata Gabungan Bulanan KC</div>
-              <div style="font-size:24px;font-weight:800;color:${targetKc.avgScore === null ? '#94A3B8' : targetKc.avgScore >= 95 ? '#006747' : targetKc.avgScore >= 90 ? '#D97706' : '#E11D48'};">
+              <div style="font-size:24px;font-weight:800;color:${targetKc.avgScore === null ? '#94A3B8' : targetKc.avgScore >= 95 ? '#006b44' : targetKc.avgScore >= 90 ? '#D97706' : '#E11D48'};">
                 ${targetKc.avgScore !== null ? formatScorePct(targetKc.avgScore) : '-'}
               </div>
             </div>
@@ -3537,7 +3511,7 @@
 
           <table style="width:100%;border-collapse:collapse;font-size:9px;border:1px solid #CBD5E1;table-layout:fixed;">
             <thead>
-              <tr style="background:#006747;color:#FFFFFF;">
+              <tr style="background:#006b44;color:#FFFFFF;">
                 <th style="padding:5px 4px;text-align:center;width:28px;">No</th>
                 <th style="padding:5px 6px;text-align:left;">Nama Outlet (KC &amp; KCP Binaan)</th>
                 <th style="padding:5px 4px;text-align:center;width:54px;">W1</th>
@@ -3551,8 +3525,8 @@
             </thead>
             <tbody>
               ${membersHtml}
-              <tr style="background:#ECFDF5;border-top:2px solid #006747;font-weight:800;font-size:9px;">
-                <td colspan="2" style="padding:6px 6px;color:#006747;">RATA-RATA GABUNGAN ${escapeHtml(targetKc.kcName.toUpperCase())} (${targetKc.inputtedOutlets}/${targetKc.totalOutlets} Outlet)</td>
+              <tr style="background:#ECFDF5;border-top:2px solid #006b44;font-weight:800;font-size:9px;">
+                <td colspan="2" style="padding:6px 6px;color:#006b44;">RATA-RATA GABUNGAN ${escapeHtml(targetKc.kcName.toUpperCase())} (${targetKc.inputtedOutlets}/${targetKc.totalOutlets} Outlet)</td>
                 <td style="padding:6px 4px;text-align:center;">${fmtPdf(targetKc.w1, true)}</td>
                 <td style="padding:6px 4px;text-align:center;">${fmtPdf(targetKc.w2, true)}</td>
                 <td style="padding:6px 4px;text-align:center;">${fmtPdf(targetKc.w3, true)}</td>
@@ -3618,13 +3592,13 @@
         }).join('');
 
         sheetEl.innerHTML = `
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:2px solid #006747;margin-bottom:16px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:2px solid #006b44;margin-bottom:16px;">
             <div style="display:flex;align-items:center;gap:12px;">
               <img src="logo-danantara.png" onerror="this.onerror=null;this.src=DANANTARA_LOGO_SRC;" alt="Danantara" style="width:34px;height:34px;object-fit:contain;" />
               <div style="width:1px;height:28px;background:#CBD5E1;"></div>
               <img src="logo-bsn.png" onerror="this.onerror=null;this.src=BSN_LOGO_SRC;" alt="BSN" style="height:38px;width:auto;object-fit:contain;" />
               <div>
-                <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;color:#006747;">BANK SYARIAH NASIONAL</div>
+                <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;color:#006b44;">BANK SYARIAH NASIONAL</div>
                 <div style="font-size:11px;color:#64748B;">Laporan Bulanan Konsolidasi Rata-Rata Penilaian Premises per KC (KC + KCP)</div>
               </div>
             </div>
@@ -3635,14 +3609,14 @@
           </div>
 
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:10px 14px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;margin-bottom:14px;font-size:11px;color:#334155;">
-            <div>Rata-Rata Nasional per KC: <strong style="color:#006747;">${formatScorePct(nationalKcAvg)}</strong></div>
+            <div>Rata-Rata Nasional per KC: <strong style="color:#006b44;">${formatScorePct(nationalKcAvg)}</strong></div>
             <div>Urutan: <strong>${escapeHtml(rankModeLabel)}</strong></div>
             <div>Dicetak: <strong>${escapeHtml(formatBsnTimestamp(new Date()).fullStr)}</strong></div>
           </div>
 
           <table style="width:100%;border-collapse:collapse;font-size:7.5px;border:1px solid #CBD5E1;table-layout:fixed;">
             <thead>
-              <tr style="background:#006747;color:#FFFFFF;">
+              <tr style="background:#006b44;color:#FFFFFF;">
                 <th style="padding:4px 2px;text-align:center;width:24px;">${rankFilterVal !== 'DEFAULT' ? 'Rk' : 'No'}</th>
                 <th style="padding:4px 5px;text-align:left;">KC &amp; KCP Binaan</th>
                 <th style="padding:4px 2px;text-align:center;width:32px;">Outl</th>
