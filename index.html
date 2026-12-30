@@ -734,7 +734,7 @@
             </div>
           </div>
 
-          <!-- 3 KPI CARDS (Total Temuan dihapus, Belum Sesuai = 2) -->
+          <!-- 3 KPI CARDS (Total Temuan dihapus, Tidak Standar = 2) -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <!-- KPI 1: Cabang Terinput -->
             <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-start justify-between">
@@ -745,7 +745,7 @@
                     class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">0</span>
                   <span class="text-xs font-semibold text-slate-400">/ 119 Cabang</span>
                 </div>
-                <p id="kpi-branches-pct" class="text-xs font-semibold text-emeraldBSN-700 mt-2">0% Cakupan Outlet</p>
+                <p id="kpi-branches-pct" class="text-xs font-semibold text-emeraldBSN-700 mt-2">0.00% Cakupan Outlet</p>
               </div>
               <div
                 class="w-11 h-11 rounded-2xl bg-emeraldBSN-50 border border-emeraldBSN-100 text-emeraldBSN-700 flex items-center justify-center shrink-0">
@@ -773,15 +773,15 @@
             <!-- KPI 3: Tidak Standar (2) -->
             <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-start justify-between">
               <div>
-                <p class="text-xs font-semibold text-slate-500">Belum Sesuai Standar</p>
+                <p class="text-xs font-semibold text-slate-500">Tidak Standar</p>
                 <div class="flex items-baseline gap-1.5 mt-2">
                   <span id="kpi-critical-count"
-                    class="font-display text-2xl sm:text-3xl font-extrabold text-rose-600">2</span>
+                    class="font-display text-2xl sm:text-3xl font-extrabold text-slate-700">2</span>
                 </div>
                 <p id="kpi-critical-sub" class="text-xs text-slate-500 mt-2">KC Padang &bull; KCP Cikarang</p>
               </div>
               <div
-                class="w-11 h-11 rounded-2xl bg-rose-50 border border-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+                class="w-11 h-11 rounded-2xl bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center shrink-0">
                 <i data-lucide="shield-alert" class="w-5 h-5"></i>
               </div>
             </div>
@@ -871,25 +871,25 @@
               <div>
                 <div class="flex items-center justify-between mb-3">
                   <div>
-                    <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Cabang Belum Sesuai Standar </h2>
+                    <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Cabang Belum Sesuai</h2>
                     <p class="text-xs text-slate-500">2 cabang utama perlu perhatian</p>
                   </div>
-                  <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold">2 Cabang</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-bold">2 Cabang</span>
                 </div>
                 <div class="space-y-2.5">
-                  <div class="p-3.5 rounded-xl bg-rose-50/50 border border-rose-200">
+                  <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                     <div class="flex items-center justify-between">
                       <span class="font-bold text-xs text-slate-900">KC Padang</span>
-                      <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold">Belum Sesuai</span>
+                      <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-800 text-[10px] font-bold">Belum Sesuai</span>
                     </div>
-                    <p class="text-xs text-slate-700 mt-1.5 leading-relaxed"><span class="font-semibold text-rose-700">Temuan:</span> Dinding dan plafond area ATM kotor dan ada bekas bocor, perlu dilakukan perbaikan dan pengecatan.</p>
+                    <p class="text-xs text-slate-700 mt-1.5 leading-relaxed"><span class="font-semibold text-slate-900">Temuan:</span> Dinding dan plafond area ATM teras kotor serta terdapat noda sehingga perlu segera dibersihkan dan dirapikan kembali.</p>
                   </div>
-                  <div class="p-3.5 rounded-xl bg-rose-50/50 border border-rose-200">
+                  <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                     <div class="flex items-center justify-between">
                       <span class="font-bold text-xs text-slate-900">KCP Cikarang</span>
-                      <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold">Belum Sesuai</span>
+                      <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-800 text-[10px] font-bold">Belum Sesuai</span>
                     </div>
-                    <p class="text-xs text-slate-700 mt-1.5 leading-relaxed"><span class="font-semibold text-rose-700">Temuan:</span> Gorden kotor perlu dan dilakukan pencucian.</p>
+                    <p class="text-xs text-slate-700 mt-1.5 leading-relaxed"><span class="font-semibold text-slate-900">Temuan:</span> Gorden terlihat kotor dan berdebu sehingga perlu segera dicuci/dibersihkan agar kembali rapi dan sesuai standar premises.</p>
                   </div>
                 </div>
               </div>
@@ -1082,7 +1082,7 @@
                 <div>
                   <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Skor Saat Ini</span>
                   <span id="form-live-score"
-                    class="font-display text-2xl font-extrabold text-emeraldBSN-700">100%</span>
+                    class="font-display text-2xl font-extrabold text-emeraldBSN-700">100.00%</span>
                 </div>
                 <div class="h-8 w-px bg-slate-200"></div>
                 <div>
@@ -2589,7 +2589,7 @@
       return {
         key: 'KRITIS',
         label: 'Kritis (<90%)',
-        badge: 'bg-rose-50 text-rose-700 border border-rose-200'
+        badge: 'bg-slate-100 text-slate-800 border border-slate-300'
       };
     }
 
@@ -2688,7 +2688,7 @@
 
       // Update KPI Cards (Total Temuan dihapus, Tidak Standar = 2)
       document.getElementById('kpi-branches').textContent = totalInputtedBranches;
-      document.getElementById('kpi-branches-pct').textContent = `${((totalInputtedBranches / 119) * 100).toFixed(0)}% Cakupan Outlet`;
+      document.getElementById('kpi-branches-pct').textContent = `${((totalInputtedBranches / 119) * 100).toFixed(2)}% Cakupan Outlet`;
       document.getElementById('kpi-avg-score').textContent = `${formatScorePct(avgScore)}`;
       document.getElementById('kpi-critical-count').textContent = '2';
       document.getElementById('kpi-critical-sub').textContent = 'KC Padang • KCP Cikarang';
@@ -2776,7 +2776,7 @@
           ? 'text-emeraldBSN-700 font-bold'
           : val >= 90
             ? 'text-amber-600 font-bold'
-            : 'text-rose-600 font-bold';
+            : 'text-slate-800 font-bold';
         return `<span class="${cls}">${formatScorePct(val)}</span>`;
       };
 
@@ -2882,7 +2882,7 @@
             data: [117, 2],
             backgroundColor: [
               '#006b44',
-              'rgba(244, 63, 94, 0.85)'
+              '#475569'
             ],
             borderColor: 'transparent',
             borderWidth: 0,
@@ -3020,7 +3020,7 @@
             const g = ctxAttCrit.createLinearGradient(0, 0, 420, 0);
             if (b.status.key === 'KRITIS') {
               g.addColorStop(0, 'rgba(254, 205, 211, 0.55)');
-              g.addColorStop(1, 'rgba(244, 63, 94, 0.78)');
+              g.addColorStop(1, 'rgba(71, 85, 105, 0.85)');
             } else {
               g.addColorStop(0, 'rgba(254, 243, 199, 0.65)');
               g.addColorStop(1, 'rgba(245, 158, 11, 0.78)');
@@ -3049,7 +3049,7 @@
               const val = dataVals[idx];
               if (!item || val === null || val === undefined) return;
               const isCrit = item.status.key === 'KRITIS';
-              c.fillStyle = isCrit ? '#BE123C' : '#B45309';
+              c.fillStyle = isCrit ? '#1E293B' : '#B45309';
               c.fillText(`${formatScorePct(val)} (${isCrit ? 'Kritis' : 'Perhatian'})`, bar.x + 8, bar.y);
             });
             c.restore();
@@ -3134,7 +3134,7 @@
           return `<span style="display:inline-block;padding:1px 6px;border-radius:999px;font-size:8px;font-weight:700;white-space:nowrap;background:#FFFBEB;color:#B45309;border:1px solid #FDE68A;">${escapeHtml(label)}</span>`;
         }
         if (label.startsWith('Kritis')) {
-          return `<span style="display:inline-block;padding:1px 6px;border-radius:999px;font-size:8px;font-weight:700;white-space:nowrap;background:#FFF1F2;color:#BE123C;border:1px solid #FECDD3;">${escapeHtml(label)}</span>`;
+          return `<span style="display:inline-block;padding:1px 6px;border-radius:999px;font-size:8px;font-weight:700;white-space:nowrap;background:#F1F5F9;color:#1E293B;border:1px solid #CBD5E1;">${escapeHtml(label)}</span>`;
         }
         return `<span style="display:inline-block;padding:1px 6px;border-radius:999px;font-size:8px;font-weight:600;white-space:nowrap;background:#F1F5F9;color:#475569;border:1px solid #E2E8F0;">${escapeHtml(label)}</span>`;
       };
@@ -3441,7 +3441,7 @@
           return `<span style="display:inline-block;padding:1px 6px;border-radius:999px;font-size:8px;font-weight:700;white-space:nowrap;background:#FFFBEB;color:#B45309;border:1px solid #FDE68A;">${escapeHtml(label)}</span>`;
         }
         if (label.startsWith('Kritis')) {
-          return `<span style="display:inline-block;padding:1px 6px;border-radius:999px;font-size:8px;font-weight:700;white-space:nowrap;background:#FFF1F2;color:#BE123C;border:1px solid #FECDD3;">${escapeHtml(label)}</span>`;
+          return `<span style="display:inline-block;padding:1px 6px;border-radius:999px;font-size:8px;font-weight:700;white-space:nowrap;background:#F1F5F9;color:#1E293B;border:1px solid #CBD5E1;">${escapeHtml(label)}</span>`;
         }
         return `<span style="display:inline-block;padding:1px 6px;border-radius:999px;font-size:8px;font-weight:600;white-space:nowrap;background:#F1F5F9;color:#475569;border:1px solid #E2E8F0;">${escapeHtml(label)}</span>`;
       };
