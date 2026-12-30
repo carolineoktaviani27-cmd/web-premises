@@ -2688,7 +2688,7 @@
 
       // Update KPI Cards (Total Temuan dihapus, Tidak Standar = 2)
       document.getElementById('kpi-branches').textContent = totalInputtedBranches;
-      document.getElementById('kpi-branches-pct').textContent = `${((totalInputtedBranches / 119) * 100).toFixed(2)}% Cakupan Outlet`;
+      document.getElementById('kpi-branches-pct').textContent = `${((totalInputtedBranches / 119) * 100).toFixed(0)}% Cakupan Outlet`;
       document.getElementById('kpi-avg-score').textContent = `${formatScorePct(avgScore)}`;
       document.getElementById('kpi-critical-count').textContent = '2';
       document.getElementById('kpi-critical-sub').textContent = 'KC Padang • KCP Cikarang';
