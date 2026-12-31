@@ -770,15 +770,15 @@
               </div>
             </div>
 
-            <!-- KPI 3: Tidak Standar (2) -->
+            <!-- KPI 3: Belum Standar (Dinamis dari Database) -->
             <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-start justify-between">
               <div>
-                <p class="text-xs font-semibold text-slate-500">Tidak Standar</p>
+                <p class="text-xs font-semibold text-slate-500">Belum Standar</p>
                 <div class="flex items-baseline gap-1.5 mt-2">
                   <span id="kpi-critical-count"
-                    class="font-display text-2xl sm:text-3xl font-extrabold text-slate-700">2</span>
+                    class="font-display text-2xl sm:text-3xl font-extrabold text-slate-700">0</span>
                 </div>
-                <p id="kpi-critical-sub" class="text-xs text-slate-500 mt-2">KC Padang &bull; KCP Cikarang</p>
+                <p id="kpi-critical-sub" class="text-xs text-slate-500 mt-2">0 Perhatian &bull; 0 Kritis</p>
               </div>
               <div
                 class="w-11 h-11 rounded-2xl bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center shrink-0">
@@ -794,7 +794,7 @@
               <div class="flex items-center justify-between mb-3">
                 <div>
                   <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Distribusi Kepatuhan Cabang</h2>
-                  <p class="text-xs text-slate-500">117 Optimal &bull; 2 Tidak Standar</p>
+                  <p id="chart-compliance-subtitle" class="text-xs text-slate-500">Menghitung dari data penilaian...</p>
                 </div>
                 <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold">119 Outlet</span>
               </div>
@@ -866,32 +866,17 @@
               </div>
             </div>
 
-            <!-- 3. Cabang Belum Sesuai (2 Cabang: KC Padang & KCP Cikarang) + Detail Temuan -->
+            <!-- 3. Cabang Belum Standar (Dinamis dari Database) -->
             <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col gap-4">
-              <div>
+              <div class="flex flex-col h-full">
                 <div class="flex items-center justify-between mb-3">
                   <div>
-                    <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Cabang Belum Sesuai</h2>
-                    <p class="text-xs text-slate-500">2 cabang utama perlu perhatian</p>
+                    <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Cabang Belum Standar</h2>
+                    <p id="belum-standar-subtitle" class="text-xs text-slate-500">Perhatian &amp; Kritis dari database</p>
                   </div>
-                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-bold">2 Cabang</span>
+                  <span id="belum-standar-badge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-bold">0 Cabang</span>
                 </div>
-                <div class="space-y-2.5">
-                  <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                    <div class="flex items-center justify-between">
-                      <span class="font-bold text-xs text-slate-900">KC Padang</span>
-                      <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-800 text-[10px] font-bold">Belum Sesuai</span>
-                    </div>
-                    <p class="text-xs text-slate-700 mt-1.5 leading-relaxed"><span class="font-semibold text-slate-900">Temuan:</span> Dinding dan plafond area ATM teras kotor serta terdapat noda sehingga perlu segera dibersihkan dan dirapikan kembali.</p>
-                  </div>
-                  <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                    <div class="flex items-center justify-between">
-                      <span class="font-bold text-xs text-slate-900">KCP Cikarang</span>
-                      <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-800 text-[10px] font-bold">Belum Sesuai</span>
-                    </div>
-                    <p class="text-xs text-slate-700 mt-1.5 leading-relaxed"><span class="font-semibold text-slate-900">Temuan:</span> Gorden terlihat kotor dan berdebu sehingga perlu segera dicuci/dibersihkan agar kembali rapi dan sesuai standar premises.</p>
-                  </div>
-                </div>
+                <div id="belum-standar-list" class="space-y-2.5 max-h-[290px] overflow-y-auto pr-1"></div>
               </div>
             </div>
           </div>
@@ -2009,7 +1994,7 @@
     let slicer = {
       branchId: 'ALL',
       month: '2026-12',
-      week: 'Week 4'
+      week: 'ALL'
     };
     const MONTH_WEEKS_KEY = 'bsn_premises_month_weeks_v1';
 
@@ -2556,7 +2541,7 @@
     function resetSlicers() {
       document.getElementById('slicer-branch').value = 'ALL';
       document.getElementById('slicer-month').value = '2026-12';
-      document.getElementById('slicer-week').value = 'Week 4';
+      document.getElementById('slicer-week').value = 'ALL';
       handleSlicerChange();
       showToast('Filter Global Slicer direset.', 'info');
     }
@@ -2686,12 +2671,66 @@
         ? (sumBranchAvgScores / inputtedBranchCount).toFixed(2)
         : '0.00';
 
-      // Update KPI Cards (Total Temuan dihapus, Tidak Standar = 2)
+      // Update KPI Cards (100% dinamis dari database)
+      const belumStandarCount = countPerhatian + countKritis;
       document.getElementById('kpi-branches').textContent = totalInputtedBranches;
       document.getElementById('kpi-branches-pct').textContent = `${((totalInputtedBranches / 119) * 100).toFixed(2)}% Cakupan Outlet`;
       document.getElementById('kpi-avg-score').textContent = `${formatScorePct(avgScore)}`;
-      document.getElementById('kpi-critical-count').textContent = '2';
-      document.getElementById('kpi-critical-sub').textContent = 'KC Padang • KCP Cikarang';
+      document.getElementById('kpi-critical-count').textContent = belumStandarCount;
+      document.getElementById('kpi-critical-sub').textContent = `${countPerhatian} Perhatian • ${countKritis} Kritis`;
+
+      const compSubEl = document.getElementById('chart-compliance-subtitle');
+      if (compSubEl) {
+        compSubEl.textContent = `${countOptimal} Optimal • ${countPerhatian} Perhatian • ${countKritis} Kritis`;
+      }
+
+      // Render Daftar Cabang Belum Standar (Perhatian & Kritis) dari data asli
+      const belumStandarBadge = document.getElementById('belum-standar-badge');
+      const belumStandarSub = document.getElementById('belum-standar-subtitle');
+      const belumStandarList = document.getElementById('belum-standar-list');
+      const belumStandarRows = branchRows
+        .filter(r => r.status && (r.status.key === 'KRITIS' || r.status.key === 'PERHATIAN'))
+        .sort((a, b) => a.avgScore - b.avgScore || a.no - b.no);
+
+      if (belumStandarBadge) belumStandarBadge.textContent = `${belumStandarRows.length} Cabang`;
+      if (belumStandarSub) {
+        belumStandarSub.textContent = `${countPerhatian} Perhatian • ${countKritis} Kritis`;
+      }
+      if (belumStandarList) {
+        if (belumStandarRows.length === 0) {
+          belumStandarList.innerHTML = `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center text-xs text-slate-400">Tidak ada cabang berstatus Perhatian atau Kritis pada filter ini.</div>`;
+        } else {
+          belumStandarList.innerHTML = belumStandarRows.map(r => {
+            const evalRecs = filteredRecords.filter(rec => rec.branchId === r.branch.id);
+            const issueNames = [];
+            evalRecs.forEach(rec => {
+              Object.values(rec.items || {}).forEach(it => {
+                if (hasItemIssue(it) && issueNames.length < 3 && !issueNames.includes(it.name)) {
+                  issueNames.push(it.name);
+                }
+              });
+            });
+            const temuanText = issueNames.length > 0
+              ? issueNames.join(', ')
+              : 'Lihat laporan cabang untuk rincian temuan.';
+            const statusPill = r.status.key === 'KRITIS'
+              ? '<span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-800 text-[10px] font-bold whitespace-nowrap">Kritis (&lt;90%)</span>'
+              : '<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold whitespace-nowrap">Perhatian</span>';
+            return `
+              <div onclick="quickReportBranch('${r.branch.id}')" class="p-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition cursor-pointer">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-xs text-slate-900 truncate">${escapeHtml(r.branch.name)}</span>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="text-[11px] font-extrabold text-slate-700 tabular-nums">${formatScorePct(r.avgScore)}</span>
+                    ${statusPill}
+                  </div>
+                </div>
+                <p class="text-[11px] text-slate-600 mt-1 leading-relaxed line-clamp-2"><span class="font-semibold text-slate-800">Temuan:</span> ${escapeHtml(temuanText)}</p>
+              </div>
+            `;
+          }).join('');
+        }
+      }
 
       // Render Top 5 KC Terbaik & Top 5 KCP Terbaik (rata-rata W1–W4)
       const renderTop5List = (tbodyId, filterFn, emptyLabel) => {
@@ -2871,17 +2910,18 @@
       const softGridColor = 'rgba(148, 163, 184, 0.16)';
       const softTickColor = '#64748B';
 
-      // 1. Doughnut Chart: 117 Optimal, 2 Tidak Standar (tanpa Belum Input)
+      // 1. Doughnut Chart: Data asli dari database (Optimal, Perhatian, Kritis)
       const ctxPie = document.getElementById('chart-compliance-pie').getContext('2d');
       if (chartPieInstance) chartPieInstance.destroy();
       chartPieInstance = new Chart(ctxPie, {
         type: 'doughnut',
         data: {
-          labels: ['Optimal (≥95%)', 'Tidak Standar'],
+          labels: ['Optimal (≥95%)', 'Perhatian (90–94.9%)', 'Kritis (<90%)'],
           datasets: [{
-            data: [117, 2],
+            data: [compliance.countOptimal, compliance.countPerhatian, compliance.countKritis],
             backgroundColor: [
               '#006b44',
+              '#F59E0B',
               '#475569'
             ],
             borderColor: 'transparent',
