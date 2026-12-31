@@ -818,24 +818,24 @@
             </div>
           </div>
 
-          <!-- 3 KARTU: TOP 5 KC TERBAIK, TOP 5 KCP TERBAIK & CABANG BELUM SESUAI -->
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- 3 KARTU: TOP 5 KC TERBAIK, TOP 5 KCP TERBAIK & CABANG BELUM STANDAR -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
             <!-- 1. Tabel Top 5 KC Terbaik -->
-            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col">
-              <div class="flex items-center justify-between mb-3">
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col h-full">
+              <div class="flex items-start justify-between gap-2 mb-3.5 min-h-[42px]">
                 <div>
-                  <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Top 5 KC Terbaik</h2>
-                  <p class="text-xs text-slate-500">Rata-rata skor Week 1 – Week 4</p>
+                  <h2 class="font-display font-bold text-sm sm:text-base text-slate-900 leading-snug">Top 5 KC Terbaik</h2>
+                  <p class="text-xs text-slate-500 mt-0.5">Rata-rata skor Week 1 – Week 4</p>
                 </div>
-                <span class="px-2.5 py-1 rounded-lg bg-[#006b44]/10 text-[#006b44] text-[11px] font-bold">TOP 5 KC</span>
+                <span class="px-2.5 py-1 rounded-lg bg-[#006b44]/10 text-[#006b44] text-[11px] font-bold shrink-0">TOP 5 KC</span>
               </div>
-              <div class="overflow-x-auto rounded-xl border border-slate-200">
-                <table class="w-full text-left border-collapse text-xs">
+              <div class="overflow-x-auto rounded-xl border border-slate-200 flex-1 flex flex-col">
+                <table class="w-full text-left border-collapse text-xs flex-1">
                   <thead class="bg-slate-50 border-b border-slate-200 text-[10.5px] font-bold uppercase text-slate-500">
                     <tr>
                       <th class="py-2.5 px-2.5 text-center w-11">Rk</th>
-                      <th class="py-2.5 px-2.5">Nama KC</th>
-                      <th class="py-2.5 px-2.5 text-right whitespace-nowrap">W1–W4</th>
+                      <th class="py-2.5 px-3">Nama KC</th>
+                      <th class="py-2.5 px-3 text-right whitespace-nowrap">W1–W4</th>
                     </tr>
                   </thead>
                   <tbody id="top5-kc-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
@@ -844,21 +844,21 @@
             </div>
 
             <!-- 2. Tabel Top 5 KCP Terbaik -->
-            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col">
-              <div class="flex items-center justify-between mb-3">
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col h-full">
+              <div class="flex items-start justify-between gap-2 mb-3.5 min-h-[42px]">
                 <div>
-                  <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Top 5 KCP Terbaik</h2>
-                  <p class="text-xs text-slate-500">Rata-rata skor Week 1 – Week 4</p>
+                  <h2 class="font-display font-bold text-sm sm:text-base text-slate-900 leading-snug">Top 5 KCP Terbaik</h2>
+                  <p class="text-xs text-slate-500 mt-0.5">Rata-rata skor Week 1 – Week 4</p>
                 </div>
-                <span class="px-2.5 py-1 rounded-lg bg-[#006b44]/10 text-[#006b44] text-[11px] font-bold">TOP 5 KCP</span>
+                <span class="px-2.5 py-1 rounded-lg bg-[#006b44]/10 text-[#006b44] text-[11px] font-bold shrink-0">TOP 5 KCP</span>
               </div>
-              <div class="overflow-x-auto rounded-xl border border-slate-200">
-                <table class="w-full text-left border-collapse text-xs">
+              <div class="overflow-x-auto rounded-xl border border-slate-200 flex-1 flex flex-col">
+                <table class="w-full text-left border-collapse text-xs flex-1">
                   <thead class="bg-slate-50 border-b border-slate-200 text-[10.5px] font-bold uppercase text-slate-500">
                     <tr>
                       <th class="py-2.5 px-2.5 text-center w-11">Rk</th>
-                      <th class="py-2.5 px-2.5">Nama KCP</th>
-                      <th class="py-2.5 px-2.5 text-right whitespace-nowrap">W1–W4</th>
+                      <th class="py-2.5 px-3">Nama KCP</th>
+                      <th class="py-2.5 px-3 text-right whitespace-nowrap">W1–W4</th>
                     </tr>
                   </thead>
                   <tbody id="top5-kcp-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
@@ -867,17 +867,15 @@
             </div>
 
             <!-- 3. Cabang Belum Standar (Dinamis dari Database) -->
-            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col gap-4">
-              <div class="flex flex-col h-full">
-                <div class="flex items-center justify-between mb-3">
-                  <div>
-                    <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Cabang Belum Standar</h2>
-                    <p id="belum-standar-subtitle" class="text-xs text-slate-500">Perhatian &amp; Kritis dari database</p>
-                  </div>
-                  <span id="belum-standar-badge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-bold">0 Cabang</span>
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col h-full">
+              <div class="flex items-start justify-between gap-2 mb-3.5 min-h-[42px]">
+                <div>
+                  <h2 class="font-display font-bold text-sm sm:text-base text-slate-900 leading-snug">Cabang Belum Standar</h2>
+                  <p id="belum-standar-subtitle" class="text-xs text-slate-500 mt-0.5">Perhatian &amp; Kritis dari database</p>
                 </div>
-                <div id="belum-standar-list" class="space-y-2.5 max-h-[290px] overflow-y-auto pr-1"></div>
+                <span id="belum-standar-badge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-bold shrink-0">0 Cabang</span>
               </div>
+              <div id="belum-standar-list" class="space-y-2 max-h-[268px] overflow-y-auto pr-1 flex-1"></div>
             </div>
           </div>
 
@@ -2717,7 +2715,7 @@
               ? '<span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-800 text-[10px] font-bold whitespace-nowrap">Kritis (&lt;90%)</span>'
               : '<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold whitespace-nowrap">Perhatian</span>';
             return `
-              <div onclick="quickReportBranch('${r.branch.id}')" class="p-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition cursor-pointer">
+              <div onclick="quickReportBranch('${r.branch.id}')" class="px-3 py-2.5 rounded-xl bg-slate-50/90 hover:bg-slate-100 border border-slate-200 transition cursor-pointer">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-bold text-xs text-slate-900 truncate">${escapeHtml(r.branch.name)}</span>
                   <div class="flex items-center gap-1.5 shrink-0">
@@ -2725,7 +2723,7 @@
                     ${statusPill}
                   </div>
                 </div>
-                <p class="text-[11px] text-slate-600 mt-1 leading-relaxed line-clamp-2"><span class="font-semibold text-slate-800">Temuan:</span> ${escapeHtml(temuanText)}</p>
+                <p class="text-[11px] text-slate-600 mt-1 leading-snug line-clamp-2"><span class="font-semibold text-slate-800">Temuan:</span> ${escapeHtml(temuanText)}</p>
               </div>
             `;
           }).join('');
@@ -2754,9 +2752,9 @@
         } else {
           tbody.innerHTML = ranked.map((r, i) => `
             <tr class="hover:bg-slate-50 transition">
-              <td class="py-2 px-2.5 text-center font-bold text-[#006b44]">#${i + 1}</td>
-              <td class="py-2 px-2.5 font-semibold text-slate-800">${escapeHtml(r.branch.name)}</td>
-              <td class="py-2 px-2.5 text-right font-extrabold text-[#006b44] tabular-nums">${formatScorePct(r.avgW1W4)}</td>
+              <td class="py-3 px-2.5 text-center font-bold text-[#006b44]">#${i + 1}</td>
+              <td class="py-3 px-3 font-semibold text-slate-800">${escapeHtml(r.branch.name)}</td>
+              <td class="py-3 px-3 text-right font-extrabold text-[#006b44] tabular-nums">${formatScorePct(r.avgW1W4)}</td>
             </tr>
           `).join('');
         }
